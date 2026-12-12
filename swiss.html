@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>001　瑞士国际主义 · Design Atlas</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#171714;--red:#e43219;--dim:#575750;--rule:#bdbdb5;--space:clamp(20px,4.5vw,95px)}
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{max-width:1760px;padding-inline:var(--space);margin:auto}a{color:inherit;text-underline-offset:.25em}button,select{background:none;border:none;border-radius:0;padding:0;font:inherit;color:inherit;cursor:pointer}button:hover,a:hover{color:#bd240e}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1674e3;outline-offset:4px}::selection{background:#f9bbaa}
+h1,h2,h3,p,figure{margin:0}b,strong,h2,h3{font-weight:750}img{display:block;max-width:100%}small,.meta{font-size:13px;font-variant-numeric:tabular-nums;line-height:1.4}.flex,.nav,.controls,.sectionhead{display:flex;align-items:center;gap:22px}.spread,.sectionhead{justify-content:space-between}
+.nav{min-height:76px;border-bottom:2px solid;justify-content:space-between;font-size:14px}.nav a,footer a{text-decoration:none}.brand{display:inline-flex;align-items:center;gap:11px;font:bold 23px/1 Arial;letter-spacing:-1.2px}.mark{display:inline-block;width:22px;height:22px;background:var(--red);border-radius:50%;box-shadow:inset 0 -6px 0 #171714;transform:rotate(-45deg)}.nav .flex{gap:clamp(16px,3vw,50px);font-weight:600}
+.hero{container-type:inline-size}
+.nav{min-height:64px}.nav .wide{font-weight:600}
+.controls{gap:17px}.controls button,.close{font:26px/1 Arial;min-width:30px;min-height:36px}
+.edition{position:relative;isolation:isolate;overflow:hidden;height:52cqw;font-weight:750;letter-spacing:-.045em;font-size:1.35cqw;line-height:1.24;color:#141413;background:#f2f0e8;--fire:#e63319}
+.art>*,.proof{position:absolute}.art{line-height:1.03}.art em{font-style:normal;color:var(--fire)}
+.proof{left:var(--x);width:var(--w);top:var(--y);transform:translateY(-50%);z-index:3;cursor:zoom-in;box-shadow:0 0 0 1px #80808030,0 5px 12px #0002}
+.proof img{width:100%;height:auto}.proof:after{content:"原作 ↗";position:absolute;bottom:0;right:0;background:var(--paper);padding:.32em .55em;color:var(--ink);font-size:max(10px,1cqw);letter-spacing:0;font-weight:600}
+.proof:hover:after{background:var(--ink);color:var(--paper)}
+.art>*,.keys span,.radicals span,.block em{transition:transform .42s,width .42s,opacity .3s,color .3s}
+.p1{background:#f2f0e9}.sw{left:3%;top:7%;font:700 11.5cqw/.81 Arial;letter-spacing:-.091em}.ch{left:3.65%;top:49%;font-size:2.35cqw;letter-spacing:-.07em}.disc{border-radius:50%;background:#141413;aspect-ratio:1}.a{width:55%;left:46%;top:-72%}.b{width:22%;left:39%;top:26%}.c{width:10.5%;left:31%;top:65%}.d{width:4%;left:42%;top:69%;background:var(--fire)}.off .d,.off .pivot{transform:scale(0)}
+.beat{display:grid;grid-template-columns:2fr 1.6fr 1fr;width:61%;left:3.6%;bottom:5%;align-items:end;font-size:1.4cqw;letter-spacing:-.045em;line-height:1.15}.beat b{font:700 4.9cqw/.87 Arial;letter-spacing:-.085em}
+.p2{background:#fffdf5}.mono,.colophon{font-size:1.33cqw;line-height:1.12}.mono{left:35%;top:5%}.block{left:35%;width:61%;top:50%;transform:translateY(-50%);font-size:3.83cqw;letter-spacing:-.074em;line-height:1.1;text-align:justify;line-break:strict}.colophon{left:35%;bottom:6%}.off .block em{color:inherit}
+.p3{background:#e9e6db}.pause{font:700 5.4cqw/1 Arial;letter-spacing:-.08em;color:#d52c15;left:3%;top:33%}.program{font-size:3.27cqw;line-height:1.025;letter-spacing:-.063em;left:64%;top:4%}.marginal{bottom:7%;left:3.4%;font-size:1.5cqw;line-height:1.16}.off .program{transform:translateX(-30cqw)}.off.p3 .proof{left:78%}
+.p4,.p9{background:#111;color:#f8f6ee}.danse{font:700 18.7cqw/.8 Arial;transform-origin:0 0;transform:rotate(90deg);left:19%;top:3%;letter-spacing:-.09em}.pivot{width:3.6%;aspect-ratio:1;top:45.5%;left:43%;border-radius:50%;background:#fcf8ed}.motion{font-size:7cqw;letter-spacing:-.08em;left:24%;bottom:6%}.dline{top:6%;left:24%;line-height:1.15;font-weight:500}
+.p5{background:#161614;color:#f8f7f4}.noise{font:700 16.8cqw/1 Arial;letter-spacing:-.059em;left:9%;top:31%;color:#ff4b20;transform:rotate(-50deg)}.loud{left:3%;top:6%;font-size:3.8cqw}.db{left:49%;bottom:4%;font:700 7.9cqw/1 Arial;letter-spacing:-.075em}.dir{left:3%;bottom:5%;line-height:1.1}.off .noise{transform:rotate(0)}
+.p6{background:#faf8ee}.zed{font:900 60cqw/.77 Arial;letter-spacing:-.095em;left:1%;top:-6%;transform-origin:left;transform:scaleX(1.25)}.news{left:46%;top:0;width:17%;height:81%;padding:1.1cqw .8cqw;overflow:hidden;text-align:justify;letter-spacing:-.03em;line-height:1.22;font-size:2.91cqw;background:#111;color:#f1ecdf}.paperline{left:46%;top:84%;font-size:3.5cqw;letter-spacing:-.075em}.issue{bottom:6%;left:4%}.off .news{width:0;opacity:0}
+.p7{background:#f1ecdf}.city{font:900 31cqw/.85 Arial;letter-spacing:-.058em;top:-4%;left:-.4%;transform-origin:left top;transform:scaleX(.824)}.off .city{transform:scale(.824)}.berlin{left:64%;font-size:7.15cqw;bottom:4%;letter-spacing:-.08em;font-weight:900;line-height:.96}.berlinnote{left:28%;bottom:6%;font-size:1.65cqw;line-height:1.17}
+.p8{background:#eae9df}.alpha{font-size:3.3cqw;top:6%;left:4.4%}.radicals{left:29%;top:5%;font-size:6.1cqw;line-height:1.11}.radicals span{display:block;transform:translateX(calc(var(--n) * 10cqw))}.radicals em{padding-right:1.24em}.off .radicals span{transform:none}.type{font:700 10.6cqw/.785 Arial;letter-spacing:-.082em;left:29%;bottom:6%}
+.opera{font:700 5.1cqw/.9 Arial;letter-spacing:-.064em;left:3%;top:6%}.cast{left:3.25%;top:20%;width:58%;display:flex;justify-content:space-between;line-height:1.2}.single{font-weight:900;font-size:37cqw;line-height:1;letter-spacing:0;left:0;bottom:1%;transform:scaleX(1.7);transform-origin:0 100%}.off .single{transform:translate(3cqw,-2cqw) scale(.15)}
+.p10{background:#f3efe5;color:#d02e16}.win,.prize{font:bold 22cqw/.77 Arial;letter-spacing:-.098em;top:26%;left:32%}.prize{font-size:16cqw;left:51%;top:34%}.car{left:35%;top:64%;color:#111;font-size:4.55cqw;line-height:1.08}.sale{top:65%;left:81%;font-size:2.15cqw;letter-spacing:-.04em}.overline{left:35%;top:9%;font-size:1.7cqw}.off .car{transform:translateX(5cqw)}
+.p11{background:#e6e5e0}.olivetti{top:8%;left:39%;font:700 12cqw/.85 Arial;letter-spacing:-.09em}.typeinfo{display:grid;grid-template-columns:repeat(3,1fr);width:54%;left:39.5%;top:34%;font-size:2cqw;line-height:1.17;color:#bf2813}
+.keys{left:39.5%;top:50%;width:54%;display:grid;grid-template-columns:repeat(9,1fr);gap:.4cqw}.keys span{display:grid;place-items:center;aspect-ratio:1.15;background:#20201d;color:#eee;border-radius:18%;font:600 2.7cqw/1 Arial}.off .keys span{transform:translate(var(--shift),var(--drop)) rotate(var(--tilt))}
+.p12{background:#e8ebec}.cold{top:6%;left:75%;font-size:3.5cqw;letter-spacing:-.08em}.weave{width:30%;height:60%;top:20%;left:36%;filter:grayscale(1);opacity:.65}.weave i{position:absolute;width:39%;height:100%;background:repeating-linear-gradient(0deg,#1118 0 .08cqw,transparent .08cqw .24cqw),repeating-linear-gradient(90deg,#1117 0 .084cqw,transparent .084cqw .25cqw);transform-origin:50% 20%;left:31%;transform:rotate(44deg)}.weave i+i{transform:rotate(-44deg)}.warm{bottom:6%;right:4%;color:#c72a18;font-size:1.8cqw}.off .weave{opacity:0}
+.listing{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:58px;border-block:1px solid;font-size:14px}
+.folio{font-weight:700;font-variant-numeric:tabular-nums}.folio b{color:#c12a14}.turn{display:flex;align-items:center;gap:21px}.turn button{font:26px/1 Arial;width:40px;height:42px}.turn button:hover{background:#131311;color:#fff}
+.steps{display:flex;gap:clamp(4px,1.1vw,22px)}.steps button{width:2.3em;height:37px;font:600 14px Arial;color:#63635e}.steps [aria-current=page]{background:var(--ink);color:var(--paper)}
+.lesson{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4vw;padding:26px 0 40px;border-bottom:2px solid}.lesson h1{font:750 clamp(23px,2.2vw,39px)/1.12 Arial,"Noto Sans SC",sans-serif;letter-spacing:-.045em}.lesson p{font-size:16px;line-height:1.7}.lesson .meta{display:block;margin-top:10px;color:var(--dim)}#experiment{background:#c82b13;color:white;font-weight:650;padding:8px 16px;margin:0;font-size:15px}#experiment:hover,#experiment[aria-pressed=true]{background:#151514}.lesson h2{font-size:15px;line-height:1.2;margin:0 0 10px;color:#bf2813}.captionlinks{margin-top:12px;font-size:13px}
+@media(max-width:900px){.listing{gap:5px;min-height:48px}.steps{gap:3px}.steps button{width:24px;font-size:12px}.turn{gap:3px}.lesson{grid-template-columns:1fr 1.45fr;gap:20px}.lesson>div:last-child{grid-column:1/-1}.lesson p{font-size:15px}.listing .folio{font-size:13px}.edition{height:56cqw}}
+@media(max-width:700px){.edition{height:53cqw}.hero{margin-inline:calc(-1 * var(--space))}.steps{display:none}.listing,.lesson{padding-inline:var(--space)}.lesson{grid-template-columns:minmax(0,1fr)}.lesson{gap:19px;padding-block:22px}.lesson>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px}.lesson .meta{margin:0;grid-row:2;overflow-wrap:anywhere}.lesson>div{min-width:0}.lesson h1{font-size:23px}.lesson h2{margin:0 0 5px;font-size:14px}#experiment{margin:0;font-size:13px;padding:8px 10px}.proof:after{font-size:9px}.turn{gap:10px}.turn button{min-width:44px}.nav{min-height:56px}}
+
+@media(min-width:901px) and (max-width:1120px){.steps{gap:4px}.steps button{width:26px}.turn{gap:6px}}
+@media(max-width:900px){.listing{gap:4px}.steps{display:none}#experiment{font-size:13px}}
+@media(max-width:380px){.turn{gap:0}.turn button{width:33px;min-width:33px}.listing{padding-inline:10px}#experiment{font-size:12px;padding:8px}.listing .folio{font-size:12px}}
+@media(min-width:1100px) and (min-aspect-ratio: 17/10){.hero{max-width:max(1010px,calc((100svh - 138px) * 1.923));margin:auto}.nav{min-height:58px}}
+section:not(.hero){padding-block:clamp(42px,5.2vw,94px);border-bottom:2px solid}
+.sectionhead{align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:30px}
+.sectionhead h2,.big{font-size:clamp(32px,3.75vw,66px);line-height:1.1;letter-spacing:-.055em}
+.kicker{color:#bd240e;font:bold 13px/1.2 Arial;margin-bottom:14px;display:block;letter-spacing:.02em}
+.filters{display:flex;gap:22px;flex-wrap:wrap}.filters button{border-bottom:2px solid transparent;font-size:15px;padding:5px 0}.filters button[aria-pressed=true]{border-color:var(--red);color:#ba220c;font-weight:bold}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 1.5vw}
+.work{text-align:left;align-self:start;min-width:0}.work .frame{display:block;background:#e8e6de;padding:9%;overflow:hidden;margin-bottom:12px}
+.frame img{width:100%;aspect-ratio:1/1.414;object-fit:contain;box-shadow:1px 2px 5px #0002;transition:transform .25s}.work:hover img{transform:scale(1.045)}
+.work .flex{gap:8px;align-items:baseline;line-height:1.23}.work strong{font-size:clamp(16px,1.4vw,24px);letter-spacing:-.035em}.work .meta{display:block;margin-top:6px;color:var(--dim)}.work small{font:13px Arial}.note{font-size:14px;color:var(--dim);margin-top:22px}
+.dialog{width:min(1070px,94vw);border:0;background:var(--paper);color:inherit;max-height:94dvh;padding:clamp(18px,3.3vw,60px)}.dialog::backdrop{background:#171714cc}
+.dialog .two{align-items:center}.dialog img{margin:auto;max-height:76vh;max-width:100%;width:auto}.dialog h2{font:700 clamp(33px,4vw,62px)/1 Arial;letter-spacing:-.06em}.dialog h3{margin-top:28px}.dialog p{margin-top:14px}.dialog .flex.spread{margin-bottom:18px}.dialog .controls{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4vw}.two>div,.two>figure{min-width:0}.switch{flex-wrap:wrap}.switch select{border-bottom:1px solid;padding:7px 24px 7px 0;font-size:15px;max-width:100%}.compare figure img,.lab figure img{margin:auto;width:100%;height:100%;object-fit:contain;max-width:430px}.compare .stage,.lab .stage{height:clamp(280px,39vw,630px);display:flex;justify-content:center;padding:3%;background:#e8e6df;margin:0 0 18px}.compare select{width:100%;font-size:17px;font-weight:bold;border-top:1px solid;padding:10px 0;margin-bottom:10px}.two h3{font-size:22px;letter-spacing:-.03em;line-height:1.35;margin:16px 0 8px}.two p{max-width:39em}.lab{background:var(--ink);color:var(--paper);margin-inline:calc(-1 * var(--space));padding-inline:var(--space)}.lab .kicker,.lab button[aria-pressed=true],.lab button:hover{color:#ff654b}.lab .stage{background:#343432}.lab .note{color:#c3c2bb}.lab input{accent-color:var(--red);cursor:pointer}.lab label{cursor:pointer;font-size:15px}
+.poster{position:relative;aspect-ratio:360/510;max-width:100%;height:100%;background:#fbfaf6;color:#111;container-type:inline-size;overflow:hidden}.poster>*{position:absolute;left:6%;font-size:4cqw;font-weight:700;line-height:1.13}.poster .pname{top:6%;letter-spacing:.1em}.poster .psay{bottom:27%;font-size:44cqw;letter-spacing:-.09em;line-height:.97;left:4%;font-weight:900}.poster .ptime{bottom:10%;font-size:6cqw;color:#cf2c14}.poster .pplace{bottom:5%}.poster .pnew{bottom:5%;left:auto;right:6%;font-size:3.3cqw}.poster.time .psay{font-size:14cqw;top:18%;left:6%;bottom:auto;line-height:1}.poster.time .ptime{top:18%;left:42%;font-size:13cqw;letter-spacing:-.06em;line-height:1.08;width:53%}.poster.time .pplace{top:41%;left:42%;font-size:7cqw;max-width:47%}.poster.time .pnew{left:42%;right:auto;bottom:6%;font-size:5cqw;max-width:45%}.poster.guides:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 5.8%,#008dc1 5.8% 6.2%,transparent 6.2% 41.8%,#008dc1 41.8% 42.2%,transparent 42.2% 93.8%,#008dc1 93.8% 94.2%,transparent 94.2%),repeating-linear-gradient(0deg,#008dc16b 0 1px,transparent 1px 6%);pointer-events:none}
+details{border-top:1px solid var(--rule)}summary{list-style:none;display:flex;gap:30px;align-items:center;padding:18px 0;cursor:pointer;font-size:clamp(19px,1.55vw,27px);line-height:1.4;font-weight:680}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:26px/1 Arial;margin-left:auto}details[open] summary:after{content:'−'}summary small{color:#b32713;font:700 14px Arial}.prose{max-width:49em;margin:0 0 32px 46px;font-size:17px;line-height:1.95}.prose p,.prose li{margin-bottom:14px}.prose a{color:#ac2713}.prose table{font-size:15px;border-collapse:collapse;text-align:left}.prose td,.prose th{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}.prose ul{padding-left:1.2em}
+footer>div{padding:26px 0 40px;font-size:13px}footer p{max-width:70%}
+@media(max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}.controls{gap:6px}.feature .controls small{display:none}.two{gap:22px}.feature figcaption{font-size:12px}}
+@media(max-width:700px){.nav{min-height:62px}.brand{font-size:19px;gap:7px}.mark{width:18px;height:18px}.nav .flex{font-size:13px;gap:12px}.nav .wide{display:none}.gallery{grid-template-columns:1fr 1fr;gap:26px 12px}.work .meta,.work small{font-size:12px}.work .flex{flex-wrap:wrap;gap:4px 7px}.two{grid-template-columns:1fr}.dialog img{max-height:46vh}.dialog .two{gap:0}.dialog h3{margin-top:15px}.filters{gap:16px}.filters button{font-size:14px}.lab .two,.compare .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compare .stage,.lab .stage{height:59vw;padding:4%}.lab .stage{height:60vw}.compare select{font-size:14px}.two h3{font-size:17px}.two p{font-size:14px}.prose{margin-left:0;font-size:16px}summary{gap:14px}.prose table{font-size:13px}.switch{gap:16px}.nav .flex{gap:14px}.sectionhead{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header id="top"><nav class="nav"><a class="brand" href="#top"><span class="mark"></span>Design Atlas</a><div class="flex"><a href="#gallery">目录</a><a href="#compare">对照</a><a href="#lab">试排</a><a href="#read">研读</a></div><small class="wide">001　瑞士国际主义风格</small></nav></header>
+<main>
+<section class="hero" aria-label="瑞士国际主义风格，十二种版式解读">
+<div class="edition"><div class="art"></div><button class="proof" id="cover" aria-label="放大原作并查看展签"><img id="heroimage" alt=""></button></div>
+<div class="listing"><span class="folio" aria-live="polite"></span><div class="steps" aria-label="前往指定作品"></div><button id="experiment" aria-pressed="false"></button><div class="turn"><button id="back" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></div></div>
+<div class="lesson"><div><h1></h1><span class="meta" id="caption"></span></div><div><h2>本页的排版实验</h2><p id="observation"></p></div><div><h2>回看原作</h2><p id="sourceNote"></p><div class="captionlinks"><button id="zoom">放大原作与展签 ↗</button>　<a href="#gallery">作品目录 ↓</a></div></div></div>
+</section>
+<section id="gallery"><div class="sectionhead"><div><span class="kicker">01　/　COLLECTION</span><h2>海报原作</h2></div><div class="filters" id="filters" aria-label="按视觉手法筛选"></div></div>
+<div class="gallery" id="wall"></div><p class="note">选择作品，进入它的专属排版实验。手法分类为本档案的阅读索引。图例引自 <a href="https://access.posterhouse.org/exhibition/swiss-grid-2/" target="_blank" rel="noopener">Poster House · Swiss Grid ↗</a></p></section>
+<section id="compare" class="compare"><div class="sectionhead"><div><span class="kicker">02　/　SIDE BY SIDE</span><h2>把两张放在一起</h2></div><div class="filters" id="pairs"></div></div><div class="two"><figure><select aria-label="左侧作品"></select><div class="stage"><img alt=""></div><h3></h3><p></p></figure><figure><select aria-label="右侧作品"></select><div class="stage"><img alt=""></div><h3></h3><p></p></figure></div></section>
+<section id="lab" class="lab"><div class="sectionhead"><div><span class="kicker">03　/　TYPE STUDY</span><h2>同一句邀请，两种读法</h2></div><div class="flex switch"><div class="filters" id="modes"></div><label><input type="checkbox" id="guides"> 对齐线</label></div></div>
+<div class="two"><figure><div class="stage"><img id="ref" alt=""></div><h3 id="refname"></h3><p id="refnote"></p></figure>
+<figure><div class="stage"><div class="poster"><span class="pname">校园摄影社招新</span><span class="psay">一起<br>看见</span><span class="ptime">周五 18:30</span><span class="pplace">图书馆前集合</span><span class="pnew">第一次拍照也欢迎</span></div></div><h3 id="exp"></h3><p id="expnote"></p></figure></div>
+<p class="note">右侧为原创中文排版实验，活动信息属虚构。蓝线仅用于观察试排中的位置关系。</p></section>
+<section id="read"><div class="sectionhead"><div><span class="kicker">04　/　FIELD NOTES</span><h2>研读笔记</h2></div><button id="expand">展开全部　＋</button></div>
+<details open><summary><small>01</small>从阅读距离开始</summary><div class="prose"><p><a href="https://www.nb.admin.ch/en/the-international-style-1950-1970">瑞士国家图书馆</a>把战后 1950 至 1970 年作为讲述这一风格的核心时段。它吸收了苏黎世和巴塞尔两地的教学与实践。更早的构成主义、新字体运动与摄影实验，可以沿<a href="https://museum-gestaltung.ch/en/exhibition/avant-garde-graphic-design-rise">苏黎世设计博物馆的展览</a>继续追溯。这里另选一张 1972 年作品，观察这套方法如何延续到歌剧宣传。</p>
+<p>设想在街对面认出一场音乐会，走近之后寻找演出者，最后才确认时间和票价。所谓网格，首先是给这些阅读动作安排位置。它可以是几条对齐线、一块始终留给标题的空白，甚至可以整体倾斜。</p></div></details>
+<details ><summary><small>02</small>十二件作品</summary><div class="prose"><p><a href="#gallery">前往十二件作品的可筛选目录</a>。选择任一作品可阅读逐件分析，使用方向键翻页。</p></div></details>
+<details ><summary><small>03</small>沿着设计师找方法</summary><div class="prose"><p><strong>Josef Müller-Brockmann</strong>　把 01、02、03 与 05 放在一起。音乐会海报让读者寻找信息，公益海报让人在一瞬间感到噪声的侵扰。同一个人会为不同任务采用完全不同的轴线。</p>
+<p><strong>Armin Hofmann 与 Emil Ruder</strong>　04 的白字追随舞者，06 的 Z 把新闻照片挤到边缘，07 又让整座城市浓缩在一个词里。看字与图各自承担了多少叙事。</p>
+<p><strong>Robert Büchler、Karl Gerstner 与 Markus Kutter</strong>　08 由字母分类生成版面，10 由奖项与奖品的语义关系牵起对齐线。找一条只属于这份内容的关系，比先决定几栏更有用。</p>
+<p><strong>Ernst Hiestand 与 Ruth Pfalzberger</strong>　11 让打字机的几何结构变得清楚，12 则用物件暗示庇护。同样是物件，选哪个角度拍、与什么并置，会改变观众的理解。</p></div></details>
+<details ><summary><small>04</small>拆解构图与视线</summary><div class="prose"><p><strong>01 → 02 → 03　图形退场以后。</strong> 把三张缩到一样高，先只看黑白面积。第一张的重量偏上，第二张在中间，第三张贴右侧。再看标题的位置怎样从右下角移到字块内部，最后单独留在左栏。三者的共性是可重复找到的层级。</p>
+<p><strong>04 ↔ 05　两种动作。</strong> 04 让一个小圆点和身体发生联系，模糊的影像保留舞蹈的轻盈。05 用斜向文字切过捂耳的人像，迫使视线改变方向。把标题都恢复到水平，再问原本的情绪还剩多少。</p>
+<p><strong>09 ↔ 10　两种放大。</strong> 09 的 m 可以暂时作为形状阅读。10 的数字仍然要告诉人头奖是什么。前者可以靠字形吸引注意，后者若遮住奖品就破坏了信息。</p></div></details>
+<details ><summary><small>05</small>字体与节奏</summary><div class="prose"><p>01 的细字让图形先被看到，07 的高窄字母使标题占满纸面。仔细看 04，数字 1 的局部伸出对齐线，留下更整齐的视觉边缘。做中文混排时，先看黑色笔画形成的边，再看文字框的坐标。展方特别指出，本展没有一件海报使用 Helvetica。08 使用 Akzidenz-Grotesk，12 使用 Univers。选字时可以先验证字形的开口、正文密度和数字辨识度。</p></div></details>
+<details ><summary><small>06</small>颜色承担什么任务</summary><div class="prose"><p>02 的红字能帮人从一大段节目单中定位姓名。05 的橙红字加剧人物的不适。12 的红字很小，承担的是落款与识别。三处色彩面积不同，角色也不同。关掉颜色再看一遍，若关键信息消失，可用位置、字重或间距补回来。图例来自展览网页，屏幕颜色不作为原印刷品的测色值。</p></div></details>
+<details ><summary><small>07</small>流派内部和当代延伸</summary><div class="prose"><p><a href="https://access.posterhouse.org/exhibition/swiss-grid-2/">Poster House 的策展说明</a>把严格的网格与文字主导归为苏黎世常见倾向，把较自由的排字和高反差摄影归为巴塞尔常见倾向。05 与 07 正好提醒我们，两地的实践存在交叉。</p>
+<p>当代延伸可参看 <a href="https://www.studiofeixen.ch/about/">Studio Feixen 的工作室介绍及 Südpol 海报项目</a>。Felix Pfäffli 为这个文化场所设计过一百张海报。带着一个问题去看系列作品：如果让画面反复变化，观众靠什么认出同一个主办方？这是本档案的延伸问题，并未把这家工作室归入历史流派。</p></div></details>
+<details ><summary><small>08</small>中文转译实验</summary><div class="prose"><p>以虚构的校园摄影招新为题，固定“校园摄影社招新”“一起看见”“周五 18:30”“图书馆前集合”“第一次拍照也欢迎”。这些文字只用于排版演示。</p>
+<p><strong>方案甲，标题作图。</strong> 对照 09。将“一起”和“看见”分成两行，利用四个汉字自身的黑白关系。保留社团全称，避免观众只记住口号。缩小后看“看”的横画是否粘连。</p>
+<p><strong>方案乙，时间作图。</strong> 对照 03。将时间与地点置于同一条起始线上，单独留出标题区域。把“图书馆前集合”改成更长的地点，观察换行是否仍能让人一眼明白去哪儿。</p>
+<p>交互版保留原作和中文试排并排对照，可切换对齐辅助线。线条只展示本次试排的设计选择。两版都由本档案原创，未作为历史文献或真实活动信息收录。</p></div></details>
+<details ><summary><small>09</small>从纸面到屏幕</summary><div class="prose"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>可借用</th>
+<th>现场验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活动海报</td>
+<td>09 的远近两层阅读</td>
+<td>缩至手机预览，能否辨认活动和时间</td>
+</tr>
+<tr>
+<td>组会 PPT</td>
+<td>03 的不等宽分栏，左侧放问题，右侧放证据</td>
+<td>离开讲稿能否读出结论，图中单位是否清楚</td>
+</tr>
+<tr>
+<td>网页目录</td>
+<td>01 的重复基准线和栏目位置</td>
+<td>把长标题、缺图、窄屏都试一次</td>
+</tr>
+<tr>
+<td>桌面软件</td>
+<td>11 的结构对齐，把相关操作靠近对象</td>
+<td>键盘焦点、选中和错误状态能否分辨</td>
+</tr>
+</tbody>
+</table></div></details>
+<details ><summary><small>10</small>几个容易走偏的地方</summary><div class="prose"><p>把一切压进等宽格子，容易让重点与附注同样显眼。为模仿西文窄体横向压缩汉字，容易堵住笔画间的空白。只靠红色区别姓名、数据和状态，在灰度打印或投影时可能失效。分别用 03 的不等分、07 的定制字形和 02 的信息密度作对照，再决定哪些细节可以保留。</p></div></details>
+<details ><summary><small>11</small>可以怎样突破</summary><div class="prose"><p>保留节目单的阅读关系，把圆形换成一次真实曝光的光迹。让摄影集里人物的视线决定页边距。让一张动态海报只移动事件时间，其余文字保持静止，同时提供可独立读懂的静帧。每次尝试都回到同一个判断：观众需要找的那条信息，好找了吗？</p></div></details>
+<details ><summary><small>12</small>资料与边界</summary><div class="prose"><ul>
+<li><a href="https://www.nb.admin.ch/en/the-international-style-1950-1970">瑞士国家图书馆 · The International style 1950–1970</a>　年代、名称与流派背景。</li>
+<li><a href="https://museum-gestaltung.ch/en/exhibition/avant-garde-graphic-design-rise">苏黎世设计博物馆 · Avant-Garde</a>　两次世界大战之间的视觉实验。</li>
+<li><a href="https://access.posterhouse.org/exhibition/swiss-grid-2/">Poster House · Swiss Grid</a>　十二件作品、展签、字体及两地倾向。作品权利归相关权利人，参考<a href="https://posterhouse.org/terms-of-use/">网站使用条款</a>。</li>
+<li><a href="https://www.studiofeixen.ch/about/">Studio Feixen · About</a>　当代系列项目的延伸阅读。</li>
+</ul>
+<p>查阅于 2026-12-12。样本来自同一策展视角，以文化与商业海报为主，不能概括瑞士全部平面设计。私人研读版只在评论中引用小幅图例。对外发布或商业使用前另行核实授权。</p></div></details>
+</section></main>
+<footer><div class="flex spread"><p>Design Atlas　/　001　　私人研读 · 图例版权归各权利人所有<br>2026.12.12　　<a href="docs/swiss-style.md">Markdown 原稿 ↗</a></p><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog class="dialog" aria-label="海报研读"><div class="flex spread"><small id="dno"></small><button class="close" aria-label="关闭">×</button></div><div class="two"><img id="dimg" alt=""><div><h2 id="dname"></h2><p class="meta" id="dauthor"></p><h3 id="dtitle"></h3><p id="dread"></p><p id="dtry"></p><p class="meta"><a id="dlink" target="_blank" rel="noopener">Poster House 原图 ↗</a>　<a href="https://access.posterhouse.org/exhibition/swiss-grid-2/" target="_blank" rel="noopener">展签 ↗</a></p><div class="controls"><button id="dprev" aria-label="上一件">←</button><small id="dcount"></small><button id="dnext" aria-label="下一件">→</button></div></div></div></dialog>
+<script>
+const works=[{"name":"Musica Viva","year":"1958","author":"Josef Müller-Brockmann","group":"几何","title":"四个圆，两种距离","note":"最大的黑圆被上缘和右缘截去，较小的三个圆沿着空隙落下。下方三栏把演出资料压成一道窄带。","tip":"遮住最小的圆再看。大圆的重量没变，视线却少了一个停顿。把远看的图形和近读的节目单分配到不同区域。","alt":"黑色圆形从右上角延伸到下方三栏文字上方。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.2-musica.jpg","img":".local/01.jpg"},{"name":"Musica Viva","year":"1960","author":"Josef Müller-Brockmann","group":"文字","title":"把节目单排成一块","note":"一月场把日期、乐团、场地和曲目连排。密集的黑字之间，红色姓名像几处可以直接进入的入口。","tip":"先找姓名，再读时间。不要把所有重要信息都染红，先决定读者最可能带着哪个问题来。","alt":"浅底上有横贯版心的黑字块，内嵌数处红字。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.3-musica.jpg","img":".local/02.jpg"},{"name":"Musica Viva","year":"1960","author":"Josef Müller-Brockmann","group":"文字","title":"留出半张纸给系列名","note":"三月场将系列名放在左边。右栏从上到下贯穿纸面，姓名用红色分段。两栏不等重，标题却与右侧的一行精确相遇。","tip":"同一批信息可按检索任务分栏。左侧先确认系列，右侧让人沿着一条边找场次、演出者和票务。","alt":"窄长文字栏靠右，左侧空白中有一行红色标题。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.4-musica.jpg","img":".local/03.jpg"},{"name":"Giselle","year":"1959","author":"Armin Hofmann","group":"摄影","title":"让一个点接住舞步","note":"白色标题沿左侧转向排列。字母 i 的圆点跳出字形队列，落在舞者屈膝的位置附近。照片里的运动模糊和锐利的字形成反差。","tip":"先看舞姿，再沿腿部回找那个点。中文标题可以让整行的末端回应动作，别为了模仿圆点而随意拆开汉字。","alt":"黑白舞者横过画面，竖向白色标题贴着左边。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.7-giselle.jpg","img":".local/04.jpg"},{"name":"Weniger Lärm","year":"1960","author":"Josef Müller-Brockmann","group":"摄影","title":"斜线让噪声有了方向","note":"人物双手捂耳，橙红色标题斜穿面部。展签记录这套网格旋转了 50°。字的方向顺着脸部倾角，加强不适感。","tip":"如果把字摆平，人物仍然痛苦，画面却安静许多。先找到主题里真正存在的力，再决定文字是否倾斜。","alt":"双手捂耳的人像上叠有由左下至右上的橙红标题。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.5-musica.jpg","img":".local/05.jpg"},{"name":"Die Zeitung","year":"1958","author":"Emil Ruder","group":"摄影","title":"一条窄缝装下新闻","note":"大写 Z 占去左侧大部分空间，右边只露出窄窄一条网点照片。底部展讯把上方的巨大尺度拉回手边。","tip":"把照片盖住，试着判断主题。再放回人物，观察字形和纪实图像各自补进了多少意义。","alt":"巨大的黑色 Z、网点人物和底部小号展讯。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.12-zeitung.jpg","img":".local/06.jpg"},{"name":"Berlin","year":"1963","author":"Emil Ruder","group":"文字","title":"把城市名推到纸边","note":"手刻的高窄字母几乎填满上半幅，字距很紧。下方较小的德文标题逐行下落，左下角只留一小组说明。","tip":"题名本身能不能充当城市轮廓？试排中文时可以先改断行和字重，细看内白是否仍然清楚，再决定要不要定制字形。","alt":"BERLIN 占据上半幅，右下有竖向堆叠的粗体副标题。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.13-berlin.jpg","img":".local/07.jpg"},{"name":"Typographie","year":"1960","author":"Robert Büchler","group":"文字","title":"按读音重新排列字母","note":"大小写字母分处两个区域，元音和辅音又被分开。读到小写 t 时，原本的字母序列向右展开成展名。","tip":"试着从内容里找出一条分类规则。中文索引可以用共同偏旁、笔画或拼音组织，但要让读者看得懂排列依据。","alt":"大小写字母在左右两区形成不规则阶梯，展名向右伸展。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.18-typographie.jpg","img":".local/08.jpg"},{"name":"Medea","year":"1972","author":"Josef Müller-Brockmann","group":"文字","title":"一个字母承担远看任务","note":"白色小写 m 横跨黑底的下半幅，上方是歌剧院名称和细小的演出信息。字母的两个拱形几乎成为整张海报的图像。","tip":"先把画面缩到指甲盖大小，再放大寻读剧名。如果受众认不出单字与事件的关系，给完整名称留足空间。","alt":"黑底下部是巨大的白色小写 m，顶部排列白色文字。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.6-meea.jpg","img":".local/09.jpg"},{"name":"Citroën","year":"1958","author":"Karl Gerstner / Markus Kutter","group":"物件","title":"数字和车共用一条边","note":"红字分成不同尺度，放大的数字 1 贴边。下方汽车正面的裁切线接住数字的笔画，奖项和奖品因此连在一起。","tip":"沿着汽车左缘向上看。先让图片里已有的轮廓决定文字的起点，再判断还需不需要一条额外的分隔线。","alt":"红色头奖字样紧接黑白汽车正面，车身左侧被裁切。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.15-citroen.jpg","img":".local/10.jpg"},{"name":"Olivetti","year":"1961","author":"Ernst Hiestand","group":"物件","title":"先改变物件的视角","note":"俯拍把打字机变成近似矩形。纸轴的横线、键盘的重复单元和上方分组的文字共享水平节奏。","tip":"开始画网格前可以先换一张照片。机械结构说明页同样可以用正视或俯视图建立基准，保留关键结构和比例。","alt":"浅底海报的下方是俯拍打字机，上方为几组红黑展讯。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.19-olivetti.jpg","img":".local/11.jpg"},{"name":"Winterhilfe","year":"1969","author":"Ruth Pfalzberger","group":"物件","title":"把寒冷留在空白里","note":"围巾在雪地般的背景里折出一座小屋的轮廓。稀疏的树枝从上方伸入，底部一行红色文字给出三种语言的募捐名称。","tip":"先看物件和环境能不能独立传情。多语言文字可以共享位置与颜色，但仍要逐一检查最小展示尺寸下的可读性。","alt":"浅色围巾构成屋形，枯枝下方有细小红字。","url":"https://access.posterhouse.org/wp-content/uploads/2026/10/3.6.20-winterhilfe.jpg","img":".local/12.jpg"}];
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const num=n=>String(n+1).padStart(2,'0');
+const label=i=>works[i].name+(['',' · 一月',' · 三月'][i]||'');
+function showImage(el,w){el.onerror=()=>{el.onerror=null;el.src=w.url};el.src=location.protocol==='file:'?w.img:w.url;el.alt=w.alt}
+function choices(id,labels,fn){
+ const host=$(id);
+ labels.forEach((s,i)=>{
+  const b=document.createElement('button'); b.textContent=s;
+  b.onclick=()=>{for(const child of host.children)child.setAttribute('aria-pressed',child===b);fn(i)};
+  host.append(b)
+ });host.firstChild.click()
+}
+const scenes=[["节奏","拿掉最小的圆","标题占住左上方，四个圆从右上向左下收束。移去红点，再看视线在哪里停下来。",74,51,20,"<div class=\"sw\">Swiss<br>Style</div><div class=\"ch\">瑞士国际主义风格</div><i class=\"disc a\"></i><i class=\"disc b\"></i><i class=\"disc c\"></i><i class=\"disc d\"></i><div class=\"beat\"><b>1958</b><span>音乐会海报<br>musica viva</span><span>四个圆<br>两种距离</span></div>"],["密度","取消红色强调","去掉插图，把演出资料连成一块。切换颜色后，看看还能不能一眼找到作曲家。",4,50,23,"<div class=\"mono\">musica viva<br>07.01.1960</div><div class=\"block\">一月七日，星期四。晚上八点十五分，苏黎世音乐厅。今晚的节目单里有<em>克劳斯·胡贝尔</em>、<em>汉斯·施图德</em>和<em>弗拉基米尔·沃格尔</em>的作品。请从这段密排的文字里，找出你要听的名字。</div><div class=\"colophon\">01　/　1960　　苏黎世　　Tonhalle Zürich</div>"],["留白","把两栏靠拢","让题名与右边的节目单隔着整片空白平视。把两栏推近，观察停顿消失后，标题还像不像一次独立的报幕。",39,55,17,"<div class=\"pause\">musica viva</div><div class=\"program\">三月十日<br>星期四<br>20:15<br>苏黎世音乐厅<br><em>指挥</em><br>Erich Schmid<br><em>独唱</em><br>Eva Maria Rogner<br><em>大提琴</em><br>Annie Laffra<br><em>作品</em><br>Arthur Honegger<br>1960</div><div class=\"marginal\">三月场研读<br>两栏之间的停顿</div>"],["动作","移走圆点","把标题立起来，在字与舞者之间留一个悬浮的点。它在页面上接住一条由腿部延伸出来的水平线。",55,50,33,"<div class=\"danse\">danse</div><i class=\"pivot\"></i><div class=\"motion\">舞步<br>之间</div><div class=\"dline\">Giselle<br>Armin Hofmann<br>Basel　1959</div>"],["斜轴","把字放平","橙红标题沿原作的斜向冲出，正文留在水平轴上。把它摆平，体会噪声带来的紧张感是否改变。",66,49,25,"<div class=\"noise\">Lärm!</div><div class=\"loud\">噪声<br>有方向</div><div class=\"db\">50°</div><div class=\"dir\">Zürich<br>Weniger Lärm<br>1960</div>"],["切片","合上窄缝","放大的 Z 与一条窄窄的中文报栏并置。合上报栏，只剩字母和日期，新闻的意味还剩多少？",70,50,24,"<div class=\"zed\">Z</div><div class=\"news\">报纸的历史<br>展览与新闻<br>印刷的力量<br>现代的版面<br>文字与图像<br>城市的声音<br>阅读的节奏<br>时代的切片<br>信息的重量<br>铅字的痕迹<br>一九五八年</div><div class=\"paperline\">die<br>Zeitung</div><div class=\"issue\">Basel<br>1958</div>"],["字形","恢复自然比例","把 BERLIN 收窄、拉高，像一排建筑压在页顶。下半部留给细读。切换字宽，比较同一个词的视觉重量。",5,72,17,"<div class=\"city\">BERLIN</div><div class=\"berlin\">城市<br>轮廓</div><div class=\"berlinnote\">Berlin, 1963<br>Emil Ruder<br><br>一行字母，六栋建筑。<br>从远处看，先读到轮廓。</div>"],["分类","改按行交排","把汉字按部首分成水、木、口、日四组，让分类本身长成阶梯。交叉重排，看看还找不找得到共同笔画。",4,62,22,"<div class=\"alpha\">部首<br>索引</div><div class=\"radicals\"><span><em>氵</em>江河湖海</span><span><em>木</em>林枝树根</span><span><em>口</em>唱响呼吸</span><span><em>日</em>明晴映晚</span></div><div class=\"type\">typo<br>graphie</div>"],["尺度","缩小主字","把剧名的首字当成图形，远看只见轮廓。缩到正文尺度后，信息仍在，远处的观看者还能被吸引吗？",71,54,22,"<div class=\"opera\">Opernhaus Zürich</div><div class=\"cast\"><span>美狄亚<br>Medea</span><span>苏黎世歌剧院<br>1972</span><span>歌剧海报<br>尺度研究</span></div><div class=\"single\">美</div>"],["接边","错开起点","让放大的数字和下方奖项说明共用一条垂直边。移开文字，比较奖项与展览信息之间的联系。",5,51,25,"<div class=\"win\">1.</div><div class=\"prize\">preis</div><div class=\"car\">头奖　雪铁龙汽车<br>展览与竞赛</div><div class=\"sale\">8.—19. April<br>Zürich　1958</div><div class=\"overline\">Citroën　/　Karl Gerstner & Markus Kutter</div>"],["结构","打散键列","打字机的键帽给了页面一套横向节拍。让按键错位，观察上面的文字还能否与它们对齐。",8,49,24,"<div class=\"olivetti\">olivetti</div><div class=\"typeinfo\"><span>俯视<br>物件</span><span>60 台<br>打字机</span><span>苏黎世<br>1961</span></div><div class=\"keys\"></div>"],["温度","收起织纹","两组交错的细线围出一处屋檐，和原作中围巾的形状呼应。收起纹理，看看留白里的温度还在不在。",6,46,20,"<div class=\"cold\">Winterhilfe<br>1969</div><div class=\"weave\"><i></i><i></i></div><div class=\"warm\">冬日救助　/　secours d’hiver　/　soccorso d’inverno</div>"]];
+const ed=$('.edition'),experiment=$('#experiment');
+let hero=0,pool=[],active=0;
+const route=()=>Number(location.hash.match(/^#plate-(0[1-9]|1[0-2])$/)?.[1]||0)-1;
+function draw(i){
+ hero=i;
+ const [topic,test,about,x,y,width,markup]=scenes[i],w=works[i];
+ ed.className='edition p'+(i+1);
+ const ref=$('#cover');
+ ref.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+width+'%';
+ $('.art').innerHTML=markup;
+ if(i===7)all('.radicals span').forEach((line,n)=>line.style.setProperty('--n',n));
+ if(i===10){
+  for(const [k,v] of [...'123456789QWERTYUIOASDFGHJKL'].entries()){
+   const key=document.createElement('span');key.textContent=v;
+   key.style.cssText='--shift:'+((k*7)%5-2)*.36+'cqw;--drop:'+((k*13)%7-3)*.47+'cqw;--tilt:'+((k*29)%40-20)+'deg';
+   $('.keys').append(key)
+  }
+ }
+ showImage($('#heroimage'),w);
+ $('h1').textContent=w.title;
+ $('#caption').textContent=label(i)+' · '+w.year+'　/　'+w.author;
+ $('.folio').innerHTML='<b>'+num(i)+'</b> / 12　'+topic;
+ $('#observation').textContent=about;
+ $('#sourceNote').textContent=w.note;
+ experiment.textContent=test;experiment.setAttribute('aria-pressed','false');
+ all('.steps button').forEach((b,n)=>b.setAttribute('aria-current',n===i?'page':'false'));
+ document.title=num(i)+' '+w.title+' · 瑞士国际主义 / Design Atlas'
+}
+function go(index){
+ const i=(index+12)%12;
+ history.replaceState(null,'','#plate-'+num(i));
+ draw(i);window.scrollTo(0,0);
+}
+scenes.forEach(([name],i)=>{
+ const b=document.createElement('button');b.textContent=num(i);b.title=name;b.setAttribute('aria-label',num(i)+' '+name);b.onclick=()=>go(i);$('.steps').append(b)
+});
+experiment.onclick=()=>{
+ const off=ed.classList.toggle('off');
+ experiment.setAttribute('aria-pressed',String(off));experiment.textContent=off?'恢复版式':scenes[hero][1];
+ if(hero===7)all('.radicals span').forEach((e,n)=>{e.innerHTML=off?['江林唱明','河枝响晴','湖树呼映','海根吸晚'][n]:['<em>氵</em>江河湖海','<em>木</em>林枝树根','<em>口</em>唱响呼吸','<em>日</em>明晴映晚'][n]})
+};
+$('#back').onclick=()=>go(hero-1);$('#next').onclick=()=>go(hero+1);
+draw(Math.max(0,route()));
+addEventListener('hashchange',()=>{if(route()>=0){draw(route());scrollTo(0,0)}});
+addEventListener('keydown',e=>{
+ if(dlg.open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input')||scrollY>$('.hero').offsetHeight*.85)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(hero+(e.key==='ArrowLeft'?-1:1))}
+});
+const dlg=$('dialog');
+function read(i,indices){
+ pool=indices;active=i;const w=works[i];
+ showImage($('#dimg'),w);$('#dname').textContent=label(i);$('#dno').textContent='001 / '+num(i)+'　'+w.group;
+ $('#dauthor').textContent=w.author+'　/　'+w.year;
+ $('#dtitle').textContent=w.title;$('#dread').textContent=w.note;$('#dtry').textContent='试读　'+w.tip;$('#dlink').href=w.url;
+ $('#dcount').textContent=(pool.indexOf(i)+1)+' / '+pool.length;
+ $('#dprev').disabled=$('#dnext').disabled=pool.length<2;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+const ids=works.map((_,i)=>i);
+$('#zoom').onclick=$('#cover').onclick=()=>read(hero,ids);
+function advance(d){const i=pool[(pool.indexOf(active)+d+pool.length)%pool.length];go(i);read(i,pool)}
+$('#dprev').onclick=()=>advance(-1);$('#dnext').onclick=()=>advance(1);
+dlg.onkeydown=e=>{if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)};
+$('.close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
+const cats=['全部','几何','文字','摄影','物件'];
+choices('#filters',cats,k=>{
+ const visible=ids.filter(i=>!k||works[i].group===cats[k]);$('#wall').replaceChildren();
+ for(const i of visible){
+  const w=works[i],b=document.createElement('button'); b.className='work';
+  b.innerHTML='<span class="frame"><img alt=""></span><span class="flex spread"><strong>'+label(i)+'</strong><small>'+w.year+'</small></span><span class="meta">'+w.author+'</span>';
+  showImage(b.querySelector('img'),w);b.onclick=()=>{go(i);$("#cover").focus({preventScroll:true})};$('#wall').append(b);
+ }
+});
+const comps=all('.compare figure'),sets=[[0,2],[3,4],[8,9]];
+function select(side,i){
+ const figure=comps[side],w=works[i];figure.querySelector('select').value=i;
+ showImage(figure.querySelector('img'),w);figure.querySelector('h3').textContent=w.title;
+ figure.querySelector('p').textContent=w.note;
+}
+comps.forEach((fig,side)=>{
+ const s=fig.querySelector('select');
+ ids.forEach(i=>s.add(new Option(num(i)+'　'+label(i)+'　'+works[i].year,i)));
+ s.onchange=()=>{select(side,Number(s.value));all('#pairs button').forEach(b=>b.setAttribute('aria-pressed','false'))};
+});
+choices('#pairs',['节奏','动作','尺度'],k=>sets[k].forEach((i,side)=>select(side,i)));
+choices('#modes',['标题主导','时间主导'],k=>{
+ const i=k?2:8,w=works[i];showImage($('#ref'),w);
+ $('#refname').textContent=label(i)+' / '+w.year;$('#refnote').textContent=w.tip;
+ $('.poster').classList.toggle('time',!!k);
+ $('#exp').textContent=k?'乙　先找到集合时间':'甲　先读到一句邀请';
+ $('#expnote').textContent=k?'沿右栏向下找时间、地点和参与条件。左边只留四个字，观察留白能否帮你更快定位。':'把字放大到接近图像的尺度。缩小版面后，观察“看”的横画是否还清晰，社团名称是否仍能被找到。';
+});
+$('#guides').onchange=e=>$('.poster').classList.toggle('guides',e.target.checked);
+const details=all('details');
+function sync(){$('#expand').textContent=details.every(d=>d.open)?'收起全部　−':'展开全部　＋'}
+details.forEach(d=>d.ontoggle=sync);$('#expand').onclick=()=>{const open=details.some(d=>!d.open);details.forEach(d=>d.open=open);sync()};
+</script></html>
