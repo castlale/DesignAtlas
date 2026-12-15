@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>Design Atlas · 小尺寸</title>
+  <rect x=".15" y=".15" width="15.7" height="15.7" rx="3.6" fill="#123831" stroke="#4d7069" stroke-width=".3"/>
+  <path fill="#ff6345" d="M3 3.7 5.55 4.2 4.1 12.9 1.55 12.4Z"/>
+  <rect x="6.65" y="2.6" width="2.7" height="10.8" fill="#ff9b58"/>
+  <path fill="#ffe5b9" d="M10.45 4.2 13 3.7 14.45 12.4 11.9 12.9Z"/>
+</svg>

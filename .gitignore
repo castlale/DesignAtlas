@@ -1,3 +1,10 @@
 # 本机研读资料、临时页面和 Eagle 导入记录
 .local/
 **/__pycache__/
+desktop/bin/
+desktop/obj/
+.agent-memory/
+.agent-teams/
+.vs/
+*.user
+*.suo
