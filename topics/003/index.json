@@ -1,0 +1,164 @@
+{
+  "id": "003",
+  "title": "DaVinci Resolve",
+  "summary": "工具很多，为什么画面还在中心？从三层灰、对齐的数值和一条很细的选中线，读出专业软件的秩序。",
+  "presentation": "panels",
+  "works": [
+    {
+      "id": "tracks",
+      "name": "剪辑页 · Edit",
+      "title": "哪一层灰离照片最近？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "从左侧素材栏向右看，工具条稍暗，预览周围又暗一层。双预览合占约六成宽，右边只留给短标签和数值。画面周围没有大面积亮色，最亮的部分留给了影像。",
+      "tip": "把工作台的几层灰调成一样，再看看工具区和画面区是否还容易分清。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit@2x.jpg?_v=1776043038"
+    },
+    {
+      "id": "range",
+      "name": "快编页 · Cut",
+      "title": "一长一短，两种尺度",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "横跨工作区的蓝色窄带只保留片段轮廓，下面一排则能看清每一帧的内容。两处细红线把大范围和局部关联起来，下方的图因此可以放得更大。",
+      "tip": "为长图册增加一条全册缩略带，标出正在看的跨页。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/cut@2x.jpg?_v=1776043037"
+    },
+    {
+      "id": "nodes",
+      "name": "调色页 · Color",
+      "title": "颜色最丰富的地方在哪？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "上方中央看画面，右边节点图用连线表示关系。下方色轮和右侧波形各有一块固定区域，邻近工具仍是灰的。彩色聚在需要读颜色的地方。",
+      "tip": "给调色面板做灰阶草稿，只给真实色样、数据和当前焦点补色。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/color@2x.jpg?_v=1776043036"
+    },
+    {
+      "id": "pool",
+      "name": "素材池 · 缩略图",
+      "title": "照片之间要隔多远？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "两行缩略图之间只留一道暗缝。图像直接铺进等大的矩形，名称没有叠在照片中央。工具收在上边，网格符号比旁边的列表符号更亮。",
+      "tip": "排一组明暗差异很大的照片，逐步收窄间距，找到相邻轮廓粘连的一刻。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/edit/",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/edit/import/import-lg.jpg?_v=1601358736"
+    },
+    {
+      "id": "inspector",
+      "name": "检查器 · 参数",
+      "title": "文字参差，数字整齐",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "右栏把分组名、数值框和末端小符号分成不同的竖列。组名粗，数值小，深色凹框给可改数字圈定位置。左上圆形放大镜是官网讲解标注。",
+      "tip": "把参数换成长中文名，保持数值和复位符号的位置不随字数变化。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/cut/",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/cut/inspector/inspector-sm@2x.jpg?_v=1774496441"
+    },
+    {
+      "id": "key",
+      "name": "关键帧 · 曲线",
+      "title": "同一条线有几种身份？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "片段外沿是一圈红，下面又有一根红曲线。前者紧贴矩形边界，后者落在坐标区，曲线上两个白圆点格外显眼。位置和形状让相近的颜色可以共用。",
+      "tip": "选中范围用轮廓，可拖动位置用实心点。去色后再辨认一次。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/edit/",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/edit/curve/curve-sm@2x.jpg?_v=1642655375"
+    },
+    {
+      "id": "hsl",
+      "name": "限定器 · HSL",
+      "title": "三条滑杆为什么不同色？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "上面一条走完整个色相，中间一条逐渐变蓝，最下面是黑到白。三条范围的端点都由小手柄界定。色带直接预告了参数改变的方向。",
+      "tip": "颜色工具可以用渐变解释变量。字号、间距等参数换成大小示例更直接。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/color/correction/ui-screen/ui-screen-xl.jpg?_v=1649312907"
+    },
+    {
+      "id": "curve",
+      "name": "曲线 · 对照",
+      "title": "网格该有多亮？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "官网把相似的两幅人像并置，曲线面板从下方压入。面板里能同时看到网格、分布和斜线，最细的网格退在后面，彩色通道仍能分开。",
+      "tip": "先只画数据，再把标尺加到刚好能定位的位置，检查曲线是否仍清楚。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/color/autocontrast/custom-curves.jpg?_v=1774414343"
+    },
+    {
+      "id": "drop",
+      "name": "剪辑页 · 拖入示意",
+      "title": "何时才需要一列动作？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "图里缩小的画面横跨两个预览，右边列出多个带图标的去向。文字就靠在目标区域的外侧。箭头是官网对操作方向的说明，静帧无法确定出现时长。",
+      "tip": "在选片工具里只在拖动时提示目标区，取消拖动后检查提示是否消失。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/edit/",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/edit/timeline/timeline-xl.jpg?_v=1649744606"
+    },
+    {
+      "id": "nav",
+      "name": "局部 · 模式条",
+      "title": "一条红线够不够？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "底部 Edit 图标所在位置有一块更暗的底，文字变亮，图标有颜色，底缘还压着一条很短的暖色线。三个提示都扎在当前这一格，没有扫过整条栏。",
+      "tip": "把模式栏变为灰度，检查亮字和深底能否单独说明当前位置。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit@2x.jpg?_v=1776043038",
+      "focus": [
+        30,
+        94,
+        40,
+        6
+      ]
+    },
+    {
+      "id": "values",
+      "name": "局部 · 右侧检查器",
+      "title": "怎样让小字成列？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "右侧一组短标签从相近位置起排，滑杆共用轨道宽度，参数值又在右方形成一列。细小的菱形落在数字外边。沿一列上下读，不必反复横穿整行。",
+      "tip": "把一组参数改成不同位数，检查小数点、单位和按钮能否保持稳定。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit@2x.jpg?_v=1776043038",
+      "focus": [
+        83,
+        3,
+        17,
+        43
+      ]
+    },
+    {
+      "id": "nodes-detail",
+      "name": "局部 · 节点关系",
+      "title": "缩小后还剩什么？",
+      "author": "Blackmagic Design",
+      "year": "2026-12-14 查阅",
+      "note": "节点里有很小的照片，卡片之间则有清晰的线和端点。即使看不清每张图的内容，几排节点间的转向仍然可读。远看关系，近看内容。",
+      "tip": "把项目版本关系图缩到四分之一，检查分支和汇合点有没有混在一起。",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "imageUrl": "https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/color@2x.jpg?_v=1776043036",
+      "focus": [
+        71,
+        6,
+        29,
+        45
+      ]
+    }
+  ],
+  "palette": [
+    "#17181C",
+    "#212226",
+    "#28292E",
+    "#191919"
+  ]
+}

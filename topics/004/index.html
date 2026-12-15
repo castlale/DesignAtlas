@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>004 · ARC Raiders · 界面研读</title>
+<style>
+*{box-sizing:border-box}body{--hi:#b7fc1f;background:#101411;color:#f5f5ef;margin:0 auto;max-width:1660px;padding:3vw;font:17px/1.75 "Microsoft YaHei UI",sans-serif}
+.radial{background:#102033;--hi:#ffbf34;color:#faeee0}.panels{background:#191a1e;--hi:#ff887a}
+header,footer,nav,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font:900 clamp(28px,4vw,66px)/1.1 Arial;margin:0 0 15px;color:var(--hi)}.contrast h1{background:var(--hi);padding:5px 16px;color:#121412;text-transform:uppercase}
+main{display:grid;grid-template-columns:minmax(270px,28%) 1fr;gap:4vw;margin:3vw 0}small,b,a{color:var(--hi)}h2{font-size:clamp(25px,2.4vw,44px);line-height:1.32;margin:.6em 0}button,select{background:#383b41;border:0;color:white;font:inherit;cursor:pointer;padding:7px 15px}button:disabled{opacity:.45}button:hover:not(:disabled),button.on{background:var(--hi);color:#111}.radial button{border-radius:50px}
+figure{margin:0;align-self:center}#view{overflow:hidden;position:relative;background:#080b10;aspect-ratio:16/9;cursor:zoom-in}img{display:block;width:100%;height:100%;object-fit:contain;position:absolute}#lab{aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#23262c}#lab span{position:absolute;font-size:2.55cqw;display:grid;place-items:center;font-weight:bold;white-space:nowrap}
+aside{margin:15px 0}input{accent-color:var(--hi);max-width:40vw}#source,#sample{font-size:14px}#sample{margin-bottom:8px;color:var(--hi)}#source{gap:6px 14px}#source button{font-size:14px;padding:4px 10px}select{max-width:100%}dialog{background:#090909;width:98vw;height:96vh;padding:0;border:0}dialog img{position:static;cursor:zoom-in}dialog img.enlarge{width:auto;height:auto;cursor:zoom-out}dialog button{position:fixed;top:4vh;right:4vw}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:14px}figure{width:100%;order:-1}header{margin:18px 0}button,select{font-size:14px;padding:7px 10px}body{padding:5vw}input{width:130px}footer{margin:25px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}footer select{width:100%;min-width:0}#lab span{font-size:3.35cqw}.radial #lab span{font-size:3cqw}}
+</style>
+<header><h1>ARC Raiders</h1><nav><button id="ref">界面研读</button><button id="test">中文试排</button></nav></header>
+<main><article><small></small><h2></h2><p></p><b></b></article><figure><div id="view" tabindex="0" role="button" aria-label="放大完整原图"><img alt=""></div><div id="sample" hidden>原创试排 · 校园影像志</div><div id="lab" hidden></div><aside id="settings" hidden><label for="slide"></label><input type=range min=0 max=100 id="slide" value=72><button id="long">切换长短名</button><button id="reset">复原</button></aside><aside id="source"></aside></figure></main>
+<footer><button id="prev">← 上一件</button><select aria-label="选择研读页"></select><button id="next">下一件 →</button></footer>
+<dialog><button id="close">关闭</button><img alt="完整原图"></dialog>
+<script>
+const data={"id": "004", "title": "ARC Raiders", "summary": "半透明轮盘、奶油白说明页和一枚黄色按钮。画面很满时，菜单怎样挤出一块能读的地方？", "presentation": "radial", "works": [{"id": "street", "name": "标记轮盘 · Ping", "title": "圆心为什么要空着？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "图标贴着外圈排开，中心只留一个很小的取消提示。半透明暗圆压住天空和草地，人物轮廓还能穿过菜单。圆心是视线回来的地方。", "tip": "调小半径，让八个中文短词挨近，找到开始互相干扰的位置。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/d/de/Ping_wheel.jpg"}, {"id": "light", "name": "表情轮盘 · Emote", "title": "动作要占多少面积？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "手掌、笑脸和全身姿势共享一圈。全身图形细长，手势是紧凑的白块。外框一样大时，露出来的白色面积仍决定了哪些图标更重。", "tip": "给一套工具图标做黑白剪影，比较实际墨量，再调尺寸。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/7/7f/Emoji_wheel.jpg"}, {"id": "time", "name": "快捷轮盘 · Quick use", "title": "两圈信息如何错开？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "外圈放物品图像，数字小签往里面收。图像说明是什么，短签提供另一个识别线索。空出的左半圈让这一组看起来明显偏右。", "tip": "把快捷键收在内圈，检验数字与对应图标能否沿同一条半径找到。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/a/ab/Quick_use_wheel.jpg"}, {"id": "make", "name": "制作页 · Crafting", "title": "一件物品的三个尺度", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "左边小格展示选项，中间把当前物品单独放大，右侧暖白纸面排进说明。三个区域共用同一件东西，视线由选择移到核对，再落到操作。", "tip": "做作品模板选择器时先放大示例，让参数只占右边一栏。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg"}, {"id": "map", "name": "地图页 · Map", "title": "哪里能盖住地图？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "任务从左边伸进来，右上角图例叠在地图上，两侧都压了深色。中间留给路线和标记，底部按键提示另起一排。图形的密度决定遮罩应该下多重。", "tip": "给校园摄影地图加说明层，先检查人最想看的位置有没有被卡片挡住。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/4/44/In-game_map.jpg"}, {"id": "journal", "name": "日志页 · Logbook", "title": "两列为什么不等高？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "左侧 DAILY 和右侧 TRIALS 从同一高度开始，条目数却不同。每条里重复出现细进度条，读者可以按相同的行距往下找，短列自然结束。", "tip": "把本期和往期选稿分两列，让短列在最后一件自然收尾。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/4/4c/Logbook.jpg"}, {"id": "settings", "name": "设置页 · General", "title": "解释跟焦点一起走", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "左边一行一项，值靠右。最上方的当前行有一圈较亮的描边。右上角暖白块重复了该行名字，解释只占一处，不必在每行下面再排一段。", "tip": "把导出选项的长说明集中到右侧，重复选项名以防看错。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/0/04/Settings.jpg"}, {"id": "inventory", "name": "物品页 · Inventory", "title": "空格也在说明容量", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "连续的小方格里，有些只剩轮廓，有些左下角带颜色。大格和小格放在同一排标题下。空格传达还有多少位置，组与组之间却干脆断开。", "tip": "给一张限定九幅的组照留下空槽。自由图库就别画多余的框。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/e/e3/Inventory_%28default%29.jpg"}, {"id": "cta", "name": "局部 · 动作区", "title": "黄只占最后一行", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "右边说明块的大部分面积留给名称、数值和空隙。黄色被收进底边的一枚长圆按钮，文字和按键符号都用深色。靠近它的材料信息仍在浅底上。", "tip": "把“应用模板”留在摘要底边，把“查看说明”退回普通文字。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg", "focus": [69, 10, 28, 80]}, {"id": "states", "name": "局部 · 选项矩阵", "title": "一块浅底如何指向详情？", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "放大左边的矩阵。多数格子压暗，只在角落留小色块。当前格整块变浅，和远处的说明页同色。拿掉连线仍能猜出哪个项目正被讲解。", "tip": "在缩略图上同时试角标和整格反白，分别表示分类和当前选择。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg", "focus": [4, 11, 27, 63]}, {"id": "rows", "name": "局部 · 设置行", "title": "左右两端各管一件事", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "名称从同一条左边线出发，值和方向符号向右靠。组名下的一小段空隙切开长清单。只扫右边也能比较哪些行是开或关。", "tip": "用三种长度的中文选项名检查右侧数值是否仍排成一列。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/0/04/Settings.jpg", "focus": [4, 9, 47, 59]}, {"id": "bars", "name": "局部 · 进度条", "title": "颜色相同，长度不同", "author": "Embark · ARC Raiders Wiki", "year": "2026-12-14 查阅", "note": "右列每张深底条目里都有窄横条，下方还留了数值。横条可以比较完成了多少，文字用于核对具体数量。两种信息的精度不一样。", "tip": "试给归档任务同时展示进度和剩余张数，完成后保留明确的完成字样。", "url": "https://arcraiders.wiki/wiki/Game_UI", "imageUrl": "https://arcraiders.wiki/w/images/4/4c/Logbook.jpg", "focus": [49, 11, 29, 66]}], "palette": ["#0B0D1A", "#FAEEE0", "#FFBC13"]},items=data.works,mode=data.presentation,q=s=>document.querySelector(s),show=(s,t)=>q(s).textContent=t;
+document.body.className=mode;
+const wheel=mode==='radial',bright=mode==='contrast',view=q('#view'),lab=q('#lab'),slide=q('#slide'),index=q('select'),dialog=q('dialog');
+const images=new Map();
+let n=0,extended=false;
+function experiment(){
+ lab.hidden=false;
+ q('#settings').style.display='flex';
+ q('#long').style.display=wheel?'':'none';
+ show('label',wheel?'轮盘半径':bright?'亮色面积':'面板明差');
+ draw();
+}
+items.forEach((v,i)=>index.add(new Option(String(i+1).padStart(2,'0')+'  '+v.name,i)));
+function read(i){
+ n=i;index.value=i;let w=items[n],img=q('#view img'),src=images.get(w.imageUrl);
+ [view,q('#source'),q('footer')].forEach(x=>x.style.display='');lab.hidden=true;q('#settings').style.display='none';
+ q('#ref').className='on';q('#test').className='';
+ q('#prev').disabled=!n;q('#next').disabled=n===items.length-1;
+ show('small',data.id+' / '+String(n+1).padStart(2,'0')+'　'+w.name);show('h2',w.title);show('p',w.note);show('b',w.tip);
+ const source=q('#source');
+ show('#source',w.author+(w.focus?'　局部 '+w.focus.join('% / ')+'%':''));
+ for(const [caption,url] of [['出处 ↗',w.url],['原图 ↗',w.imageUrl]]){
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=caption;source.append(a);
+ }
+ const choose=document.createElement('button');
+ choose.textContent=src?'更换本地图':'载入本地原图';
+ choose.onclick=()=>{
+  const picker=document.createElement('input');picker.type='file';picker.accept='image/png,image/jpeg';
+  picker.onchange=()=>{
+   const file=picker.files[0];if(!file)return;
+   const url=URL.createObjectURL(file),probe=new Image();
+   probe.onload=()=>{
+    if(images.has(w.imageUrl))URL.revokeObjectURL(images.get(w.imageUrl));
+    images.set(w.imageUrl,url);if(items[n].imageUrl===w.imageUrl)read(n);
+   };
+   probe.onerror=()=>{URL.revokeObjectURL(url);choose.textContent='无法读取，请重选'};
+   probe.src=url;
+  };picker.click();
+ };source.append(choose);
+ q('#sample').hidden=!!src;
+ if(!src){view.style.display='none';experiment();return}
+ img.alt=w.name;img.onload=()=>{let [x,y,b,h]=w.focus||[0,0,100,100];view.style.aspectRatio=img.naturalWidth*b/(img.naturalHeight*h);view.style.maxHeight='60vh';
+ view.style.width='min(100%, '+(60*img.naturalWidth*b/(img.naturalHeight*h))+'vh)';view.style.margin='auto';
+ img.style.cssText='width:'+10000/b+'%;height:'+10000/h+'%;left:'+(-100*x/b)+'%;top:'+(-100*y/h)+'%'};
+ img.src=src;
+}
+function draw(){
+ const val=slide.value/100;lab.replaceChildren();
+ function block(name,x,y,w,h,bg,ink='#fff',radius='0'){
+ let s=document.createElement('span');s.textContent=name;Object.assign(s.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',background:bg,color:ink,borderRadius:radius});lab.append(s)}
+ if(wheel){
+ ['收藏','比较','放大','批注','移出','标星','分享','归档'].forEach((s,i)=>{let a=i*Math.PI/4,r=9+val*33;
+ block(extended?['加入收藏夹','添加到对照组','放大至原始尺寸','写一条批注','移出本期','设为星标','分享给同伴','归档至图库'][i]:s,50+Math.sin(a)*r*.5625-(extended?10:5),45-Math.cos(a)*r,extended?20:10,10,i===1?'var(--hi)':'#384352',i===1?'#111':'white','50px')});
+ block('选片',46,46,8,8,'transparent')
+ }else if(bright){
+ block('选择封面',2,8,30,15,'transparent','var(--hi)');
+ ['清晨的操场','礼堂灯亮以后','雨里的教学楼','回宿舍的路'].forEach((s,i)=>block((i===1?'◆ ':'')+s,36,9+i*22,60,18,i===1?'#fff':'linear-gradient(90deg,#b7fc1f '+slide.value+'%,#353535 0)',i===1?'#111':'#fff'));
+ for(const s of [...lab.children].slice(1)){if(s.textContent.startsWith('◆'))continue;let t=s.cloneNode(true);t.style.color='#111';t.style.clipPath='inset(0 '+(100-slide.value)+'% 0 0)';lab.append(t)}
+ }else{
+ const gray=x=>'hsl(230 5% '+(14+x*val)+'%)';block('素材',2,4,21,73,gray(14));block('03　预览',25,4,50,73,gray(-10));block('参数',77,4,21,73,gray(14));block('素材　　 对照　　 调整　　 导出',2,80,96,16,gray(7));block('',51,95,9,1,'var(--hi)')}
+}
+q('#test').onclick=()=>{q('#sample').hidden=true;[view,q('#source'),q('footer')].forEach(x=>x.style.display='none');experiment();q('#ref').className='';q('#test').className='on';show('small','原创试排　/　校园影像志');show('h2',wheel?'长名字还能放进轮盘吗？':bright?'哪里才是当前稿？':'灰阶能隔开面板吗？');show('p',items[0].tip);show('b',wheel?'点切换长短名，对照标签重叠的位置。':bright?'白底和菱形的位置保持不变。':'只改变背景的明暗，文字与焦点位置不动。')};
+q('#ref').onclick=()=>read(n);q('#prev').onclick=()=>read(n-1);q('#next').onclick=()=>read(n+1);index.onchange=()=>read(+index.value);
+slide.oninput=draw;q('#long').onclick=()=>{extended=!extended;draw()};q('#reset').onclick=()=>{slide.value=72;extended=false;draw()};
+view.onclick=()=>{q('dialog img').src=images.get(items[n].imageUrl);q('dialog img').className='';dialog.showModal()};view.onkeydown=e=>{if(e.key==='Enter')view.click()};q('#close').onclick=()=>dialog.close();q('dialog img').onclick=e=>e.target.classList.toggle('enlarge');read(0)
+</script></html>

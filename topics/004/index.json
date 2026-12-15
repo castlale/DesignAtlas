@@ -1,0 +1,169 @@
+{
+  "id": "004",
+  "title": "ARC Raiders",
+  "summary": "半透明轮盘、奶油白说明页和一枚黄色按钮。画面很满时，菜单怎样挤出一块能读的地方？",
+  "presentation": "radial",
+  "works": [
+    {
+      "id": "street",
+      "name": "标记轮盘 · Ping",
+      "title": "圆心为什么要空着？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "图标贴着外圈排开，中心只留一个很小的取消提示。半透明暗圆压住天空和草地，人物轮廓还能穿过菜单。圆心是视线回来的地方。",
+      "tip": "调小半径，让八个中文短词挨近，找到开始互相干扰的位置。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/d/de/Ping_wheel.jpg"
+    },
+    {
+      "id": "light",
+      "name": "表情轮盘 · Emote",
+      "title": "动作要占多少面积？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "手掌、笑脸和全身姿势共享一圈。全身图形细长，手势是紧凑的白块。外框一样大时，露出来的白色面积仍决定了哪些图标更重。",
+      "tip": "给一套工具图标做黑白剪影，比较实际墨量，再调尺寸。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/7/7f/Emoji_wheel.jpg"
+    },
+    {
+      "id": "time",
+      "name": "快捷轮盘 · Quick use",
+      "title": "两圈信息如何错开？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "外圈放物品图像，数字小签往里面收。图像说明是什么，短签提供另一个识别线索。空出的左半圈让这一组看起来明显偏右。",
+      "tip": "把快捷键收在内圈，检验数字与对应图标能否沿同一条半径找到。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/a/ab/Quick_use_wheel.jpg"
+    },
+    {
+      "id": "make",
+      "name": "制作页 · Crafting",
+      "title": "一件物品的三个尺度",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "左边小格展示选项，中间把当前物品单独放大，右侧暖白纸面排进说明。三个区域共用同一件东西，视线由选择移到核对，再落到操作。",
+      "tip": "做作品模板选择器时先放大示例，让参数只占右边一栏。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg"
+    },
+    {
+      "id": "map",
+      "name": "地图页 · Map",
+      "title": "哪里能盖住地图？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "任务从左边伸进来，右上角图例叠在地图上，两侧都压了深色。中间留给路线和标记，底部按键提示另起一排。图形的密度决定遮罩应该下多重。",
+      "tip": "给校园摄影地图加说明层，先检查人最想看的位置有没有被卡片挡住。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/4/44/In-game_map.jpg"
+    },
+    {
+      "id": "journal",
+      "name": "日志页 · Logbook",
+      "title": "两列为什么不等高？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "左侧 DAILY 和右侧 TRIALS 从同一高度开始，条目数却不同。每条里重复出现细进度条，读者可以按相同的行距往下找，短列自然结束。",
+      "tip": "把本期和往期选稿分两列，让短列在最后一件自然收尾。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/4/4c/Logbook.jpg"
+    },
+    {
+      "id": "settings",
+      "name": "设置页 · General",
+      "title": "解释跟焦点一起走",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "左边一行一项，值靠右。最上方的当前行有一圈较亮的描边。右上角暖白块重复了该行名字，解释只占一处，不必在每行下面再排一段。",
+      "tip": "把导出选项的长说明集中到右侧，重复选项名以防看错。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/0/04/Settings.jpg"
+    },
+    {
+      "id": "inventory",
+      "name": "物品页 · Inventory",
+      "title": "空格也在说明容量",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "连续的小方格里，有些只剩轮廓，有些左下角带颜色。大格和小格放在同一排标题下。空格传达还有多少位置，组与组之间却干脆断开。",
+      "tip": "给一张限定九幅的组照留下空槽。自由图库就别画多余的框。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/e/e3/Inventory_%28default%29.jpg"
+    },
+    {
+      "id": "cta",
+      "name": "局部 · 动作区",
+      "title": "黄只占最后一行",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "右边说明块的大部分面积留给名称、数值和空隙。黄色被收进底边的一枚长圆按钮，文字和按键符号都用深色。靠近它的材料信息仍在浅底上。",
+      "tip": "把“应用模板”留在摘要底边，把“查看说明”退回普通文字。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg",
+      "focus": [
+        69,
+        10,
+        28,
+        80
+      ]
+    },
+    {
+      "id": "states",
+      "name": "局部 · 选项矩阵",
+      "title": "一块浅底如何指向详情？",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "放大左边的矩阵。多数格子压暗，只在角落留小色块。当前格整块变浅，和远处的说明页同色。拿掉连线仍能猜出哪个项目正被讲解。",
+      "tip": "在缩略图上同时试角标和整格反白，分别表示分类和当前选择。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/c/c4/Crafting_%28default%29.jpg",
+      "focus": [
+        4,
+        11,
+        27,
+        63
+      ]
+    },
+    {
+      "id": "rows",
+      "name": "局部 · 设置行",
+      "title": "左右两端各管一件事",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "名称从同一条左边线出发，值和方向符号向右靠。组名下的一小段空隙切开长清单。只扫右边也能比较哪些行是开或关。",
+      "tip": "用三种长度的中文选项名检查右侧数值是否仍排成一列。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/0/04/Settings.jpg",
+      "focus": [
+        4,
+        9,
+        47,
+        59
+      ]
+    },
+    {
+      "id": "bars",
+      "name": "局部 · 进度条",
+      "title": "颜色相同，长度不同",
+      "author": "Embark · ARC Raiders Wiki",
+      "year": "2026-12-14 查阅",
+      "note": "右列每张深底条目里都有窄横条，下方还留了数值。横条可以比较完成了多少，文字用于核对具体数量。两种信息的精度不一样。",
+      "tip": "试给归档任务同时展示进度和剩余张数，完成后保留明确的完成字样。",
+      "url": "https://arcraiders.wiki/wiki/Game_UI",
+      "imageUrl": "https://arcraiders.wiki/w/images/4/4c/Logbook.jpg",
+      "focus": [
+        49,
+        11,
+        29,
+        66
+      ]
+    }
+  ],
+  "palette": [
+    "#0B0D1A",
+    "#FAEEE0",
+    "#FFBC13"
+  ]
+}
