@@ -1,5 +1,7 @@
 # Design Atlas · Windows P2 每日研究
 
+桌面端负责看作品、比较和选稿。[整个系统](../docs/system.md)还包括创作判断、研究与复盘。首次使用可从[项目工具包](../kit/README.md)开始，示例与个人档案分开保管。
+
 [桌面路线及验收进度](../docs/roadmap.md)　／　[项目决策记录](../docs/decisions.md)
 
 ## 图谱中的专题

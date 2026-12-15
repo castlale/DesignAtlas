@@ -2,63 +2,31 @@
 
 [English](README.md) · **简体中文**
 
-[下载 Windows x64 版 0.3.6](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6) · [使用与构建](desktop/README.md)
+Design Atlas 是一套让人与 AI 一起研究设计、做出选择、积累审美判断的系统。它关心一件作品为什么打动人，也关心同一种手法到了下个项目，什么时候应该放弃。
 
-安装 .NET 10 桌面运行时后，完整解压 ZIP 并运行 DesignAtlas.exe。首次打开为空白工作台。发行包不含个人图例、Eagle 库、画布或选稿。
+**先试一个问题。** 隔着一条街，你希望路人先认出什么？看[瑞士专题](docs/swiss-style.md)开头的三张音乐会海报。一张用圆提示节奏，一张把节目单排成一整块，另一张把半张纸留给系列名。换成手机里的一张邀请函，你还会选同一张吗？
 
-一个以 Eagle 为素材库的个人设计工作台。选择一件作品，亲手改变它的一处设计关系，再用自己的内容试一试。
+[从一场虚构的听音会走完整个流程](examples/listening-room/README.md) · [按设计问题找作品](docs/atlas.md) · [拿一份空白项目模板](kit/README.md)
 
-Windows 桌面端从[当前路线与验收进度](docs/roadmap.md)开始。另见[项目决策记录](docs/decisions.md)和[运行与测试说明](desktop/README.md)。
+## 怎么用这套系统
 
-| 档案 | 在浏览器打开 | 研究稿 | 从哪里开始 |
-| --- | --- | --- | --- |
-| 001 瑞士国际主义 | [版式实验](swiss.html) | [阅读全文](docs/swiss-style.md) | 依次看三张音乐会海报如何组织阅读 |
-| 002 孟菲斯 | [互动展柜](memphis.html) | [阅读全文](docs/memphis.md) | 找到 Super，拿走轮子，再转动 Tahiti 的灯头 |
-
-下载或克隆后用浏览器打开对应 HTML。GitHub 的代码预览不会运行网页。两份档案都用“一起看见”做中文试排，便于用同一份内容检验不同设计选择。
-
-**002　孟菲斯　·　物件会说话**
-
-在展柜中任选一件。点击构成演绎或实验按钮对照前后，点击产品照片核对原作，左右键切换物件，Esc 返回展柜。矢量图演示经过简化的构成关系。产品图与资料见各条目的 Memphis Milano 链接。
-
-**001　瑞士国际主义　·　版式实验**
-
-
-在浏览器打开项目根目录的 `swiss.html`。首页的 12 个页码各有一套版式。试着连看 01 至 03 页，同一系列音乐会海报分别用圆、密排文字和栏间留白组织阅读。点击每页的实验按钮可以改变一种排版关系，再点一次恢复。
-
-左右方向键翻页，点击页内原作可放大，Esc 关闭放大视图。手机端用画面下方的箭头翻页。目录可按手法选页，对照区可任意配对，试排区可用同一份中文文案比较两种重心。
-
-本机优先使用私人研读图例。单独取出网页或换电脑后需联网读取 Poster House 或 Memphis Milano 的图片。私人研读图例、Eagle 导入记录和嵌入小幅图例的离线版 `.local/Swiss-001.html`、`.local/Memphis-002.html` 不进入 Git。
-
-[设计总纲](DESIGN.md)　／　[受众调研 · 人们说设计有“AI 味”时，在说什么？](docs/ai-aesthetics.md)
-
-[阅读完整构想](docs/vision.md)　／　[查看实施路线与首轮实验](docs/roadmap.md)
-
-## 从一次选择开始
-
-假设要做一张摄影社招新海报。先聊清希望新生看完记住什么。方向明确就直接做，拿不准时再一起看参考。下表是一次比较实验，日常设计无需每次都出三版。
-
-| 方向 | 先看什么参考 | 用同一份内容试什么 |
-| --- | --- | --- |
-| 摄影主导 | 高反差摄影海报 | 让照片占满画面，观察文字会不会遮住人物和动作 |
-| 信息主导 | 网格排版的活动公告 | 让日期和标题形成阅读顺序，观察照片是否仍有吸引力 |
-| 自由探索 | 暂时收起参考图 | 从照片里最有张力的一条线开始构图，看看会出现什么意外选择 |
-
-工作台把每个方向的原作和试排并排展示。最后可以选其中一版，也可以只借用某一版的标题位置，或全部放弃。保留下来的判断可能很具体，比如“我喜欢日期一眼能找到，但不希望它压过照片里的人”。
-
-## 让不同信息各有归处
-
-| 位置 | 计划保存的内容 |
+| 当你想…… | 从这里开始 |
 | --- | --- |
-| 全局 `DESIGN.md` | 如何理解任务、何时查看参考、如何检查成品 |
-| Eagle | 有出处的作品、标签、注释和可阅读的风格说明 |
-| Markdown 知识库 | 风格研究、设计手法、中文适配、案例之间的分歧 |
-| 本地 HTML 工作台 | 浏览、比较、选择参考，整理本次设计简报 |
-| [Windows 桌面原型 P2](desktop/README.md) | 阅读每日研究、查看核验与 Eagle 状态，在选稿页查看 Codex 输出并圈选修改处 |
-| [Windows 桌面软件架构（评审稿）](docs/desktop-architecture.md) | 在沉浸观看和无限画布间切换，保留比较、圈注与项目判断 |
-| [桌面交互架构（评审稿）](docs/interaction-architecture.md) | 从作品取一处局部，圈注、看全幅、返回原位，再并排比较 |
-| 项目文档与个人偏好档案 | 分开记录项目决定和反复出现的个人偏好 |
+| 和 AI 说清楚这次要表达什么 | [设计总纲](DESIGN.md) · [最初的构想](docs/vision.md) |
+| 学习作品，知道具体能借哪一处 | [作品索引](docs/atlas.md) · [每日研究](docs/daily/) · [公众怎样看“AI 味”](docs/ai-aesthetics.md) |
+| 亲手改变一处构图或物件细节，再恢复原样 | 001 [瑞士国际主义](docs/swiss-style.md) · 002 [孟菲斯](docs/memphis.md)，各有 12 件作品 |
+| 看稿时知道每版为什么这样做 | [设计依据示例](examples/listening-room/notes.json) · [选稿与回稿](desktop/README.md#在软件里选稿) |
+| 说清自己认可的是哪一处，下次是否还要用 | [项目复盘](kit/项目复盘.md) · [审美记忆](kit/审美记忆.md) · [反例库](kit/反例库.md) |
+| 了解研究如何进入资料库和工作台 | [系统分工](docs/system.md) · [日稿与 Eagle](docs/daily.md) · [专题接入](docs/topics.md) |
 
-首轮只验证一个问题：**看到真实作品并用相同内容试排之后，能否做出更有依据的设计选择？**
+## 两种获取方式
 
-两份档案均已试用本地网页与 Eagle 研读页。仓库提供项目级设计总纲，安装桌面端不会修改全局配置。[每日采集与 Eagle 补同步](docs/daily.md)说明了北京时间 09:00 云端研究和 10:00 本机核验的分工与验收方式。
+**完整系统**　[下载仓库](https://github.com/castlale/DesignAtlas/archive/refs/heads/main.zip)，解压后从 [DESIGN.md](DESIGN.md) 或[项目工具包](kit/README.md)开始。双击 [swiss.html](swiss.html) 翻阅海报，或在 [memphis.html](memphis.html) 里拿走 Super 的轮子、转动 Tahiti 的灯头。GitHub 代码预览不运行交互，查看外部原图需要联网。
+
+**桌面工作台**　[下载 Windows x64 版 0.3.6](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6)，安装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，完整解压并运行 ~DesignAtlas.exe~。首次为空白画布，可自行导入图片。配置本机资料后再使用图谱、复盘、审美和选稿。详见[运行与构建](desktop/README.md)。
+
+## 公开到哪里为止
+
+仓库共享研究方法、案例文字、原始出处、交互实验、模板与程序源码。你的原图、反馈原话、私人审美记录、画布、对话绑定和 Eagle 库由你保管。克隆项目不会自动连接账号或创建定时任务。第三方作品权利归原权利人。
+
+[项目决策](docs/decisions.md) · [阶段与实测](docs/roadmap.md) · [桌面架构](docs/desktop-architecture.md) · [交互架构](docs/interaction-architecture.md)

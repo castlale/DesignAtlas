@@ -2,28 +2,30 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A Windows workspace for studying visual design and reviewing drafts. Compare references on an infinite canvas, mark what should stay or change, and see the reasoning behind each proposal.
+Design Atlas is a system for studying design, making creative decisions with AI, and developing personal taste. It starts with what a person should notice, feel, or do. The designer can challenge an idea, the person commissioning the work can reject any direction, and each decision keeps the context that made it useful.
 
-## Start using Design Atlas
+**Try one question.** What should a passerby recognize from across the street? Look at the first three [Swiss concert posters](docs/swiss-style.md). One makes rhythm visible with circles. Another turns a program into a block of type. Which idea survives when the poster becomes a phone-sized invitation? [Follow the example](examples/listening-room/README.md) from the first brief to a decision that a later project might reverse.
 
-1. Download the [Windows x64 release](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6) and install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. Extract the entire ZIP into a writable folder. Keep the libraries and runtimes folder beside DesignAtlas.exe.
-3. Run DesignAtlas.exe and add your own images to the blank canvas. The interface and research notes are in Chinese.
+## Explore the system
 
-The app stores your workspace locally. The download contains no private references, review history, Eagle library, or Codex credentials. To read the studies without the desktop app, download the repository and open [Swiss Style](swiss.html) or [Memphis](memphis.html) in a browser. Original images load from the credited sites.
+| Start here | What you can do |
+| --- | --- |
+| [Design principles](DESIGN.md) · [Vision](docs/vision.md) | Clarify intent, decide when references help, and keep authorship and veto power with the user. |
+| [Study index](docs/atlas.md) · [Daily research](docs/daily/) | Find work by design question. Distinguish a source, an observation, and a hypothesis worth trying. |
+| [Swiss Style](docs/swiss-style.md) · [Memphis](docs/memphis.md) | Study 24 works through two different interactive exhibitions. Download the repository and open [swiss.html](swiss.html) or [memphis.html](memphis.html) locally. |
+| [Project kit](kit/README.md) · [Worked example](examples/listening-room/README.md) | Start a brief, explain a draft's tradeoffs, and record exactly what was accepted or rejected. |
+| [Aesthetic memory](kit/审美记忆.md) · [Counterexamples](kit/反例库.md) | Keep a judgment tied to its context. Include an exception and decide what, if anything, to reuse in a later brief. |
+| [Research and Eagle](docs/daily.md) · [Topic format](docs/topics.md) | Trace published studies to their sources and keep private study images separate. |
+| [Windows workspace](desktop/README.md) · [Codex reviews](desktop/bridge.py) | Compare references on a canvas, inspect rationale, mark a detail, and request another draft from its original conversation. |
 
-## What's in 0.3.6
+## Get started
 
-- Read each draft's rationale and tradeoffs next to the preview. Open a reference to compare it with the draft.
-- Mark details to keep or revise. With a configured local Codex installation, you can send confirmed feedback to the originating conversation.
-- Browse verified local research notes and illustrations, check Eagle sync status, and bring examples onto the canvas. The app does not download the repository or populate your library automatically.
+**For the complete system**, [download the repository](https://github.com/castlale/DesignAtlas/archive/refs/heads/main.zip) or clone it. Start with the [system guide](docs/system.md). You can read the studies and use the Markdown kit without installing software. Research, templates and the app interface are primarily in Chinese.
 
-## Build and documentation
+**For the Windows app**, download [v0.3.6 for Windows x64](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6), install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), extract the entire ZIP, and run ~DesignAtlas.exe~. It starts with an empty workspace. See the [build and integration guide](desktop/README.md).
 
-Use the .NET 10 SDK on Windows. From the repository root, run
+## What belongs to you
 
-~~~powershell
-dotnet publish desktop/DesignAtlas.csproj -c Release --self-contained false -o .local/DesignAtlas-P2-0.3.6
-~~~
+The public repository contains the method, research, experiments, reusable files, and software. Your project files, private feedback, preferences, Eagle library, and conversation bindings stay local. No scheduled jobs or account connections are installed by cloning the repository. Linked artwork belongs to its respective rights holders.
 
-The [desktop guide](desktop/README.md) covers optional Python and Codex integration, data locations and tests. See the [design principles](DESIGN.md), [roadmap](docs/roadmap.md), [daily studies](docs/daily) and [topic format](docs/topics.md) for the research workflow. Third-party artwork belongs to its respective rights holders.
+[Project decisions](docs/decisions.md) · [Roadmap](docs/roadmap.md) · [Desktop architecture](docs/desktop-architecture.md) · [Interaction design](docs/interaction-architecture.md)
