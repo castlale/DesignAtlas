@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>失序之前　／　006 CONTROL 系列美术研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171818;color:#eeeee9;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif;--red:#ed392d;--ink:#191919;--paper:#edebe4;--bar:66px}
+[hidden]{display:none!important}button,a,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;padding:0;font-weight:700}button:hover,a:hover,button[aria-current=true]{color:var(--red)}:focus-visible{outline:3px solid #eb8128;outline-offset:3px}a{text-underline-offset:4px}button:disabled{opacity:.45;cursor:default}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:1.5em}header,footer{background:#161717;font-size:14px;padding:0 3.5vw;height:var(--bar);position:relative;z-index:1}header b{letter-spacing:-.04em;font-size:19px}header .mark{color:#ff4e40;font:700 16px/1 Consolas,monospace;letter-spacing:.03em;margin-left:12px}header .brand{display:flex;align-items:center}.brand:before{content:'';display:inline-block;border:11px solid transparent;border-top:20px solid var(--red);border-bottom:0;margin-right:12px}nav{gap:2.5em}footer{font:700 14px/1.2 Consolas,'Microsoft YaHei',sans-serif}footer em{color:#999;font-style:normal}footer b{color:#fff;font-size:17px}.track{position:absolute;top:0;left:0;width:100%;height:3px;background:#333}.track i{height:100%;display:block;background:var(--red)}.next{background:var(--red);color:white;padding:12px 25px}.next:hover{background:#fff;color:#141414}
+main{min-height:calc(100svh - 2 * var(--bar));display:grid}#cover{display:grid;position:relative;isolation:isolate;background:#1c2426;min-height:580px;overflow:hidden}#cover img,#cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}#cover:after{content:'';z-index:-1;background:linear-gradient(180deg,#080d1255,transparent 50%,#070a0c00 67%,#070a0ce8 98%)}
+.mast{text-align:center;margin-top:clamp(90px,12svh,200px);color:white}.mast h1{font-size:clamp(80px,min(12vw,22svh),280px);font-weight:1000;letter-spacing:-.07em;padding-right:.07em;line-height:1.12;margin:0 0 .06em;-webkit-text-stroke:.024em}.mast strong{font:900 clamp(16px,1.7vw,32px)/1.2 Arial;letter-spacing:.06em}.mast small{display:block;margin-bottom:14px;font-size:14px;letter-spacing:.32em;font-weight:700}.coverfoot{position:absolute;bottom:6%;left:3.5vw;right:3.5vw;align-items:end}.coverfoot div{font-size:clamp(20px,2vw,36px);line-height:1.45;font-weight:bold}.coverfoot span{font:13px/1.6 Consolas,monospace;text-align:right}
+#reader{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(375px,1fr);background:#212323}
+#left{display:flex;flex-direction:column;justify-content:center;padding:2.7vw;min-width:0;position:relative}
+#left .row{font:14px/1.6 Consolas,'Microsoft YaHei',sans-serif;color:#c5c7c3;min-height:52px;gap:12px}#left button{color:#fff}#left button:hover{color:#ff6356}
+#frame{position:relative;background:#101214;display:block;width:100%;line-height:0}#photo,svg{width:100%;height:auto}#photo{cursor:zoom-in}#bars{position:absolute;inset:0;pointer-events:none}.bar{position:absolute;border:solid #fff;border-width:0 2px 2px;height:10px;filter:drop-shadow(0 1px 2px #000)}.bar b{background:#f6f5ef;line-height:1;color:#131313;font:700 clamp(10px,1vw,20px)/1 Consolas,monospace;position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;padding:.4em .6em}
+aside{background:var(--paper);color:var(--ink);padding:3vw 2.9vw;display:flex;flex-direction:column;justify-content:center}aside .row{justify-content:flex-start;color:#a6271e;font-size:15px;font-weight:bold;gap:16px}aside .row b{font:900 46px/1 Arial;letter-spacing:-.08em}h2{font-size:clamp(26px,2.6vw,58px);font-weight:950;letter-spacing:-.045em;line-height:1.2;margin:.75em 0 .58em;text-wrap:balance}p{margin:0;font-size:clamp(16px,1.23vw,23px);line-height:1.85}aside h3{font-size:14px;margin:1.65em 0 .35em;color:#a6271e}aside h3+p,aside small{font-size:clamp(14px,1.08vw,19px);color:#494945}.credit{margin-top:2em;display:flex;align-items:center;gap:1em;font-size:13px}.credit a{font-weight:700}#pair{font-size:14px;text-align:left;margin-top:1.65em;text-decoration:underline;text-underline-offset:5px}
+#options{display:flex;gap:10px;margin:12px 0}#options button{flex:1;padding:8px;border:1px solid #444;font:700 18px Consolas,monospace}#options button[aria-pressed=true]{background:#202222;color:white}input{display:block;width:100%;accent-color:#b8291c;margin:18px 0 10px}#amount{font:bold 2em Consolas,monospace}#reset{margin-top:12px;font-size:14px;text-decoration:underline}
+dialog{width:min(92vw,780px);background:var(--paper);color:#181918;border:0;padding:0;max-height:88svh}dialog::backdrop{background:#050608ce}dialog .row{position:sticky;top:0;padding:16px 26px;background:#161717;color:white}#list{padding:20px 26px;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}#list button{text-align:left;padding:10px 0}#list b{font:700 16px Consolas,monospace;color:#b72d22;margin-right:14px}#zoom{width:100vw;height:100svh;max-width:100vw;max-height:100svh;background:#111;color:white}#zoom img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}#zoom img.full{width:auto;height:auto;cursor:zoom-out}#zoom button{position:fixed;right:3vw;top:3vh;background:#171717;padding:10px 24px}article{padding:2em 6% 4em}article p{font-size:16px;margin-bottom:1em}article h2{font-size:25px;margin-top:1.7em}article a{color:#a52820}
+@media(max-width:960px){#reader{grid-template-columns:1fr}aside,#left{padding:5vw}#left{padding-block:12px}aside{justify-content:flex-start}aside h2{font-size:32px}#left .row{font-size:13px}#cover{min-height:480px}.coverfoot span{display:none}.coverfoot div{font-size:20px}.mast{margin-top:15svh}.mast h1{font-size:18vw}#list{grid-template-columns:1fr}nav{gap:1.1em}footer .row{gap:14px}}
+@media(max-width:600px){body{--bar:58px}header,footer{font-size:13px;gap:8px}header b,.desk{display:none}.brand:before{margin-right:0}header .mark{margin-left:5px;font-size:15px}.next{padding:10px 16px}.mast strong{font-size:14px}.mast small{letter-spacing:.17em;font-size:12px}.coverfoot{left:5vw}aside{padding-block:32px}#left .row{font-size:12px;min-height:44px}#left button{white-space:nowrap}#list button{font-size:15px}footer{position:sticky;bottom:0}aside .row b{font-size:36px}}
+@media(min-width:961px) and (max-height:800px){body{--bar:52px}#left{padding-block:12px}#left .row{min-height:40px}aside{padding-block:20px}aside h3{margin-top:1em}.credit{margin-top:1em}#cover{min-height:490px}.next{padding:9px 20px}}
+@media(min-width:961px){#frame{max-width:calc((100svh - 2 * var(--bar) - 112px) * 1.77777);margin:auto;width:100%}#left{padding-block:0;align-items:center}#left .row{width:100%;max-width:calc((100svh - 2 * var(--bar) - 112px) * 1.77777)}#frame{margin:0}}
+@media(max-height:540px) and (min-width:961px){#frame,#left .row{max-width:100%}}
+</style>
+<header><button class="brand" onclick="go(0)" aria-label="封面"><b>Design Atlas</b><span class="mark">006</span></button><nav><button onclick="popup('menu')">图版目录</button><button onclick="popup('story')">研究全文</button><button id="lab" onclick="go(13)">中文试排</button></nav></header>
+<main>
+<section id="cover">
+<img id="hero" alt="混凝土大厅上空的黑色倒锥">
+<div class="mast"><small>CONTROL 系列美术研究</small><h1>失序之前</h1><strong>THE OLDEST HOUSE</strong></div>
+<div class="coverfoot row"><div>一个倒三角为什么让人喘不过气，<br>换一个却像出口？</div><span>CONTROL　/　FBC: FIREBREAK　/　CONTROL RESONANT<br>01 — 12　　REMEDY ENTERTAINMENT</span></div>
+</section>
+<section id="reader" hidden>
+<div id="left">
+<div class="row"><span id="caption"></span><button id="measure" onclick="ruler()">隐藏测量线</button></div>
+<div id="frame">
+<div hidden id="external" style="line-height:1.8;text-align:center;padding:12% 5%">
+<strong id="focusTitle" style="font-size:clamp(24px,3vw,48px)"></strong>
+<p style="margin:1em 0">游戏画面由原站提供，公开版收录研究与出处。</p>
+<a id="openImage" target="_blank" rel="noopener noreferrer">查看原图 ↗</a>　　 <a id="openPage" target="_blank" rel="noopener noreferrer">查看来源页 ↗</a></div>
+<img id="photo"  alt="" tabindex="0" role="button" onclick="enlarge()" onkeydown="if(event.key==='Enter')enlarge()">
+<div id="bars"></div>
+<svg id="hall" hidden viewBox="0 0 1200 675" role="img" aria-label="原创虚构展厅，走廊向深处汇拢。左墙写有楼层，右墙标出方向。">
+<defs>
+<linearGradient id="concrete" x2=".06" y2="1"><stop stop-color="#1b2428"/><stop offset=".5" stop-color="#748281"/><stop offset="1" stop-color="#343938"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#a3ada6"/><stop offset="1" stop-color="#343735"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#141b1f"/><stop offset=".8" stop-color="#343c3e"/><stop offset="1" stop-color="#515c5a"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ef3925"/><stop offset="1" stop-color="#8f130e"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="wall"><path fill="url(#concrete)" d="M0 0H600V410L0 614Z"/>
+<path fill="#161d20" d="M0 0H600V272L0 64Z"/>
+<path fill="#424b4e" d="M0 0H600L600 247 0 32Z"/>
+<path fill="#e7ead7" d="M0 68L600 273V280L0 87Z"/>
+<path fill="#1e2526" d="M15 90V588L76 570V109Z"/>
+<path fill="#272c2e" d="M76 109L113 101V550L76 570Z"/>
+<path fill="#111819" d="M333 177L374 197V480L333 495Z"/>
+<path fill="url(#beam)" d="M374 197L393 195V471L374 480Z"/>
+<path fill="#172025" d="M450 223L473 231V443L450 452Z"/>
+<path stroke="#1f2e3188" stroke-width="2" fill="none" d="M215 151V530M0 200L600 334M0 440L600 394M0 514L600 404M415 220V462"/>
+<path fill="#151819" d="M0 552L600 401V414L0 604Z"/>
+<path fill="#141819" d="M0 610L600 410L600 420L0 661Z"/></g>
+</defs>
+<path fill="url(#floor)" d="M0 0H1200V675H0Z"/>
+<use href="#wall"/><use href="#wall" transform="translate(1200 0) scale(-1 1)"/>
+<path fill="#23292b" d="M105 0L600 249 1095 0Z"/><path fill="#151a1c" d="M240 0H960L600 241Z"/>
+<path fill="#c3c6b8" d="M435 0H765L620 205H580Z"/><path fill="#242d30" d="M238 20H962V57H238ZM378 114H822V143H378ZM470 181H730V200H470Z"/>
+<rect x="500" y="243" width="200" height="183" fill="#131f22"/><rect x="534" y="288" width="132" height="137" fill="#d7d9c8"/><rect x="550" y="300" width="100" height="125" fill="#676f6d"/><path stroke="#232b2c" d="M600 300V427"/>
+<path fill="none" stroke="#333839" stroke-width="2" d="M0 655H1200M112 564H1088M280 500H920M400 459H800M150 675L560 420M1050 675L640 420"/>
+<path fill="url(#red)" d="M535 425H665L962 675H238Z"/>
+<g fill="#e6e2c9" font-family="Arial" font-size="82" font-weight="900"><text x="187" y="361" transform="matrix(1 .095 0 1 0 -17)">02</text><path transform="translate(-34 0)" d="M947 327H1018L994 305L1003 294L1047 331L1003 374L994 364L1018 339H947Z"/></g>
+<rect width="1200" height="675" filter="url(#grain)" opacity=".22" style="mix-blend-mode:overlay"/>
+<text id="han" fill="white" font-size="120" font-weight="1000" font-family="Microsoft YaHei,sans-serif">北楼展厅</text>
+</svg></div>
+<div class="row"><span id="pixel"></span><button id="zoomBtn" onclick="enlarge()">放大原图　＋</button></div>
+</div>
+<aside>
+<div class="row"><b id="number"></b><span id="category"></span></div>
+<h2 id="heading"></h2><p id="note"></p>
+<div id="reading">
+<h3>借到自己的设计里</h3><p id="tip"></p><h3>什么时候失效</h3><p id="limit"></p>
+<button id="pair"></button>
+<div class="credit"><span id="by"></span><a id="link" target="_blank" rel="noopener noreferrer">出处 ↗</a></div>
+</div>
+<div id="experiment" hidden>
+<h3>标题占画面宽度</h3><output id="amount" for="size"></output>
+<input id="size" type="range" min="24" max="79" value="37.3" step=".1" aria-label="中文标题宽度">
+<div id="options"><button id="small" onclick="resize(37.3)">37.3%</button><button id="large" onclick="resize(61.5)">61.5%</button></div>
+<small>两档宽度取自图版 06 的黄字和 05 的白字。固定字重、位置和背景，只改字号。观察左墙的楼层和右墙的箭头还能否一眼认出。</small>
+<br><button id="reset" onclick="resize(37.3)">恢复初始大小</button>
+</div>
+</aside>
+</section>
+</main>
+<footer><div class="track"><i id="track"></i></div><div><b id="progress">封面</b><em class="desk">　/　CONTROL</em></div><div class="row"><button id="back" onclick="go(n-1)">←　上一页</button><button class="next" id="next" onclick="go(n+1)">开始研读　→</button></div></footer>
+<dialog id="menu"><div class="row"><b>006　图版目录</b><button onclick="this.closest('dialog').close()">关闭　×</button></div><div id="list"></div></dialog>
+<dialog id="story"><div class="row"><b>006　失序之前</b><button onclick="this.closest('dialog').close()">关闭　×</button></div><article><p>一个倒三角为什么让人喘不过气，换一个却像出口？</p>
+<p>先看第 01 页。两侧的立柱托着一圈明亮的墙，正中一块沉重的倒锥悬在地面上。再翻到第 03 页。相似的斜线向深处退去，中间的三角白得发亮，人影往里面走。前者让你盯住尖端下面还剩多少空间，后者让你想穿过去。</p>
+<p>我想从《Control》里带走的，是安排观看先后的办法。先给人一件能看懂的东西，再让它有一处不听话。办公室里有椅子，椅子对面却有一堵墙那么多仪表。曼哈顿有方窗，有的方窗却一路长到了天上。</p>
+<h2>材料与边界</h2>
+<p>研究以 Remedy 的《Control》（2019）为主，旁及同一世界的合作衍生作《FBC: Firebreak》（2025）与续作《CONTROL Resonant》（2026）。12 页里，初代占 9 页，衍生作占 1 页，续作占 2 页。本次没有亲自游玩，配色、遮挡与空间关系都只就所列画面判断。官方选图可能关闭界面或使用特定镜位，不据此推断运行中的持续时间。</p>
+<p>世界设计总监 Stuart Macdonald 在 <a href="https://machinefire.artstation.com/projects/xzynYY" target="_blank" rel="noopener noreferrer">Developing Control’s Brutalism ↗</a> 里，把体量、仪式感很强的退台与结构表现列为探索内容，也提醒部分图是为团队说明方向的设想。这里用它解释为什么要看台阶、梁和柱，不把概念图里的房间当成实机场景。</p>
+<p><a href="https://blog.playstation.com/?p=423896" target="_blank" rel="noopener noreferrer">PlayStation 对续作团队的访谈 ↗</a>里，美术总监 Elmeri Raitanen 谈到初代的办公室先得让人相信，首席关卡设计师 Anne-Marie Grönroos 也谈到续作如何用相对平常的区域，让怪异的地方继续令人惊讶。下文把这个思路用到文字、导视与版式，属于图谱的解读。</p>
+<h2>一　把一座楼当成排版</h2>
+<p>粗野主义常被缩写成灰色的混凝土。在这组图里，木墙、地毯、台灯、铭牌同样重要。木墙和地毯给人一种熟悉的室内尺度，粗大的支撑和远高于人的顶面才显得格外沉。把墙换成金属，台阶、门和人的比例还在，这种关系就有可能继续成立。</p>
+<p>第 01 页的立柱像两侧页边，中央倒锥像一块大得过分的实心字。第 03 页试的是另一种办法，让亮的空洞取代实心形。要把它用在展厅里，可以先决定观众应该停下还是往前走，再决定中心是用实色占住，还是让一条明亮的通道穿过去。</p>
+<p>还有三种线值得分开看。第 01 页，楼板的横边和立柱的竖边把房间固定住，倒锥的斜边才显得具有威胁。第 03 页，反复出现的斜边指向同一处亮口，作用变成带路。第 04 页，横带在部门名下方截住视线，提醒读者接下来要换一种读法，从认字变成找图。移用时可以先拿掉一根线，问自己究竟丢了尺度、方向还是信息层级。如果什么都没丢，这根线就未必需要留下。</p>
+<h2>二　同一栋楼里有三种说话的声音</h2>
+<p>维护部门的导视牌固定在墙上。部门名、浅色横带和小地图从上到下排列，走近才读得到第二层信息。进入新区域时，HOTLINE CHAMBER 两行白字直接占据视野，画面一度像扉页。任务名 DIRECTORIAL OVERRIDE 又缩成单行，移到画面上部，颜色变黄。三处都用简洁的无衬线字，语气却不一样。牌子供人反复找路，地点名宣告切换，任务名交代接下来要注意的事。</p>
+<p>再近一点看，第 05 页的 O 和 C 很圆，横竖笔画都厚，字与字之间仅剩窄缝。第 06 页的字母明显更瘦长，同样是全大写，能让一个更长的名字留在一行里。英文靠收窄字面争取长度，换成中文硬挤，像「楼」「展」这样的字会先丢掉内部空隙。试排因此保留汉字原有比例，按整行缩放。</p>
+<p>这一段对照来自 <a href="https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580" target="_blank" rel="noopener noreferrer">Gita Jackson 的三张截图与观察 ↗</a>。截图不足以认定整款游戏使用哪一套特定字体。更有用的记录是字块在画面上的实际大小、位置和背景的关系。</p>
+<p>第 07 页的地图又换了一种安排。它把人所在的走廊留在灰色平面下面，又让平面靠色阶分层。两种空间同时可见也有代价，尤其是小号文字穿过复杂背景时。关于地图开发过程，可对照 <a href="https://stevivor.com/features/interviews/control-map-almost-didnt-happen-improvements-ongoing/" target="_blank" rel="noopener noreferrer">Stevivor 对 Remedy 的采访 ↗</a>。这张图里，办公室字样旁的红色标记和右下方的黄色菱形都比暗色房间显眼，未标明的空间还露出问号。仅凭一帧无法核实悬停、按下和切换楼层时怎样反馈，因此不推导整套控件规范。</p>
+<h2>三　把红色看成面积</h2>
+<p>第 08 页和第 09 页都出现红色。前一张的红区四周有青灰色，像个局部坐标。后一张红到把空气都填满了，黑色剪影与白灯接管了方向。把大面积红雾当成按钮的强调色来借用，会得到许多彼此争抢的重点。做一张章节海报，可以让整张图变色。做一套还要点选的工具，先留出能让文字、图标和焦点各自被认出来的明暗差。</p>
+<h2>四　从一间会议室到整座曼哈顿</h2>
+<p><a href="https://www.remedygames.com/games/firebreak" target="_blank" rel="noopener noreferrer">《FBC: Firebreak》官方环境图 ↗</a>里，一张便签还有文具的尺度，铺满地面后却像换了一层地板。对照<a href="https://store.steampowered.com/app/3669870/CONTROL_Resonant/" target="_blank" rel="noopener noreferrer">续作官方商店画面 ↗</a>，不动的是单扇窗的样子，改变的是整排窗的朝向。另一个街景里，右边一盏墙灯仍照出普通砖墙。它保留了人与墙的距离，远处的红雾和错位天际线就更加难以解释。</p>
+<p>这个读法也有边界。三作的视角、节奏和画面用途不同，不能只凭一张静帧就把初代所有的美术决定都套到后作。</p>
+<h2>五　两组字究竟占多大</h2>
+<p>用原始截图左上角作坐标原点，位置从 0 起计。先限定标题区域，再按像素筛出亮字。每列至少保留六个符合条件的像素，取最左、最右两列，宽度含两端。JPEG 压缩和抗锯齿会影响边缘。测得的是字块的可见外接宽度，并非字体字号或品牌规范。</p>
+<p>- 第 05 页为 1600 × 900。RGB 三通道都大于 175 时记作浅字。上行 y 288–436，x 405–1201，约占画宽 49.8%。下行 y 455–602，x 310–1293，共 984 像素，占 61.5%。两行合起来高约 35%，中间只有 18 行空隙。</p>
+<p>- 第 06 页为 1920 × 1080。只取黄色任务名，R 大于 198、G 大于 150、B 小于 84。y 335–388，x 602–1318，共 717 像素，约占画宽 37.3%。不含上面的小白字。</p>
+<p>- 单点取色。第 05 页 (424,350) 为 #E6E6E6，第 06 页 (607,355) 为 #FBD711，第 04 页 1600 × 900 的 (920,266) 为 #31421E，第 09 页 3840 × 2160 的 (1400,700) 为 #F44925。截图中的墙面、灯光与压缩都会影响颜色。</p>
+<h2>六　中文试排</h2>
+<p>实验使用原创的虚构展厅透视图，标题为「北楼展厅」。把英文标题的两种画宽借来，固定中文内容、位置、字重、背景和地面指示，只改变标题的整体字号。中文的方块结构与拉丁字母的字面密度不同，因此相同比例提供的是比较起点。</p>
+<p>先问自己能否一眼读出地点，再找远处的门和侧墙上的标记。大字如果把辨路的线索吃掉，就把它留给章节页。需要边走边读时，先让小字版接受同样的检查。在试排中，37.3% 时两侧标记与标题之间各有一段空隙。放大到 61.5% 后，「北」碰到楼层号的第二位，「厅」横在箭杆上。若想保住大字，可以让观众先看一帧章节题，再切回露出两侧标志的画面。这个演示没有测量识别率，也没有把游戏里的两帧当作受控实验。</p></article></dialog>
+<dialog id="zoom"><img alt="原图" onclick="this.classList.toggle('full')"><button onclick="this.closest('dialog').close()">返回　×</button></dialog>
+<script>
+const W=[{"id": "apex", "name": "初代 · 建筑体量", "title": "倒三角把房间压低了", "note": "从两边的台阶和立柱估量层高，视线却被一块从天花板垂下的黑色尖角拦住。它在地面方框的中轴上停住，尖端与地面之间那点空气，决定了这个空间有多紧。", "tip": "让展览海报上方的重色块悬在入口上空，给尖端留出一条缝。", "author": "Remedy · 官方画面", "year": "2019", "url": "https://www.remedygames.com/games/control", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ac2c27d25d8767a33b_CONTROL_WorldTrailer_covershot.webp", "src": "apex.png", "stored": "5F8059651A4B78C01F6C7F7D4BBA6585E671B5DEE5F234D49523A0BF6C577A62.png", "limit": "如果把门洞和台阶一起裁掉，观众就失去了估量尺寸的参照。", "layer": "尖端与方框", "size": "3840 × 2160"}, {"id": "bank", "name": "初代 · 设备与尺度", "title": "一把椅子给出比例", "note": "两组仪表从画幅两侧挤入，圆表盘挨着圆表盘。桌边只放了一把椅子。顺着椅背看上去，才会发现这些看似整齐的设备远远超过一个人能同时照看的数量。", "tip": "拍设备机房时留一个熟悉的物件，让重复的单元显出规模。", "author": "Remedy · 官方画面", "year": "2019", "url": "https://www.remedygames.com/games/control", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ac1371d99bc9de3713_control_pm_det_006.webp", "src": "bank.png", "stored": "B495210633206A1F241A81A3AC77C9AEA5CDF1AEB89ED526C1D759E5C96537E4.png", "limit": "画面里的小物件若本身难辨大小，就无法承担尺度参照。", "layer": "椅背与表盘", "size": "2560 × 1440"}, {"id": "tunnel", "name": "初代 · 几何与明暗", "title": "同一个三角，变成出口", "note": "上一处三角形很重，这里的三条斜边却围出最亮的一块空白。明暗相间的墙缝逐层收拢，人物缩成逆光剪影。形状相近，眼睛寻找的东西已经从顶面换成了远端。", "tip": "先画一块实心黑三角，再把同一形状镂空。比较视线在哪里停下。", "author": "Remedy · 官方画面", "year": "2019", "url": "https://www.remedygames.com/games/control", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab9d9c387565814750_LAUNCH_Screenshot_047.webp", "src": "tunnel.png", "stored": "3539917CAB6B4CDA6D7968965998134EBF8F7DD848A01F780A307BA697F26C3C.png", "limit": "出口与四周同样明亮时，收束的边线很难把人带到尽头。", "layer": "亮口与暗墙", "size": "3840 × 2160"}, {"id": "directory", "name": "初代 · 环境导视", "title": "读一块墙上的牌子", "note": "维护部门的字样分成两行，和下面的平面图共用一块深底。大字靠左，一道浅色横带把地名和路线隔开。两边斜墙的灯光很亮，最适合读字的平面反而在中间的暗部。", "tip": "做展览导视，先把地名放到暗而平的墙面，再处理图例。", "author": "Remedy · Kotaku 截图", "year": "2019", "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580", "imageUrl": "https://kotaku.com/app/uploads/2019/08/ve20tgf93gx5ql12vvng.jpg", "src": "directory.jpg", "stored": "ED3FA1E6DE41D2A6762DEAC0843F1C947E07C35F501AF2CECA08830E47389191.jpg", "limit": "移动时看不清图例，远处要有能单独成立的地名和方向。", "layer": "墙面中的字", "size": "1600 × 900"}, {"id": "place", "name": "初代 · 地点标题", "title": "地名突然比人还大", "note": "HOTLINE 和 CHAMBER 两行几乎相贴，在人影和门洞前组成整块白字。最宽一行约占画宽 61.5%。暗处仍能看到人的轮廓，空间从可走的房间变成了一个章节。", "tip": "让地点名占据章节切换的瞬间，把字幕和常驻提示移出画面正中。", "author": "Remedy · Kotaku 截图", "year": "2019", "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580", "imageUrl": "https://kotaku.com/app/uploads/2019/08/xbg2x18pmit4q6vwshso.jpg", "src": "place.jpg", "stored": "4C09D9CF3A9EF627E646374423A3492D8DC06DC0094C6E08F4A91B8F92A391C8.jpg", "limit": "需要连续辨路、看字幕或判读数据时，中心大字会遮掉关键细节。", "layer": "短暂停留的字", "size": "1600 × 900"}, {"id": "assignment", "name": "初代 · 任务提示", "title": "任务黄字往上让了一步", "note": "小白字 NEW MISSION 放在黄字上方，任务名压成一长行，约占画宽 37.3%。文字中心落在画面上方三分之一附近，人物和右侧桌面重新连成一条可读的路线。", "tip": "让事件名只占一行，状态说明缩小到它上方，试着靠位置区分两级。", "author": "Remedy · Kotaku 截图", "year": "2019", "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580", "imageUrl": "https://kotaku.com/app/uploads/2019/08/eqxeas9r7sho4vexv1v8.jpg", "src": "assignment.jpg", "stored": "F689FADDCA3B403B6B0490C5A32425FF6E24580617C8B7832B0A410797870FC7.jpg", "limit": "黄色遇到暖光可能融掉。保留状态词，别让颜色独自承担提示。", "layer": "单行与双行", "size": "1920 × 1080"}, {"id": "overlay", "name": "初代 · 地图叠层", "title": "地图保留了门后的房间", "note": "左上角的任务仍在，中央是大块深浅不一的平面。白色部门名靠近图标，房间名缩得很小。透过灰底还能认出左边的人物和右边的门，当前位置有了两种尺度。", "tip": "在看图工具里保留淡淡的原图，缩略索引和当前标记压在上方。", "author": "Remedy · Stevivor 截图", "year": "2019", "url": "https://stevivor.com/features/interviews/control-map-almost-didnt-happen-improvements-ongoing/", "imageUrl": "https://stevivor.com/wp-content/uploads/2019/08/Control-map.webp", "src": "overlay.png", "stored": "21B5788838DD81ACDD693538188DF899CB2B8151E47A8E9E88494657B2DD5C04.png", "limit": "背景本身有密集文字时关掉透明效果，先保证索引能读。", "layer": "半透明的平面", "size": "1920 × 1080"}, {"id": "edge", "name": "初代 · 局部色", "title": "把红色关在一个门洞里", "note": "画面向一边倾，门框和顶梁仍给出明确的直线。青灰空间深处，一小团不规则的红光围住一个人影。试着只看模糊的缩略图，那个点依然能把目光牵进远处。", "tip": "用小范围暖色标出冷调照片里的一个远景细节，保留前景暗面。", "author": "Remedy · 官方画面", "year": "2019", "url": "https://www.remedygames.com/games/control", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab04b5f3c57d49802f_control_pm_det_011_.webp", "src": "edge.png", "stored": "8A4D4686EA89A432358A0EDC42F91D7C023CB2575F827767487CB7F7D46A9D7C.png", "limit": "如果到处都有同样亮的红点，它就不能单独指明落点。", "layer": "点状红", "size": "2560 × 1440"}, {"id": "flood", "name": "初代 · 空气色", "title": "当整间屋子变红", "note": "红光和雾吞掉了墙面细节。还能读出的空间线索是左下角的一块暗影、上方成排的白灯和右上方悬着的人形。红色扩展以后，明暗接手了原先由色差完成的区分。", "tip": "试给一张场景照加大面积同色光，再转成灰阶检查前后景。", "author": "Remedy · 官方画面", "year": "2019", "url": "https://www.remedygames.com/games/control", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab54274f9c4683b435_CONTROL_WorldTrailer_junkyard_hiss.webp", "src": "flood.png", "stored": "25634C0D1CD07A5280E69BFC4A98D260CACBC411A966B8D27258A155CC4751C2.png", "limit": "需要同时区分多个状态的界面，不能把整层都染成提示色。", "layer": "满幅红", "size": "3840 × 2160"}, {"id": "paper", "name": "Firebreak · 材料", "title": "黄色便签铺满了地面", "note": "长桌、转椅和文件箱仍然是会议室的尺度。相同大小的黄色纸片一张张堆到桌脚，几乎铺成了第二层地板。用一件日常小物的数量制造异常，房间本身不用变形。", "tip": "为档案展选一张有来历的纸片，逐渐增加数量，让纸片漫过桌沿。", "author": "Remedy · Firebreak", "year": "2025", "url": "https://www.remedygames.com/games/firebreak", "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6851478a69fff6a73873ff2b_Firebreak_Env_PaperChase_004.jpg", "src": "paper.jpg", "stored": "2D90BAAC6AFD88270972939FB93001F1E0E2B5F0F93CAFB5D99D3183556E455B.jpg", "limit": "纸片如果缩得太小，观众只能看到一片黄色，读不出它从哪里来。", "layer": "材料的数量", "size": "3840 × 2160"}, {"id": "blocks", "name": "Resonant · 街区", "title": "把楼群推到头顶", "note": "画面下方的人站在平台边缘，身后的楼还有一排排方窗。再抬头，另一组窗格从画面上缘倒挂下来。金色天空被夹在两套立面之间，像初代倒三角下的那条缝。", "tip": "让一组楼面保持直立，另一组从上方压入。先留住读者脚下的水平线。", "author": "Remedy · Resonant", "year": "2026", "url": "https://store.steampowered.com/app/3669870/CONTROL_Resonant/", "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/195a46fccb4276003092c87c9d6d034a0dfbe355/ss_195a46fccb4276003092c87c9d6d034a0dfbe355.1920x1080.jpg?t=1796909401", "src": "blocks.jpg", "stored": "74BD9AB057B8573B99CBBB36CEE2DADECBB9E2ED9D1B6BF3DF2998B8D189D9B0.jpg", "limit": "两边一起旋转，画面更像镜头倾斜，很难读成两种重力并存。", "layer": "屋顶与地平线", "size": "1920 × 1080"}, {"id": "street", "name": "Resonant · 城市纵深", "title": "中轴走出了办公室", "note": "两排侧墙把天空收成一条窄缝，人物背后的红光从底部升起。看右上那盏普通的黄灯，它仍然照着一小块砖墙。灯没有变，才看得出远处的整条街有多反常。", "tip": "遇到超现实题材，留一处符合日常经验的光源，给观众一个判断距离的地方。", "author": "Remedy · Resonant", "year": "2026", "url": "https://store.steampowered.com/app/3669870/CONTROL_Resonant/", "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/8b78ebe9024b52aded07863c0da0cbb08c1a966f/ss_8b78ebe9024b52aded07863c0da0cbb08c1a966f.1920x1080.jpg?t=1796909401", "src": "street.jpg", "stored": "7C5DFC24AD345AD49FFDFE1877194E08BA4398964EFE5F23F7CA64610FADE9F3.jpg", "limit": "如果把近处路灯也染红，整条街容易只剩一种气氛。", "layer": "远处的红与近处的灯", "size": "1920 × 1080"}], $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v, fmt=i=>String(i).padStart(2,'0')
+const installed=location.protocol==='file:' && /\/[A-F0-9]{64}\.html$/.test(location.pathname)
+const plates=installed || (location.protocol==='file:' && location.hash==='#plates')
+const source=w=>installed?w.stored:w.src
+let n=0
+$('hero').onerror=()=>{$('hero').hidden=true}
+if(plates)$('hero').src=source(W[0]);else $('hero').hidden=true
+function popup(id){$(id).showModal();$(id).scrollTop=0}
+function enlarge(){
+ const im=$('zoom').querySelector('img')
+ im.src=$('photo').src;im.className='';im.alt=$('photo').alt
+ popup('zoom');$('zoom').scrollLeft=0
+}
+function ruler(){$('bars').hidden=!$('bars').hidden;set('measure',$('bars').hidden?'显示测量线':'隐藏测量线')}
+function resize(v){
+ v=Number(v);$('size').value=v;set('amount',v.toFixed(1)+'%')
+ for(const id of ['small','large']) $(id).setAttribute('aria-pressed',v===(id==='small'?37.3:61.5))
+ const t=$('han'),r=t.getBBox(),s=12*v/r.width
+ t.setAttribute('transform','translate(600 337.5) scale('+s+') translate('+(-r.x-r.width/2)+' '+(-r.y-r.height/2)+')')
+ const k=v/100*$('hall').getBoundingClientRect().width/t.getBoundingClientRect().width
+ t.setAttribute('transform',t.getAttribute('transform').replace('scale('+s+')','scale('+(s*k)+')'))
+}
+$('size').oninput=e=>resize(e.target.value)
+function external(w){
+ $('external').hidden=false
+ for(const id of ['photo','zoomBtn','bars','measure'])$(id).hidden=true
+ set('focusTitle',w.layer)
+ $('openImage').href=w.imageUrl;$('openPage').href=w.url
+}
+const pairs=[3,10,1,5,6,5,4,9,8,2,1,9]
+function go(i){
+ n=i===14?0:Math.max(i,0)
+ const lab=n===13,w=W[n-1];$('external').hidden=true
+ $('cover').hidden=!!n;$('reader').hidden=!n;$('back').hidden=!n
+ set('progress',!n?'封面':lab?'中文试排':fmt(n)+' / 12')
+ set('next',!n?'开始研读　→':n===12?'中文试排　→':lab?'回到封面　↗':'下一页　→')
+ $('track').style.width=n*100/13+'%';$('lab').setAttribute('aria-current',lab)
+ document.querySelectorAll('#list button').forEach((b,j)=>b.setAttribute('aria-current',n===j))
+ scrollTo(0,0)
+ if(!n)return
+ for(const id of ['hall','experiment'])$(id).toggleAttribute('hidden',!lab)
+ for(const id of ['photo','zoomBtn','reading'])$(id).hidden=lab
+ $('measure').hidden=$('bars').hidden=![5,6].includes(n)
+ set('number',lab?'A/B':fmt(n))
+ if(lab){
+ set('category','中文试排　／　字与空间');set('heading','字到哪里，路就断了？')
+ set('caption','北楼展厅　／　原创透视示意');set('pixel','虚构场景　·　按字框宽度计算，实际笔画略窄')
+ set('note','先读出展厅名字，再找去展厅的方向。把标题从任务提示的大小放到地点名的大小，试一次。')
+ resize(37.3);return
+ }
+ $('photo').alt=w.title+'，点击放大';if(plates){
+ $('photo').onerror=()=>{if(W[n-1]===w)external(w)}
+ $('photo').src=source(w)
+ }else external(w)
+ for(const key of ['note','limit','tip'])set(key,w[key])
+ set('category',w.name);set('caption','图版 '+fmt(n)+'　／　'+w.layer);set('heading',w.title)
+ set('by',w.author+'　'+w.year);$('link').href=w.url
+ const j=pairs[n-1];set('pair','对照 '+fmt(j)+'　'+W[j-1].title+'　↗');$('pair').onclick=()=>go(j)
+ const samples={4:'(920, 266)　#31421E',5:'(424, 350)　#E6E6E6',6:'(607, 355)　#FBD711',9:'(1400, 700)　#F44925'}
+ set('pixel',w.size+(samples[n]?'　取色 '+samples[n]:plates?'　完整画幅':'　原图尺寸'))
+ if(n===5||n===6){
+ set('measure','隐藏测量线')
+ const b=document.createElement('div'),t=document.createElement('b')
+ b.className='bar';b.style.cssText=n===5?'left:19.375%;top:68%;width:61.5%':'left:31.354%;top:37%;width:37.344%'
+ t.textContent=n===5?'984 px　/　61.5%':'717 px　/　37.3%'
+ b.append(t);$('bars').replaceChildren(b)
+ }
+}
+;['封面',...W.map(w=>w.title),'中文试排'].forEach((s,i)=>{
+ const b=document.createElement('button'),u=document.createElement('b')
+ u.textContent=i===13?'AB':fmt(i);b.append(u,s);b.onclick=()=>{$('menu').close();go(i)}
+ $('list').append(b)
+})
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight')go(n+1)
+ if(e.key==='ArrowLeft')go(n-1)
+})
+go(0)
+</script></html>

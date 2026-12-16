@@ -1,0 +1,145 @@
+{
+  "id": "006",
+  "title": "Control",
+  "summary": "先看懂办公楼，再看它失去重力。沿一条中轴读完建筑、地点大字和曼哈顿街谷，最后试排中文展厅。",
+  "works": [
+    {
+      "id": "apex",
+      "name": "初代 · 建筑体量",
+      "title": "倒三角把房间压低了",
+      "note": "从两边的台阶和立柱估量层高，视线却被一块从天花板垂下的黑色尖角拦住。它在地面方框的中轴上停住，尖端与地面之间那点空气，决定了这个空间有多紧。",
+      "tip": "让展览海报上方的重色块悬在入口上空，给尖端留出一条缝。",
+      "author": "Remedy · 官方画面",
+      "year": "2019",
+      "url": "https://www.remedygames.com/games/control",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ac2c27d25d8767a33b_CONTROL_WorldTrailer_covershot.webp"
+    },
+    {
+      "id": "bank",
+      "name": "初代 · 设备与尺度",
+      "title": "一把椅子给出比例",
+      "note": "两组仪表从画幅两侧挤入，圆表盘挨着圆表盘。桌边只放了一把椅子。顺着椅背看上去，才会发现这些看似整齐的设备远远超过一个人能同时照看的数量。",
+      "tip": "拍设备机房时留一个熟悉的物件，让重复的单元显出规模。",
+      "author": "Remedy · 官方画面",
+      "year": "2019",
+      "url": "https://www.remedygames.com/games/control",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ac1371d99bc9de3713_control_pm_det_006.webp"
+    },
+    {
+      "id": "tunnel",
+      "name": "初代 · 几何与明暗",
+      "title": "同一个三角，变成出口",
+      "note": "上一处三角形很重，这里的三条斜边却围出最亮的一块空白。明暗相间的墙缝逐层收拢，人物缩成逆光剪影。形状相近，眼睛寻找的东西已经从顶面换成了远端。",
+      "tip": "先画一块实心黑三角，再把同一形状镂空。比较视线在哪里停下。",
+      "author": "Remedy · 官方画面",
+      "year": "2019",
+      "url": "https://www.remedygames.com/games/control",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab9d9c387565814750_LAUNCH_Screenshot_047.webp"
+    },
+    {
+      "id": "directory",
+      "name": "初代 · 环境导视",
+      "title": "读一块墙上的牌子",
+      "note": "维护部门的字样分成两行，和下面的平面图共用一块深底。大字靠左，一道浅色横带把地名和路线隔开。两边斜墙的灯光很亮，最适合读字的平面反而在中间的暗部。",
+      "tip": "做展览导视，先把地名放到暗而平的墙面，再处理图例。",
+      "author": "Remedy · Kotaku 截图",
+      "year": "2019",
+      "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580",
+      "imageUrl": "https://kotaku.com/app/uploads/2019/08/ve20tgf93gx5ql12vvng.jpg"
+    },
+    {
+      "id": "place",
+      "name": "初代 · 地点标题",
+      "title": "地名突然比人还大",
+      "note": "HOTLINE 和 CHAMBER 两行几乎相贴，在人影和门洞前组成整块白字。最宽一行约占画宽 61.5%。暗处仍能看到人的轮廓，空间从可走的房间变成了一个章节。",
+      "tip": "让地点名占据章节切换的瞬间，把字幕和常驻提示移出画面正中。",
+      "author": "Remedy · Kotaku 截图",
+      "year": "2019",
+      "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580",
+      "imageUrl": "https://kotaku.com/app/uploads/2019/08/xbg2x18pmit4q6vwshso.jpg"
+    },
+    {
+      "id": "assignment",
+      "name": "初代 · 任务提示",
+      "title": "任务黄字往上让了一步",
+      "note": "小白字 NEW MISSION 放在黄字上方，任务名压成一长行，约占画宽 37.3%。文字中心落在画面上方三分之一附近，人物和右侧桌面重新连成一条可读的路线。",
+      "tip": "让事件名只占一行，状态说明缩小到它上方，试着靠位置区分两级。",
+      "author": "Remedy · Kotaku 截图",
+      "year": "2019",
+      "url": "https://kotaku.com/-the-fonts-in-control-make-its-world-feel-way-creepier-1837714580",
+      "imageUrl": "https://kotaku.com/app/uploads/2019/08/eqxeas9r7sho4vexv1v8.jpg"
+    },
+    {
+      "id": "overlay",
+      "name": "初代 · 地图叠层",
+      "title": "地图保留了门后的房间",
+      "note": "左上角的任务仍在，中央是大块深浅不一的平面。白色部门名靠近图标，房间名缩得很小。透过灰底还能认出左边的人物和右边的门，当前位置有了两种尺度。",
+      "tip": "在看图工具里保留淡淡的原图，缩略索引和当前标记压在上方。",
+      "author": "Remedy · Stevivor 截图",
+      "year": "2019",
+      "url": "https://stevivor.com/features/interviews/control-map-almost-didnt-happen-improvements-ongoing/",
+      "imageUrl": "https://stevivor.com/wp-content/uploads/2019/08/Control-map.webp"
+    },
+    {
+      "id": "edge",
+      "name": "初代 · 局部色",
+      "title": "把红色关在一个门洞里",
+      "note": "画面向一边倾，门框和顶梁仍给出明确的直线。青灰空间深处，一小团不规则的红光围住一个人影。试着只看模糊的缩略图，那个点依然能把目光牵进远处。",
+      "tip": "用小范围暖色标出冷调照片里的一个远景细节，保留前景暗面。",
+      "author": "Remedy · 官方画面",
+      "year": "2019",
+      "url": "https://www.remedygames.com/games/control",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab04b5f3c57d49802f_control_pm_det_011_.webp"
+    },
+    {
+      "id": "flood",
+      "name": "初代 · 空气色",
+      "title": "当整间屋子变红",
+      "note": "红光和雾吞掉了墙面细节。还能读出的空间线索是左下角的一块暗影、上方成排的白灯和右上方悬着的人形。红色扩展以后，明暗接手了原先由色差完成的区分。",
+      "tip": "试给一张场景照加大面积同色光，再转成灰阶检查前后景。",
+      "author": "Remedy · 官方画面",
+      "year": "2019",
+      "url": "https://www.remedygames.com/games/control",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6492c4ab54274f9c4683b435_CONTROL_WorldTrailer_junkyard_hiss.webp"
+    },
+    {
+      "id": "paper",
+      "name": "Firebreak · 材料",
+      "title": "黄色便签铺满了地面",
+      "note": "长桌、转椅和文件箱仍然是会议室的尺度。相同大小的黄色纸片一张张堆到桌脚，几乎铺成了第二层地板。用一件日常小物的数量制造异常，房间本身不用变形。",
+      "tip": "为档案展选一张有来历的纸片，逐渐增加数量，让纸片漫过桌沿。",
+      "author": "Remedy · Firebreak",
+      "year": "2025",
+      "url": "https://www.remedygames.com/games/firebreak",
+      "imageUrl": "https://cdn.prod.website-files.com/64630b03551142e3347ae3da/6851478a69fff6a73873ff2b_Firebreak_Env_PaperChase_004.jpg"
+    },
+    {
+      "id": "blocks",
+      "name": "Resonant · 街区",
+      "title": "把楼群推到头顶",
+      "note": "画面下方的人站在平台边缘，身后的楼还有一排排方窗。再抬头，另一组窗格从画面上缘倒挂下来。金色天空被夹在两套立面之间，像初代倒三角下的那条缝。",
+      "tip": "让一组楼面保持直立，另一组从上方压入。先留住读者脚下的水平线。",
+      "author": "Remedy · Resonant",
+      "year": "2026",
+      "url": "https://store.steampowered.com/app/3669870/CONTROL_Resonant/",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/195a46fccb4276003092c87c9d6d034a0dfbe355/ss_195a46fccb4276003092c87c9d6d034a0dfbe355.1920x1080.jpg?t=1796909401"
+    },
+    {
+      "id": "street",
+      "name": "Resonant · 城市纵深",
+      "title": "中轴走出了办公室",
+      "note": "两排侧墙把天空收成一条窄缝，人物背后的红光从底部升起。看右上那盏普通的黄灯，它仍然照着一小块砖墙。灯没有变，才看得出远处的整条街有多反常。",
+      "tip": "遇到超现实题材，留一处符合日常经验的光源，给观众一个判断距离的地方。",
+      "author": "Remedy · Resonant",
+      "year": "2026",
+      "url": "https://store.steampowered.com/app/3669870/CONTROL_Resonant/",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/8b78ebe9024b52aded07863c0da0cbb08c1a966f/ss_8b78ebe9024b52aded07863c0da0cbb08c1a966f.1920x1080.jpg?t=1796909401"
+    }
+  ],
+  "palette": [
+    "#E6E6E6",
+    "#FBD711",
+    "#31421E",
+    "#F44925"
+  ]
+}
