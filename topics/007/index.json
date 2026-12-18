@@ -1,0 +1,139 @@
+{
+  "id": "007",
+  "title": "田中一光",
+  "summary": "眼睛、鹿斑、字的折角。十二张海报里，留下哪一笔，形象就成立了？",
+  "works": [
+    {
+      "id": "noh",
+      "name": "第五回产经观世能",
+      "author": "田中一光",
+      "year": "1958",
+      "title": "两只眼穿过方格",
+      "note": "头发越过白边包住色格。两眼分落在不同的底色上，嘴又横跨下方的接缝。先连成一张脸的，是三处黑形之间的距离。",
+      "tip": "试把「夜戏」拆成上下两行，让两枚黑眼横跨不同字面。笔画太密就退回素底。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic01.jpg"
+    },
+    {
+      "id": "buyo",
+      "name": "日本舞踊",
+      "author": "田中一光",
+      "year": "1981",
+      "title": "白地有了下巴",
+      "note": "左右两片黑色向内斜切，白色从眼下连到下缘。没有画出一圈脸线，红唇却让这片白有了上下方向。",
+      "tip": "给「舞」字两旁各留一个斜口，试着让白地向下收束。两口错开太远会读成闪电。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic02.jpg"
+    },
+    {
+      "id": "technique",
+      "name": "传统与新技法",
+      "author": "田中一光",
+      "year": "1984",
+      "title": "同一个尖角，两种神情",
+      "note": "青色菱形下方压着红色折角，两眼沿斜边向内收。下方的小红折角朝向相反。上下两个折角一起把视线推回脸中央。",
+      "tip": "把戏名和场次夹在一对相向尖角里。若被看成翻页箭头，去掉靠近操作区的一枚。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic03.jpg"
+    },
+    {
+      "id": "seven",
+      "name": "现代的表现 3 · 七人展",
+      "author": "田中一光",
+      "year": "1995",
+      "title": "一粒黑点改变了斜缝",
+      "note": "上半幅的青色细楔里嵌着黑点，下半幅的浅粉色尖口里没有点。上下都能读成方向，只有上面容易让我想到侧眼。",
+      "tip": "给「看见」展签的两条斜缝只加一枚圆点。若像滑杆，就把它移出可操作区域。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic07.jpg"
+    },
+    {
+      "id": "japan",
+      "name": "日本",
+      "author": "田中一光",
+      "year": "1986",
+      "title": "先认斑点，再找鹿头",
+      "note": "背上的白点跟着拱形散开。头沿腹部的空隙向下折，细腿和背景色接近。大轮廓先聚拢，低头的姿态要看第二眼。",
+      "tip": "在「林间」海报上让少量斑点顺着一道弧排。若需要辨认具体物种，保留文字名。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic05.jpg"
+    },
+    {
+      "id": "garden",
+      "name": "植物园",
+      "author": "田中一光",
+      "year": "1990",
+      "title": "叶尖接上断开的花瓣",
+      "note": "深绿和浅绿的长叶各有倾角。上面的紫形有一道细白切口，下面的绿尖刚好伸向缺口。竖题沿纸的右边生长。",
+      "tip": "让竖排「花期」与茎叶同向，只留一处相接。行距挤到像第三片叶子时，拉开标题。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic06.jpg"
+    },
+    {
+      "id": "profile",
+      "name": "菲拉格慕",
+      "author": "田中一光",
+      "year": "1997",
+      "title": "只看一侧，轮廓会变",
+      "note": "黄底托住中间的黑形。左右边线轮流向外鼓出，底边却很平。上方商标是另一块独立的黑，白字留在里面。",
+      "tip": "为「侧影」做一块两边都能读的剪影。若小图上凹口连成直边，先放大最关键的那个弯。",
+      "url": "https://dnpfcp.jp/gallery/ccga/eng/00000567",
+      "imageUrl": "https://dnpfcp.jp/gallery/schedule/schedule_images/IMG_5_00000567.jpg"
+    },
+    {
+      "id": "street",
+      "name": "街头",
+      "author": "田中一光",
+      "year": "1988",
+      "title": "干净的字接住飞白",
+      "note": "左侧黑墨有断丝和溅点，长笔拖向右下。右侧粗黑的 St 边缘平整，与墨迹共用白底。一个负责运动，一个提供清楚的字头。",
+      "tip": "把「街」的一笔拉长，地点仍用清楚的小字。若笔尾扫过时间中的数字，先缩短笔尾。",
+      "url": "https://dnpfcp.jp/gallery/ccga/eng/00000567",
+      "imageUrl": "https://dnpfcp.jp/gallery/schedule/schedule_images/IMG_4_00000567.jpg"
+    },
+    {
+      "id": "canaro",
+      "name": "卡纳罗乐团",
+      "author": "田中一光",
+      "year": "1954",
+      "title": "拍子落在字的转弯处",
+      "note": "深底上，片假名由不同颜色的短块拼合，转弯处留着明显的直角。上面的细长拉丁字带把分散的字块串到同一横向。",
+      "tip": "先用色块拼一个「口」再试「回」。内外两层粘连时，保住内白，少换一次色。",
+      "url": "https://www.dnpfcp.jp/gallery/ccga/eng/485",
+      "imageUrl": "https://www.dnpfcp.jp/gallery/schedule/schedule_images/IMG_2_00000485.jpg"
+    },
+    {
+      "id": "music",
+      "name": "今日音乐 ’85",
+      "author": "田中一光",
+      "year": "1985",
+      "title": "同一组短线，两种读法",
+      "note": "最上方的字母瘦长，下面黑色曲带里的彩线却断成短段、圆圈和波纹。它们像是从字上拆下来的零件。",
+      "tip": "从「声」拆两根短横当节拍，把演出时间保持完整。若短横像删改标记，移出正文。",
+      "url": "https://www.nmao.go.jp/archive/en/exhibition/2016/the_posters_of_ikko_tanaka.html",
+      "imageUrl": "https://www.nmao.go.jp/archive/en/exhibition/img2010/tanaka_pic04.jpg"
+    },
+    {
+      "id": "songs",
+      "name": "日本之歌",
+      "author": "田中一光",
+      "year": "1960",
+      "title": "缺掉的圆比整圆更响",
+      "note": "五个圆的位置相互咬合，几枚只剩细轮廓。下方红色的一侧被白弧切掉，绿色在它上面露出一段完整的圆边。",
+      "tip": "在合唱海报上用缺口表示声部相接。若观众要准确数出组数，给每组另配文字。",
+      "url": "https://www.dnpfcp.jp/gallery/ccga/eng/485",
+      "imageUrl": "https://www.dnpfcp.jp/gallery/schedule/schedule_images/IMG_4_00000485.jpg"
+    },
+    {
+      "id": "cherry",
+      "name": "樱桃园",
+      "author": "田中一光",
+      "year": "1974",
+      "title": "肩膀替标题收尾",
+      "note": "人物低头，手贴在额前。紫色竖题从右上落向肩头，越往下字色越浅，最后一个字的底部与人物相遇。",
+      "tip": "排「春归」剧照时先找肩线，再决定末字停在哪。若文字落在眼睛或手势上，换边。",
+      "url": "https://www.dnpfcp.jp/gallery/ccga/eng/485",
+      "imageUrl": "https://www.dnpfcp.jp/gallery/schedule/schedule_images/IMG_5_00000485.jpg"
+    }
+  ]
+}
