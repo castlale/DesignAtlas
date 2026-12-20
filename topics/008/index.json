@@ -1,0 +1,139 @@
+{
+  "id": "008",
+  "title": "WPA 旅行海报",
+  "summary": "几层色块，山有多远？从蒙大拿的三张同题海报出发，看遮挡、尺度和字的位置怎样拉开前后景。",
+  "works": [
+    {
+      "id": "rider",
+      "name": "蒙大拿 · 骑手",
+      "author": "Martin Weitzman",
+      "year": "1936—1939",
+      "title": "先找到左下角的马",
+      "note": "从白色雪脊往下数，有一道灰蓝山峰和一道更黑的树梢。左下褐马的腿恰好落在一小片绿地上，骑手背后的暗山衬出他的蓝衣。",
+      "tip": "把「入山」排到坡下。若字顶碰到马腿，骑手会像站在字上。",
+      "url": "https://www.loc.gov/item/96503136/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ds/08200/08249v.jpg"
+    },
+    {
+      "id": "camp",
+      "name": "蒙大拿 · 营地",
+      "author": "Richard Halls",
+      "year": "1936—1938",
+      "title": "亮地只伸到帐篷脚边",
+      "note": "帐篷落在一块黄绿色平地上，地的右缘伸进深蓝色里。隔着中间的暗带，远山亮出几条阶梯形的浅带。",
+      "tip": "给「露营夜」留一条亮滩。若亮地与山连成一片，中间的距离就短了。",
+      "url": "https://www.loc.gov/item/96503139/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/cph/3g00000/3g04000/3g04200/3g04240v.jpg"
+    },
+    {
+      "id": "trees",
+      "name": "蒙大拿 · 湖岸",
+      "author": "Jerome Henry Rothstein",
+      "year": "1936—1938",
+      "title": "三棵树越过湖面",
+      "note": "右下树干从棕色地面穿过一条蓝色水带，树尖停在赭色山体内。树枝等距斜伸，和水上的碎白纹分得开。",
+      "tip": "让「湖畔」竖题靠岸。若字和树干等粗又等距，就会多出一棵树。",
+      "url": "https://www.loc.gov/item/98518516/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b48000/3b48700/3b48750v.jpg"
+    },
+    {
+      "id": "rock",
+      "name": "国家公园 · 大角羊",
+      "author": "个人未列 · WPA 联邦艺术计划出版",
+      "year": "1936—1939",
+      "title": "远山断在石头边",
+      "note": "左侧一排蓝灰色小峰被近处陡石截住。两只羊踩在石面，石头下面最深的蓝一直连到题字背后。",
+      "tip": "让「护林日」从岩壁暗面露出。若给文字另加白框，石头就被截短。",
+      "url": "https://www.loc.gov/item/98518597/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/23000/23061v.jpg"
+    },
+    {
+      "id": "lassen",
+      "name": "拉森火山国家公园",
+      "author": "C. Don Powell",
+      "year": "约 1938",
+      "title": "山脚被针叶林咬开",
+      "note": "雪坡从峰顶往下铺，左边在低树林处结束，右边被一大簇深色针叶树截得更高。两边的林脚落在同一片粉色水边。",
+      "tip": "把「春汛」安在水面平处。若两侧树梢齐平，近岸会像一道围栏。",
+      "url": "https://www.loc.gov/item/2007676132/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/13300/13398v.jpg"
+    },
+    {
+      "id": "zion",
+      "name": "锡安国家公园",
+      "author": "个人未列 · 美国国家公园管理局出版",
+      "year": "约 1939 年 2—3 月",
+      "title": "岩壁下面留一道谷口",
+      "note": "浅色岩壁压住左边大半天空，右边红褐山坡向下收。两坡夹出的蓝灰小口落在深色树林上方，正对那排参差树尖。",
+      "tip": "把「峡谷」压在林带里。若把日期填进谷口，最远的那层天会被盖掉。",
+      "url": "https://www.loc.gov/item/2007676134/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/13400/13400v.jpg"
+    },
+    {
+      "id": "canyon",
+      "name": "大峡谷国家公园",
+      "author": "C. Don Powell",
+      "year": "约 1938",
+      "title": "越近，断面越黑",
+      "note": "沿右边台地往下，先是粉白细线，再是橙红断层，最后出现大片蓝黑阴影。横带在近处裂成许多垂直小面。",
+      "tip": "排「地层志」时让粗黑笔画落在浅底。若层纹穿过每个字，断层就抢走了笔画。",
+      "url": "https://www.loc.gov/item/2007676131/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/13300/13397v.jpg"
+    },
+    {
+      "id": "wall",
+      "name": "马里昂堡国家纪念地",
+      "author": "C. Don Powell",
+      "year": "约 1938",
+      "title": "从墙根看进水道",
+      "note": "右侧黄墙从上伸到水边，墙的背光面切出一条深蓝斜边。左岸的树在水里向下重复，两岸中间只剩一小段亮水。",
+      "tip": "把「沿河走」写在宽水面。若在水道最窄处加横线，河面就像被封住了。",
+      "url": "https://www.loc.gov/item/2007676130/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/13300/13396v.jpg"
+    },
+    {
+      "id": "bridge",
+      "name": "看美国 · 岩洞",
+      "author": "Frank S. Nicholson",
+      "year": "1936—1939",
+      "title": "穿过洞口再看人",
+      "note": "两处亮天从红褐岩石中漏出。下方两名骑手挨着左侧树丛，上方洞口的短边都比人影高出许多。",
+      "tip": "在坡脚放小字「徒步线」。若把大字塞进洞口，透过去的天空就成了字底。",
+      "url": "https://www.loc.gov/item/93505613/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmscd/03700/03760v.jpg"
+    },
+    {
+      "id": "cave",
+      "name": "看美国 · 卡尔斯巴德洞窟",
+      "author": "Alexander Dux",
+      "year": "1936—1939",
+      "title": "两个人站在光里",
+      "note": "底部两个人影被浅蓝色衬亮。右边深色石柱从地面升起，轮廓在同一片光里收尖。下方深蓝直通标题。",
+      "tip": "给「入洞」留暗底，让人头上留一圈亮。若人影碰上石柱，尺度线索就会消失。",
+      "url": "https://www.loc.gov/item/96503125/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/cph/3g00000/3g04000/3g04200/3g04243v.jpg"
+    },
+    {
+      "id": "deer",
+      "name": "野生动物 · 林间鹿",
+      "author": "Frank S. Nicholson",
+      "year": "1936—1940",
+      "title": "水纹留住低头的鹿",
+      "note": "整幅深色树干从上沿垂下来，底下忽然变成浅色的水平细圈。鹿头低到这些圈的中央，背部却贴着淡黄林间光。",
+      "tip": "让「林间」两字顺着树干起笔。若横排说明压到鹿嘴，水面动作便断了。",
+      "url": "https://www.loc.gov/item/92522682/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b48000/3b48900/3b48915v.jpg"
+    },
+    {
+      "id": "geyser",
+      "name": "黄石国家公园",
+      "author": "C. Don Powell",
+      "year": "约 1938",
+      "title": "整道水柱当作标尺",
+      "note": "左侧白色水柱冲到上方标题下面，右边几道弧线斜着升起。远处树带很低，最前面深蓝地面托住两行地名。",
+      "tip": "把「听泉」放低，让白柱留在字外。若说明横穿喷口，水柱会像悬在半空。",
+      "url": "https://www.loc.gov/item/2007676133/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/13300/13399v.jpg"
+    }
+  ]
+}
