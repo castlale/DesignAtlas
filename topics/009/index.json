@@ -1,0 +1,139 @@
+{
+  "id": "009",
+  "title": "Lucide 线性图标",
+  "summary": "同样一支向右的箭，怎么既能登录又能退出？把十二枚图标放回按钮大小，比较加号、斜线和边框。",
+  "works": [
+    {
+      "id": "file-plus",
+      "name": "新建文件",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "把加号收进纸里",
+      "note": "文件外框闭合，右上角折回一小块。加号中心在 (12,15)，比画布中心低三格。它和折角没有挤到一起。",
+      "tip": "给「新建稿件」配图时保留折角。若加号上移，先看它是否与折角粘连。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/file-plus.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/file-plus.svg"
+    },
+    {
+      "id": "file-plus-2",
+      "name": "新建文件 · 开边",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "纸边为加号让路",
+      "note": "加号仍是两条六格长的线，中心从 (12,15) 移到 (6,15)。纸张左边在 y=8 收笔，下方只剩底边托住加号。",
+      "tip": "在「添加附件」旁试开边版。若同时缺了折角，单看轮廓可能认不出纸张。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/file-plus-2.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/file-plus-2.svg"
+    },
+    {
+      "id": "folder-plus",
+      "name": "新建文件夹",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "上沿一阶分出文件夹",
+      "note": "文件夹比前两枚更宽。上沿从左边的短平台向下接到长平台，加号中心升到 (12,13)。底边仍是一整笔。",
+      "tip": "把「新建文件夹」和「新建文件」并排。若缩小后看不清上沿，别把两个按钮都写成「新建」。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/folder-plus.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/folder-plus.svg"
+    },
+    {
+      "id": "user-plus",
+      "name": "添加成员",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "人头像左挪了三格",
+      "note": "圆心在 (9,7)，肩线也绕 x=9 展开。加号独占右侧，横线从 x=16 到 22。它没有落进头像圆里。",
+      "tip": "成员列表用「邀请成员」。若加号贴住肩头，先移开头像，再考虑缩小加号。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/user-plus.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/user-plus.svg"
+    },
+    {
+      "id": "bell-off",
+      "name": "通知静音",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "留下铃舌那一小弯",
+      "note": "斜线从 (2,2) 到 (22,22)，碰到铃沿右端。下方有一段独立小弧，右侧铃身在抵达斜线前已停笔。",
+      "tip": "「暂停通知」先保住底部弧线。若它在小尺寸消失，补文字说明暂停到何时。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/bell-off.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/bell-off.svg"
+    },
+    {
+      "id": "eye-off",
+      "name": "隐藏内容",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "眼睛只剩半个内圈",
+      "note": "外眼形在左上、右下各有断口，内圈只留斜线左下的一段弧。两端的眼角依然能对上。",
+      "tip": "密码框直接写「显示密码」或「隐藏密码」。若图标描述现状，读屏名却要说清按下的动作。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/eye-off.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/eye-off.svg"
+    },
+    {
+      "id": "mic-off",
+      "name": "麦克风静音",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "底座撑住了两层弧",
+      "note": "麦克风内侧胶囊和外侧托架都在斜线附近断开。下方一根短竖线从 y=19 延伸到 22，仍接在托架中央。",
+      "tip": "会议工具栏试排「解除静音」。若只写「关闭」，用户可能误以为要离开会议。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/mic-off.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/mic-off.svg"
+    },
+    {
+      "id": "wifi-off",
+      "name": "无线连接断开",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "最短的一笔是圆点",
+      "note": "最下端的路径横向只走了 0.01 格。圆头让它看成一点。上方最短的完整弧保留下来，外面两层弧都拆成了左右两段。",
+      "tip": "在「无线网络已关闭」旁连同圆点一起缩图。若只见斜杠，不要用它解释断网原因。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/wifi-off.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/wifi-off.svg"
+    },
+    {
+      "id": "download",
+      "name": "下载",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "箭尖没有碰到托盘",
+      "note": "托盘两端升到 y=15，箭尖也停在 y=15。尖端和底边中心线还相距六格，正落在开口的中央。",
+      "tip": "「下载原图」保留托盘。若单独只剩向下箭头，放在长页面里容易被读成向下滚动。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/download.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/download.svg"
+    },
+    {
+      "id": "upload",
+      "name": "上传",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "托盘不翻，箭头翻",
+      "note": "托盘与上一枚使用相同路径，竖杆仍在 x=12，箭尖却从 y=15 换到 y=3。箭尾从开口中央离开。",
+      "tip": "在「上传照片」和「下载原图」间切换时保持托盘稳定。若整枚旋转，托盘也会翻到上方。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/upload.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/upload.svg"
+    },
+    {
+      "id": "log-in",
+      "name": "登录",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "右边框接住箭尖",
+      "note": "右边的框向左开口。箭身从 x=3 指向 x=15，终点与开口上下端对齐，离右侧竖边还有六格。",
+      "tip": "给「登录账号」保留右边框。若只放箭头，旁边又有「下一步」，两个动作会难分。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/log-in.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/log-in.svg"
+    },
+    {
+      "id": "log-out",
+      "name": "退出登录",
+      "author": "Lucide 贡献者",
+      "year": "2024 · 0.468.0",
+      "title": "换到左边的是门框",
+      "note": "箭仍向右，箭身从 x=9 走到 21。框退到左边，开口朝右，两个端点改与箭尾对齐。",
+      "tip": "账号菜单写全「退出登录」。若旁边还有「离开工作区」，给后者另配动作说明。",
+      "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/log-out.svg",
+      "imageUrl": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/log-out.svg"
+    }
+  ]
+}
