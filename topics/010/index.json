@@ -1,0 +1,127 @@
+{
+  "id": "010",
+  "title": "思源宋体",
+  "summary": "同样大的一格，「山」朝上敞开，「间」却把一个日关在门里。把十二个字从细排到粗，看看白地从哪里退走。",
+  "works": [
+    {
+      "id": "mountain",
+      "name": "山 · U+5C71",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "两道谷口还开着",
+      "note": "中竖两边都向上敞开。由细到粗，竖画明显向左右扩张，底横仍显得薄。即使两道白谷变窄，眼睛还能从顶端直接走进去。",
+      "tip": "「山」做书脊主字，可先试重体。上方若紧压横线，两处开口会像被盖住。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "between",
+      "name": "间 · U+95F4",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "先看日，再看门",
+      "note": "外面一扇门，里面一个日。日的两侧各有一条窄白道，换到粗体，侧道比日中间的两块白更容易被忽略。",
+      "tip": "把「间」放在「山」旁，用手机缩看。若门和日粘连，先比较整行退一档的效果。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "have",
+      "name": "有 · U+6709",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "一撇切进两层横线",
+      "note": "上面一横，下面一排短横，长撇斜着穿过上横，又在「月」的左上转折处汇合。加重以后，两个连接处之间只剩一小段斜坡。",
+      "tip": "「有声」放在照片上时，把汇合处移出树枝密集区。反白后也要复查这段斜坡。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "wind",
+      "name": "风 · U+98CE",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "右脚在框外拐弯",
+      "note": "沿外框右边往下，竖线渐渐向外弯，末端再向上回挑。框里的交叉集中在中部，框外的钩却把重量送到右下。",
+      "tip": "「风」收在行尾时，先看右下的回钩。若只按上半部裁齐海报，容易伤到钩尖。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "grove",
+      "name": "林 · U+6797",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "两个木，只有一条长捺",
+      "note": "左木向右伸出的笔画在字心收住，右木的捺却一直展开到外沿。两棵树之间的白缝弯成斜线，粗体中左边的短笔更像一颗点。",
+      "tip": "排「森林」时缩看连续的木部。若字内的缝和字间距混在一起，先把两个整字拉开。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "below",
+      "name": "下 · U+4E0B",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "横下的空地偏向左边",
+      "note": "一条长横压在上方，中竖往下伸。右边的点从竖旁斜落，左边没有相应的笔画。加重后，点变成显眼的斜坠，左下依然空。",
+      "tip": "竖题「林下」旁放小字时，别急着填满左下。若小字被读成偏旁，就要退出字格。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "listen",
+      "name": "听 · U+542C",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "左口悬在半空",
+      "note": "左边的口比右边的斤短，底边提早结束。粗体把口中的白挤成窄窗，但口下到整字底部仍有空地。两种留白变化并不同步。",
+      "tip": "做「听雨」播放封面，别在口下贴播放角标。缩小时它可能与口连成另一个部件。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "rain",
+      "name": "雨 · U+96E8",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "四个点把白地切开",
+      "note": "两对点分居中竖两侧。细体里点与点之间连着白地，粗体里每点都有饱满的下端，右下那一点还要与底钩分享空间。",
+      "tip": "「雨夜」反白放映前，先在缩图里数四个点。若右下并成一团，退一档再看。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "night",
+      "name": "夜 · U+591C",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "两条斜线在底部换向",
+      "note": "顶点和长横先把上方压住。下半部两条斜线交叉，交点上面夹着一块带点的白地，交点下方则向纸边张开。",
+      "tip": "把「夜」放在夜景照片上，先避开斜线交点处的高光。若轮廓断开，换背景位置。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "read",
+      "name": "读 · U+8BFB",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "一边疏，一边密",
+      "note": "言字旁的点与横折之间留了一段白。右部上有短横和折钩，中有连续的点，下方又交叉伸展。粗体里最密的区域落在右部上半。",
+      "tip": "做「夜读」小标签，先检查右上折钩和点能否分开。字距拉大也撑不开字里面。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "book",
+      "name": "书 · U+4E66",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "中竖穿过两道横折",
+      "note": "中竖从上方伸出，穿过上下两道横折。粗体把这条竖加得很厚，上层小窗随之收紧，下方的大空档仍向左边敞开。",
+      "tip": "「书」配窄栏竖题，先让中竖落稳。若向右挤压，右上小点容易碰到旁边的注音。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    },
+    {
+      "id": "exhibit",
+      "name": "展 · U+5C55",
+      "author": "西塚涼子等 · Adobe",
+      "year": "2024（2.003）",
+      "title": "最下面的空白会转弯",
+      "note": "上面一格长窗，下面连着两条横向白缝。视线到了最底下，斜捺和竖提之间忽然露出一道三角口，白地从横向转成斜向。",
+      "tip": "「书展」压在画面下边缘时，保留提与捺之间的三角口。若被裁掉，先把整行上移。",
+      "url": "https://github.com/adobe-fonts/source-han-serif/blob/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+    }
+  ]
+}
