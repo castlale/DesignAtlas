@@ -1,0 +1,127 @@
+{
+  "id": "011",
+  "title": "ColorBrewer",
+  "summary": "同一张地图，换五块颜色。你读到的是高低、离零多远，还是五个不同的地方？",
+  "works": [
+    {
+      "id": "blues",
+      "name": "Blues",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "最深的蓝只有一处",
+      "note": "顺着五格往右，蓝越压越深。把目光从色条移到图里，大片浅蓝之间只有一块深蓝。相同色相把这块地方留在同一把尺子上。",
+      "tip": "给「到馆人数」配单向图例。若还要辨认院系，另加名称，蓝的深浅只管人数。",
+      "url": "https://colorbrewer2.org/?type=sequential&scheme=Blues&n=5"
+    },
+    {
+      "id": "ylgnbu",
+      "name": "YlGnBu",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "中途换色，方向没变",
+      "note": "左端是浅黄，第三格已经发青，末端沉到靛蓝。色相连换几次，五个亮度值仍一路走低。把图缩小，冷暖之间还有一条明暗次序。",
+      "tip": "画「夜间借阅量」时给首尾写上少和多。若青色已有水域含义，先换底图再选色。",
+      "url": "https://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=5"
+    },
+    {
+      "id": "ylorrd",
+      "name": "YlOrRd",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "红端带来第二层意思",
+      "note": "第三格还带橙，第四格突然转成鲜红，末格才暗下来。图上两块红地容易被合看成一片，需要图例才能分清它们之间仍有一级。",
+      "tip": "给「排队时长」写出分钟区间。若红专指停运，正常高峰别占用同一信号。",
+      "url": "https://colorbrewer2.org/?type=sequential&scheme=YlOrRd&n=5"
+    },
+    {
+      "id": "greys",
+      "name": "Greys",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "最浅一格也要有边界",
+      "note": "最浅灰接近纸白，在图的外沿容易和背景接成一片。深灰块则把白色沟缝衬得更清楚。同一条分界线，在两处的存在感不同。",
+      "tip": "做「自习室余位」黑白讲义，给最浅区加细轮廓。未开放房间用斜纹另记。",
+      "url": "https://colorbrewer2.org/?type=sequential&scheme=Greys&n=5"
+    },
+    {
+      "id": "rdbu",
+      "name": "RdBu",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "零落在一块浅地里",
+      "note": "两端红蓝都深，正中的灰白最亮。沿图例走一遍，亮度先升后降。眼睛可以从中间往两边走，读成两种方向的偏离。",
+      "tip": "画「比上周多几人」时先钉住零。若中档覆盖小幅增减，就写区间，别只标零。",
+      "url": "https://colorbrewer2.org/?type=diverging&scheme=RdBu&n=5"
+    },
+    {
+      "id": "brbg",
+      "name": "BrBG",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "两端近乎等亮",
+      "note": "首尾的棕和青绿相对亮度只差约 0.013。看彩色时两端分得开，若只剩明暗，最远的两档反倒很接近。",
+      "tip": "「水位变化」另标升降箭头。图若会被黑白复印，先检查两端是否混成一档。",
+      "url": "https://colorbrewer2.org/?type=diverging&scheme=BrBG&n=5"
+    },
+    {
+      "id": "piyg",
+      "name": "PiYG",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "两侧不一样重",
+      "note": "洋红端比绿色端暗，浅粉也比浅绿暗。中间的浅灰把两边隔开了，但数值在左右各走两格，亮度走过的距离并不相等。",
+      "tip": "做「净流入」地图，把同量正负值放到相邻等大区域。若一侧总被漏看，补正负号。",
+      "url": "https://colorbrewer2.org/?type=diverging&scheme=PiYG&n=5"
+    },
+    {
+      "id": "spectral",
+      "name": "Spectral",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "中间的黄也是一种色",
+      "note": "从红橙穿过淡黄再走向绿蓝，最亮处有清楚的黄色。若把浅黄当作强调色，读者可能先寻找接近基准的区域。",
+      "tip": "用「偏离目标温度」做试读，先标适温带。没有明确基准时，撤掉中间这层含义。",
+      "url": "https://colorbrewer2.org/?type=diverging&scheme=Spectral&n=5"
+    },
+    {
+      "id": "set1",
+      "name": "Set1",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "颜色排队，数值不排队",
+      "note": "红、蓝、绿、紫、橙按顺序摆放，亮度却来回跳。紫是五格中最暗的一格，最右的橙反而最亮。队尾不等于最多。",
+      "tip": "标「摄影、文字、视频、美编、运营」时每格写全称。需要排名就另排长度。",
+      "url": "https://colorbrewer2.org/?type=qualitative&scheme=Set1&n=5"
+    },
+    {
+      "id": "set2",
+      "name": "Set2",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "相邻的浅色需要一道缝",
+      "note": "前四格的亮度挤在 0.351 到 0.441 之间。看地图中只在一条短边相接的两块，边界变短后，单靠明暗很难确认分区。",
+      "tip": "分「社团活动区」时在接壤处留窄缝，补上简称。小尺寸里若缝吞掉细区，就改用引线。",
+      "url": "https://colorbrewer2.org/?type=qualitative&scheme=Set2&n=5"
+    },
+    {
+      "id": "accent",
+      "name": "Accent",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "一块深蓝像被点中",
+      "note": "四格偏浅，最后一格深蓝陡然压下去。它在这组里只是第五种身份，放到交互地图上却很像当前选择。",
+      "tip": "做「展区分馆」时，把选中态交给外框和文字。若底色已经够深，反白文字也要复查。",
+      "url": "https://colorbrewer2.org/?type=qualitative&scheme=Accent&n=5"
+    },
+    {
+      "id": "dark2",
+      "name": "Dark2",
+      "author": "C. Brewer / M. Harrower",
+      "year": "2.0 · 2009",
+      "title": "缩成小点再认一次",
+      "note": "五格都偏深，青绿和草绿隔了三格。地图里同样的两色可能紧挨着，图例中的距离帮不上忙。",
+      "tip": "把线路图例缩到站名旁的圆点大小，再找对应线。颜色相近时加线号和形状。",
+      "url": "https://colorbrewer2.org/?type=qualitative&scheme=Dark2&n=5"
+    }
+  ]
+}

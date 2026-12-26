@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五种颜色，三种读法 ｜ 011 ColorBrewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#1c2228;font:16px/1.65 "Microsoft YaHei",sans-serif}header,footer,main{width:min(91%,1440px);margin:auto}header,footer,nav,.tools,.spread,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:0;padding:0}button:hover,a:hover{text-decoration:underline;text-underline-offset:5px}header,footer{min-height:74px;flex-wrap:wrap;font-size:14px}.brand{font:bold 19px Arial;letter-spacing:-.5px}.brand:before{content:"";display:inline-block;background:linear-gradient(105deg,#ca0020 34%,#f4a582 34% 66%,#0571b0 66%);width:30px;height:17px;vertical-align:-1px;margin-right:10px}nav{gap:2vw}button[aria-pressed=true]{color:#b53820}
+.spread{min-height:max(576px,calc(100svh - 156px));gap:5%;padding:3vh 0}.copy{width:40%;flex:none}figure{margin:0;width:55%}svg{display:block;width:100%;overflow:visible}.k,small,.tag,.values,footer{font:14px/1.5 Consolas,"Microsoft YaHei",monospace}.k{font-weight:bold;letter-spacing:.07em}.name{font:700 clamp(58px,7vw,115px)/1 Arial;letter-spacing:-.07em;margin:18px 0 30px}h1,h2,p{margin:0}h1,h2{font-weight:800;line-height:1.22;letter-spacing:-.04em}h1{font-size:clamp(54px,5.5vw,93px);margin:28px 0}h2{font-size:clamp(32px,3.1vw,54px);margin-bottom:22px;text-wrap:balance}p{font-size:clamp(16px,1.22vw,21px);margin:0 0 16px;line-height:1.75;text-align:justify}.try{font-weight:bold}.tag{color:#575c62}.action,#source{font-weight:700;display:inline-block;padding:.8em 0;text-decoration:underline;text-underline-offset:.4em}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);height:46px}.values{display:grid;grid-template-columns:repeat(5,1fr);font-size:clamp(12px,1.1vw,17px);margin:7px 0 10px}.values span{text-align:center}.values i{display:block;font-style:normal;color:#555}figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:8px 0}.art{border:0;display:block;width:100%}
+footer{padding:13px 0}.tools{gap:22px}#next,#prev,.primary{font-weight:bold;letter-spacing:.02em;font-size:16px}.primary{background:#1c2228;color:#fff;padding:13px 22px;display:inline-block;margin:16px 0}#contents{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px;margin:24px 0 54px}#contents strong{font:700 30px/1.5 Arial;letter-spacing:-1px;display:block}#contents .chips{height:55px}#contents a{display:block}input{accent-color:#222;width:100%;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}details{padding:1em 0}summary{cursor:pointer}dialog{width:min(92vw,1100px);border:0;padding:20px;background:#f6f4ec;color:inherit}dialog::backdrop{background:#11202acd}dialog svg{max-height:80vh}
+@media(max-width:880px){.spread{display:flex;flex-direction:column;align-items:start;gap:24px;min-height:0}.copy,figure{width:100%}header{min-height:60px;gap:5px}nav{gap:15px}#contents{grid-template-columns:repeat(2,1fr)}.name{margin:12px 0 14px}h1{margin:18px 0}figure{max-width:650px;margin:auto}.values{font-size:12px}.tools{gap:15px}.chips{height:34px}.spread{padding:16px 0}#contents strong{font-size:23px}#contents{gap:20px 10px}#contents a{font-size:14px}#contents .chips{height:34px}}
+@media(max-width:475px){.brand{font-size:16px}.brand:before{width:22px;height:14px;margin-right:6px}header,footer{font-size:12px}nav{gap:10px}h1{font-size:12vw}h2{font-size:29px}.name{font-size:54px}.values{font-size:10px}figcaption,.tag{font-size:12px}#next,#prev{font-size:14px}.tools{gap:12px}footer{gap:6px}p{font-size:16px}}
+</style>
+<header><a class="brand" href="#cover">Design Atlas</a><nav><a href="#plate-01">研读</a><a href="#lab">实验</a><a href="#contents">目录</a></nav></header>
+<main></main><footer><span id="pos"></span><div class="tools"><button id="prev">← 上一页</button><button id="next">下一页 →</button></div></footer>
+<dialog><form method="dialog"><button>× 关闭大图</button></form><div></div></dialog>
+<template id="license"><details><summary>色表出处与许可</summary><p>ColorBrewer © Cynthia Brewer, Mark Harrower and The Pennsylvania State University. Apache License 2.0. 五色色值按原序保留。图形、比例、排版与试读地图由 Design Atlas 另绘。</p><p><a href="https://colorbrewer2.org/export/colorbrewer.json" target="_blank" rel="noopener">官方色表 ↗</a>　<a href="https://github.com/axismaps/colorbrewer" target="_blank" rel="noopener">Axis Maps ↗</a></p><pre>                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;{}&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright {yyyy} {name of copyright owner}
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre></details></template>
+<script>
+const book=[{"id": "blues", "name": "Blues", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "最深的蓝只有一处", "note": "顺着五格往右，蓝越压越深。把目光从色条移到图里，大片浅蓝之间只有一块深蓝。相同色相把这块地方留在同一把尺子上。", "tip": "给「到馆人数」配单向图例。若还要辨认院系，另加名称，蓝的深浅只管人数。", "url": "https://colorbrewer2.org/?type=sequential&scheme=Blues&n=5", "kind": "顺序", "colors": ["#EFF3FF", "#BDD7E7", "#6BAED6", "#3182BD", "#08519C"], "light": ["0.897", "0.652", "0.383", "0.203", "0.083"], "more": "遮住数字，找最深的那一块，再去找第二档和第三档的分界。前者只要找极端，后者要在蓝色内部辨别相邻两级。极值容易定位，不能据此推断五档一样好认。"}, {"id": "ylgnbu", "name": "YlGnBu", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "中途换色，方向没变", "note": "左端是浅黄，第三格已经发青，末端沉到靛蓝。色相连换几次，五个亮度值仍一路走低。把图缩小，冷暖之间还有一条明暗次序。", "tip": "画「夜间借阅量」时给首尾写上少和多。若青色已有水域含义，先换底图再选色。", "url": "https://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=5", "kind": "顺序", "colors": ["#FFFFCC", "#A1DAB4", "#41B6C4", "#2C7FB8", "#253494"], "light": ["0.971", "0.610", "0.386", "0.192", "0.050"], "more": "沿图例找黄转绿、绿转蓝的两处。换色可能让读者把一条连续量分成几段不同性质的记录。若业务上没有这样的分界，应问一次读者是否误以为颜色代表不同房间。"}, {"id": "ylorrd", "name": "YlOrRd", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "红端带来第二层意思", "note": "第三格还带橙，第四格突然转成鲜红，末格才暗下来。图上两块红地容易被合看成一片，需要图例才能分清它们之间仍有一级。", "tip": "给「排队时长」写出分钟区间。若红专指停运，正常高峰别占用同一信号。", "url": "https://colorbrewer2.org/?type=sequential&scheme=YlOrRd&n=5", "kind": "顺序", "colors": ["#FFFFB2", "#FECC5C", "#FD8D3C", "#F03B20", "#BD0026"], "light": ["0.960", "0.650", "0.403", "0.218", "0.110"], "more": "把“最久”换成“最受欢迎”，保持颜色不变，读法可能立刻别扭起来。色带可以排列数值，不能替编辑决定高值究竟是好消息还是警报。"}, {"id": "greys", "name": "Greys", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "最浅一格也要有边界", "note": "最浅灰接近纸白，在图的外沿容易和背景接成一片。深灰块则把白色沟缝衬得更清楚。同一条分界线，在两处的存在感不同。", "tip": "做「自习室余位」黑白讲义，给最浅区加细轮廓。未开放房间用斜纹另记。", "url": "https://colorbrewer2.org/?type=sequential&scheme=Greys&n=5", "kind": "顺序", "colors": ["#F7F7F7", "#CCCCCC", "#969696", "#636363", "#252525"], "light": ["0.930", "0.604", "0.305", "0.125", "0.019"], "more": "先把地图边缘盖住，只看色条，五格都在。再看地图外缘，检查能否描出浅灰区的完整形状。最小值、空白和缺报必须有三种可辨的处理。"}, {"id": "rdbu", "name": "RdBu", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "零落在一块浅地里", "note": "两端红蓝都深，正中的灰白最亮。沿图例走一遍，亮度先升后降。眼睛可以从中间往两边走，读成两种方向的偏离。", "tip": "画「比上周多几人」时先钉住零。若中档覆盖小幅增减，就写区间，别只标零。", "url": "https://colorbrewer2.org/?type=diverging&scheme=RdBu&n=5", "kind": "分歧", "colors": ["#CA0020", "#F4A582", "#F7F7F7", "#92C5DE", "#0571B0"], "light": ["0.127", "0.478", "0.930", "0.513", "0.150"], "more": "对照第一页，最深处从一端变成两端。看图时若只追最深的块，可能把增减混在一起。原始人数没有自然的正负方向，套用这条色带会凭空造出一条分界。"}, {"id": "brbg", "name": "BrBG", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "两端近乎等亮", "note": "首尾的棕和青绿相对亮度只差约 0.013。看彩色时两端分得开，若只剩明暗，最远的两档反倒很接近。", "tip": "「水位变化」另标升降箭头。图若会被黑白复印，先检查两端是否混成一档。", "url": "https://colorbrewer2.org/?type=diverging&scheme=BrBG&n=5", "kind": "分歧", "colors": ["#A6611A", "#DFC27D", "#F5F5F5", "#80CDC1", "#018571"], "light": ["0.167", "0.558", "0.913", "0.521", "0.180"], "more": "把图例上最大和最小的两个色块并排，遮住中间三格。棕与青绿提供方向，亮度提供离中心的远近。若复制方式丢掉色相，这两项任务就只剩一项。"}, {"id": "piyg", "name": "PiYG", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "两侧不一样重", "note": "洋红端比绿色端暗，浅粉也比浅绿暗。中间的浅灰把两边隔开了，但数值在左右各走两格，亮度走过的距离并不相等。", "tip": "做「净流入」地图，把同量正负值放到相邻等大区域。若一侧总被漏看，补正负号。", "url": "https://colorbrewer2.org/?type=diverging&scheme=PiYG&n=5", "kind": "分歧", "colors": ["#D01C8B", "#F1B6DA", "#F7F7F7", "#B8E186", "#4DAC26"], "light": ["0.161", "0.572", "0.930", "0.658", "0.312"], "more": "先看等大的五格，再看面积不等的图斑。面积和亮度都可能影响注意力。比较配色时应固定面积，不能拿两块大小悬殊的区域证明哪种颜色更抢眼。"}, {"id": "spectral", "name": "Spectral", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "中间的黄也是一种色", "note": "从红橙穿过淡黄再走向绿蓝，最亮处有清楚的黄色。若把浅黄当作强调色，读者可能先寻找接近基准的区域。", "tip": "用「偏离目标温度」做试读，先标适温带。没有明确基准时，撤掉中间这层含义。", "url": "https://colorbrewer2.org/?type=diverging&scheme=Spectral&n=5", "kind": "分歧", "colors": ["#D7191C", "#FDAE61", "#FFFFBF", "#ABDDA4", "#2B83BA"], "light": ["0.152", "0.520", "0.965", "0.631", "0.203"], "more": "把第三格与第五页的灰白放在一起。两者都亮，中点的颜色却不同。若地图已有黄色建筑或警示标记，先检查它们会不会被读成基准范围。"}, {"id": "set1", "name": "Set1", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "颜色排队，数值不排队", "note": "红、蓝、绿、紫、橙按顺序摆放，亮度却来回跳。紫是五格中最暗的一格，最右的橙反而最亮。队尾不等于最多。", "tip": "标「摄影、文字、视频、美编、运营」时每格写全称。需要排名就另排长度。", "url": "https://colorbrewer2.org/?type=qualitative&scheme=Set1&n=5", "kind": "类别", "colors": ["#E41A1C", "#377EB8", "#4DAF4A", "#984EA3", "#FF7F00"], "light": ["0.173", "0.192", "0.327", "0.148", "0.364"], "more": "把第三格和第四格连同各自名称一起交换。图例的顺序变了，地图里部门的身份仍可保持。这是检验一套颜色是否在承担类别任务的简单方法。"}, {"id": "set2", "name": "Set2", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "相邻的浅色需要一道缝", "note": "前四格的亮度挤在 0.351 到 0.441 之间。看地图中只在一条短边相接的两块，边界变短后，单靠明暗很难确认分区。", "tip": "分「社团活动区」时在接壤处留窄缝，补上简称。小尺寸里若缝吞掉细区，就改用引线。", "url": "https://colorbrewer2.org/?type=qualitative&scheme=Set2&n=5", "kind": "类别", "colors": ["#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3", "#A6D854"], "light": ["0.441", "0.406", "0.351", "0.391", "0.579"], "more": "先找图上的两个同色区，再沿边走到邻区。跨距离认同色与沿接缝辨异色是两件事，后一件做得好不代表前一件也能完成。"}, {"id": "accent", "name": "Accent", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "一块深蓝像被点中", "note": "四格偏浅，最后一格深蓝陡然压下去。它在这组里只是第五种身份，放到交互地图上却很像当前选择。", "tip": "做「展区分馆」时，把选中态交给外框和文字。若底色已经够深，反白文字也要复查。", "url": "https://colorbrewer2.org/?type=qualitative&scheme=Accent&n=5", "kind": "类别", "colors": ["#7FC97F", "#BEAED4", "#FDC086", "#FFFF99", "#386CB0"], "light": ["0.478", "0.460", "0.603", "0.951", "0.147"], "more": "遮住标题，问哪块看上去已经被点过。再给另一块加一圈清晰的选中轮廓。如果视线仍回到深蓝，试换一套亮度更接近的类别色。"}, {"id": "dark2", "name": "Dark2", "author": "C. Brewer / M. Harrower", "year": "2.0 · 2009", "title": "缩成小点再认一次", "note": "五格都偏深，青绿和草绿隔了三格。地图里同样的两色可能紧挨着，图例中的距离帮不上忙。", "tip": "把线路图例缩到站名旁的圆点大小，再找对应线。颜色相近时加线号和形状。", "url": "https://colorbrewer2.org/?type=qualitative&scheme=Dark2&n=5", "kind": "类别", "colors": ["#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E"], "light": ["0.260", "0.229", "0.186", "0.204", "0.302"], "more": "把色条折到只露出第一格和最后一格，再对照图斑。大色块可分不代表小点也可分。要检验真实导视，仍需在目标屏幕和观看距离下试读。"}],main=document.querySelector("main"),q=s=>document.querySelector(s),marked=new Set(),dlg=q("dialog");
+const order=["cover",...book.map((_,i)=>"plate-"+String(i+1).padStart(2,"0")),"lab","contents"];
+let ix=0;
+const faces=[0,1,1,2,0,1,2,3,2,1,0,3,4,3,2,1,0,2,1,0];
+const points=[[[34,55],[142,22],[242,36],[374,3],[464,48],[574,29]],[[14,150],[127,99],[223,139],[358,102],[422,148],[593,102]],[[57,245],[182,231],[247,190],[334,222],[487,191],[564,209]],[[6,313],[143,340],[288,323],[365,276],[466,312],[580,329]],[[87,396],[184,371],[235,412],[363,365],[435,412],[523,395]]];
+function map(i,lab=false){
+ const o=book[i];let s='<svg viewBox="-4 -5 609 425" aria-label="原创虚构分区图" role="img">';
+ faces.forEach((v,k)=>{let a=Math.floor(k/5),b=k%5,z=[points[a][b],points[a][b+1],points[a+1][b+1],points[a+1][b]];
+ let x=z.reduce((t,p)=>t+p[0],0)/4,y=z.reduce((t,p)=>t+p[1],0)/4;
+ s+='<polygon points="'+z.join(' ')+'" fill="'+o.colors[v]+'" stroke="#f6f4ec" stroke-width="3" stroke-linejoin="round"/>';
+ if(lab)s+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="white"/><text x="'+x+'" y="'+(y+6)+'" font-size="18" font-family="Arial" font-weight="bold" text-anchor="middle">'+['−2','−1','0','+1','+2'][v]+'</text>'
+ });return s+"</svg>"
+}
+function chips(i){return '<div class="chips">'+book[i].colors.map(c=>'<span style="background:'+c+'"></span>').join('')+'</div>'}
+function figure(i,lab=false){let o=book[i];return '<button class="art" aria-label="放大分区图">'+map(i,lab)+'</button><figcaption><span>虚构分区　/　Design Atlas</span><span>'+o.name+'　·　5</span></figcaption>'+chips(i)+'<div class="values">'+o.colors.map((c,j)=>'<span>'+(lab?['−2','−1','0','+1','+2'][j]+' 人':c+'<i>Y '+o.light[j]+'</i>')+'</span>').join('')+'</div>'}
+function bind(){if(q('.art'))q('.art').onclick=()=>{q('dialog div').innerHTML=q('.art').innerHTML;dlg.showModal()}}
+function go(d){location.hash=order[(ix+d+order.length)%order.length]}
+function draw(){
+ let t=order.indexOf(location.hash.slice(1));ix=t<0?0:t;let i=ix-1;
+ q('#pos').textContent="011  /  "+(ix==0?"封面":ix==13?"实验":ix==14?"目录":String(ix).padStart(2,"0")+"  ·  12");
+ if(ix===0)main.innerHTML='<section class="spread" id="cover"><div class="copy"><div class="k">011　　COLORBREWER　2.0</div><h1>五种颜色<br>三种读法</h1><p>地图里最深的那一块，是人最多、降幅最大，还是碰巧被分到了深蓝？</p><a href="#plate-01" class="primary">从第一张地图读起　→</a><div class="tag">12 套色表　 /　 20 个地块　 /　 1 次换色</div></div><figure>'+figure(7)+'</figure></section>'
+ else if(ix<=12){let o=book[i];main.innerHTML='<article class="spread"><div class="copy"><div class="row"><span class="k">'+String(ix).padStart(2,"0")+'　 /　 '+o.kind+'色表</span><button id="star" aria-pressed="'+marked.has(i)+'">'+(marked.has(i)?'★ 已收藏':'☆ 收藏')+'</button></div><div class="name">'+o.name+'</div><h2 id="heading">'+o.title+'</h2><p>'+o.note+'</p><p class="try">'+o.tip+'</p><a id="source" target="_blank" rel="noopener" href="'+o.url+'">看原站色样 ↗</a><div class="tag">ColorBrewer 2.0　·　C. Brewer / M. Harrower</div></div><figure id="photo">'+figure(i)+'<div class="tag">原序色样　 /　 Y 为计算所得相对亮度</div></figure></article><details><summary>再看一眼</summary><p>'+o.more+'</p></details>';
+ q('#star').onclick=()=>{if(marked.has(i))marked.delete(i);else marked.add(i);draw()}}
+ else if(ix==13){
+ main.innerHTML='<section class="spread"><div class="copy"><div class="k">实验　 /　 校园分区到馆人数</div><h2 style="margin-top:28px">哪几区和昨天一样？</h2><p>先找出所有变化为零的区域，再找减少最多的区域。拖动滑块切换色表。地块、数字和次序都不动。</p><label for="mode" class="row"><b>单向蓝</b><b>红白蓝</b></label><input id="mode" type="range" min="0" max="1" value="0"><button id="reset" class="primary">复原</button><p class="tag">换人时交换起始顺序，记录用时和错认数。实验同时改变色相和明暗，尚未做读者测试。</p></div><figure id="sample"></figure></section>'
+ function update(){q('#sample').innerHTML=figure(+q('#mode').value*4,true);bind()}
+ q('#mode').oninput=update;q('#reset').onclick=()=>{q('#mode').value=0;update()};update()
+ }else main.innerHTML='<h2 style="margin:25px 0">十二套色表</h2><p class="tag">星号仅在本次打开期间保留。按左右键翻页，按 Esc 返回目录。</p><section id="contents">'+book.map((o,j)=>'<a href="#'+order[j+1]+'">'+chips(j)+'<strong>'+o.name+(marked.has(j)?' ★':'')+'</strong>'+o.title+'</a>').join('')+'</section>';
+ if(ix==0||ix==14)main.append(q('#license').content.cloneNode(true));bind();scrollTo(0,0)
+}
+q('#prev').onclick=()=>go(-1);q('#next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(dlg.open||e.target.tagName=='INPUT')return;if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1);if(e.key=='Escape')location.hash='contents'})
+addEventListener('hashchange',draw);draw()
+</script></html>
