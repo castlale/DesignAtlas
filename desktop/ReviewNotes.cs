@@ -16,27 +16,48 @@ public partial class MainWindow
         return text;
     }
 
-    private FrameworkElement ReviewSidebar(ReviewExchange session,ReviewNotes notes,Grid host,DockPanel layout)
+    private FrameworkElement ReviewSidebar(ReviewExchange session,ReviewNotes? notes,Grid host,DockPanel layout)
     {
-        int index=first+notesOffset;
+        int index=ActiveIndex;
         var stack=new StackPanel{Margin=new Thickness(22,18,20,12)};
         var sidebar=new ScrollViewer{Background=ReviewPaper,Content=stack,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,HorizontalContentAlignment=HorizontalAlignment.Stretch};
         void Resize()=>sidebar.Width=Math.Clamp(host.ActualWidth*.31,304,438);
         host.SizeChanged+=(_,_)=>Resize();
         Resize();
-        if(together)
+        if(session.Modern && (session.StaleDraft || session.Conflict) && session.CurrentSummary is {} saved)
+        {
+            stack.Children.Add(Explanation("先核对两处决定",15,true,ReviewPeach));
+            stack.Children.Add(Explanation(saved,14));
+        }
+        if(together && comparison==null)
         {
             var tabs=new WrapPanel{Margin=new Thickness(0,0,0,12)};
             for(int i=0;i<2;i++)
             {
                 int slot=i;
-                var btn=Control($"看 {first+i+1:00} 说明",()=>{notesOffset=slot;RenderSection();},slot==notesOffset);
+                var btn=Control($"看 {(i==0?first:RightIndex)+1:00} 说明",()=>{notesOffset=slot;RenderSection();},slot==notesOffset);
                 btn.Padding=new Thickness(10,6,10,6);
                 tabs.Children.Add(btn);
             }
             stack.Children.Add(tabs);
         }
+        if(!together && session.Round.Variants[index].Pages is {Length:>1} pages)
+        {
+            var row=new WrapPanel{Margin=new Thickness(0,0,0,8)};
+            foreach(var page in pages)
+            {
+                var b=Control(pageFocus==page.Page?"看整张":$"放大 {page.Page} 页",()=>{
+                    pageFocus=pageFocus==page.Page?null:page.Page;
+                    RenderSection();
+                },pageFocus==page.Page);
+                b.Padding=new Thickness(9,5,9,5);b.Margin=new Thickness(0,0,6,4);
+                row.Children.Add(b);
+            }
+            stack.Children.Add(row);
+        }
+        FeedbackDetails(stack,session,index);
+        if(notes==null)return sidebar;
         void Line(string s,double size=15,bool strong=false,Brush? color=null)
             =>stack.Children.Add(Explanation(s,size,strong,color));
         Line($"设计依据　/　{index+1:00}",14,true,ReviewPeach);

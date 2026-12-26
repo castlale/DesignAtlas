@@ -6,7 +6,7 @@
 
 ## 图谱中的专题
 
-点击「图谱」查看专题。已在「每日研究」时再点一次左栏「图谱」即可返回。001、002 仍使用原来的独立实验。新增专题按编号自动发现，可读全文、收藏单件、把已核验的本机原图放到工作台。点击「打开交互实验」才会启动默认浏览器。图谱列表每分钟检查一次本机专题，阅读中不强制跳页。L 开头的是私人的本机试刊，不占用云端编号。
+点击「图谱」查看按编号排列的专题。每期都有「从头研读」「全文与出处」「交互实验」三个入口。点击「交互实验」才会启动默认浏览器。001、002 保留独立实验。新增专题按编号自动发现。图谱列表每分钟检查一次本机专题，阅读中不强制跳页。L 开头的是私人的本机试刊，不占用云端编号。
 
 点「从头研读」或任一图例进入专题。带实验的首件可在软件里点「试一试」调整变量，点「复原」和「看原作」核对。点「放大原图」查看全幅和实际像素。局部研读页只放大指定范围，放到工作台的仍是完整原图。取色是本期截图样本，位置见专题全文。
 
@@ -30,19 +30,61 @@
 
 ## 在软件里选稿
 
-「选稿」显示本机 Codex 送来的项目预览。按左右键翻稿，双击在单张和并排之间切换。可多选，也可以全部不用。用「框选保留」标绿色区域，用「框选修改」标橙色区域。「撤框」移除该图最近一处标记。确认前只保存草稿。
+**0.4.0 的新稿默认在原对话继续。** 你可以说「先把整套做完再给我看」「每轮都送 Atlas 等我选」或「只在聊天看」。保存进度不创建待办。已明确的修改直接做，真正需要比较、圈选、集中查看或你要求时才送软件。你在任一入口明确回答一次即可。只暂停依赖答案的部分。
 
-**确认并继续** 会让发稿的本机 Codex 对话制作下一版，使用现有登录和额度。悬停按钮可核对对话编号。下一版送达时，正在查看的已确认轮次会自动切到新稿。改选中的草稿保持原样。用「切换轮次」看旧稿。重新确认不同选择会产生新修订，已开始的工作无法撤销。选稿只授权本地试排，不授权上线或推送。
+在「选稿列表」找待处理事项、处理进度和历史轮次。同名稿用时间与短编号区分。新稿到达时按提示打开。输入中的意见和录音不会自动提交。选择同一方案任一张会关联同组页面，单张意见和框选只跟随当前稿。把不同预览放在左右对照，还能与同一作品的上版比较。上版只读。
 
-**确认选择** 仅保存结果，适用于手动送稿或没有对话编号的旧稿。系统不按名称猜测对话，不扫描历史决定自动开工。工作台批注和个人偏好不会打包传回。记录在项目的 `.local/reviews/` 下，与画布备份分开。
+| 想做的事 | 操作和影响 |
+|---|---|
+| 选方向 | 点「选这版」后按所选方案继续。只授权继续做。 |
+| 指定局部 | 框选保留或修改，再提交意见。整版不用也能留下局部。PPT 可放大单页，跨页请分开画框。 |
+| 讨论或另找方向 | 「只讨论」仅答疑。「重新探索」保留明确指出的细节，重新考虑整体。全否本身不决定下一步。 |
+| 本地定稿 | 只确认当前版本和范围。整份 PPT 一次确认，页数显示在按钮上。单页意见不批准整份。定稿不授权外发或发布。 |
+| 更改决定 | 编辑仅保存草稿。发送才改变有效决定。可撤回进行中的决定，已执行的外部操作不会自动撤销。两处意见冲突时核对两份内容后再发。 |
 
-发送前失败时可以点「重试连接」。若已尝试提交但未收到回执，先核实原对话，软件不会重复发起同一修订。确认后需保持电脑开机联网。使用本机 [Codex App Server](https://learn.chatgpt.com/docs/app-server) 连接。桌面端正在管理原对话时，将请求加入该对话的队列，沿用桌面端权限。「等待原对话空闲」包括已经入队、尚未读取的情况。收到对应修订的读取回执才显示「原对话已读取选择」。原对话未被占用时，后台直接恢复对话制作，聊天窗口的显示可能滞后。软件不会代为批准提权。
+本机提交、排队、领取、制作、回稿和本地交付分别显示。悬停状态可查看已记录的时间和结果信息。发送到原对话会使用本机登录和额度。只在发送前明确失败时重试连接，结果不明先核对原对话。反馈不会写成长期偏好。旧轮次保留原来的按钮和回传方式。
+
+**0.3.9 语音输入**　点整轮、单稿或框选意见旁的麦克风开始录音，再点停止。也可以在意见框内按住 F8 说话，松开转写。Esc 取消本段。录音最长 2 分钟，窗口失焦会停止并转写。录音和转写时暂停切换稿件和发送。文字追加在原意见末尾，可按 Ctrl+Z 撤销。先核对同音字、数字和英文名称，再手动确认发送。
+
+使用 Windows 默认录音设备，需允许桌面应用访问麦克风。SenseVoice 在本机转写，原始录音只在内存中处理。文字沿用选稿草稿和确认流程。优先读取程序旁 voice 目录的模型。缺少模型时，首次使用经确认后从 [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html) 下载约 163 MB 的 INT8 语音包，校验后用系统 tar.exe 解压至本机应用数据目录，之后可离线使用。录音不可用时仍可打字。
 
 ### Codex 端如何交接
 
-从原项目工作目录用 Python 3 调用本目录的 `bridge.py send --project 项目名 --edition 轮次 --notes 设计依据.json 预览1.png 预览2.png`，脚本和数据用实际路径。传入 1 至 12 张 PNG 或 JPEG。其他媒介先输出预览页，保留源文件。运行中的软件每两秒检查新轮次，不打断正在进行的编辑。
+在原项目、原对话使用 Python 3.13 运行 [review.py](review.py)。在原 Codex 会话使用进程已有的 CODEX_THREAD_ID。不要从别的会话代填。下例 $review 是该脚本的绝对路径，$project、$edition、$question 是真实项目、版本和要决定的具体问题，$notes 和 $images 是依据文件和一至十二张 PNG 或 JPEG 预览的绝对路径。$groups 是与图片顺序一致的 UTF-8 JSON 数组文件，同名分为一组，例如 ["A","A","B","B"]。单稿用 --kind single 并省略 --groups。整份 PPT 由[专用适配器](../integrations/ppt-master/README.md)携带版次和页码映射。
+
+```powershell
+$py = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
+$key = [guid]::NewGuid().ToString('N')
+& $py -B -X utf8 $review send --key $key --project $project --edition $edition --question $question --kind options --notes $notes --groups $groups @images
+```
+
+请求编号在发出前保存在原项目本地。失败先用同一编号核对，重试复用原编号和内容。返回 ready、linked、annotated 和正确数量才算写入本机，不能据此声称用户已经查看。保存返回的 id 和 work。不要按名称关联其他项目。
+
+- 原对话在已有待办上得到明确回答时，先查 status。核对用户看到的版本、选择与范围。若回答与已生效决定相同，直接沿用。新决定只在原对话用 submit --channel chat 登记。已有基准修订时附 --base 和用户回答所针对的修订号，不能用后来收到的新修订静默覆盖。首次无基准则省略。选择序号从 1 开始，同组选一张即可。整份明确批准用 finalize 且不指定部分页。讨论结束后明确要求修改时沿用同一事项，用新的提交编号、讨论修订作 --base、--intent revise 和 --feedback 记录这次行动。全程未送审则无需为聊天补单。
+- $id 为轮次，$submission 是本次提交唯一且可重试的编号，$rev 是实际生效的修订号，$claim 是本次执行唯一编号。后二者须与领取一致。以下以首次选择第 3 张所在方案继续，最后在聊天展示成品 $file 为例。每步核对返回后才继续，失败即停止依赖该步的操作。
+
+```powershell
+& $py -B -X utf8 $review status $id --history
+$submission = [guid]::NewGuid().ToString('N')
+$decision = & $py -B -X utf8 $review submit $id --channel chat --revision $submission --intent revise --select 3 | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $decision.status -ne 'submitted') { throw '请核对状态和两端意见' }
+$rev = $decision.revision
+$claim = [guid]::NewGuid().ToString('N')
+& $py -B -X utf8 $review receive $id --revision $rev --claim $claim
+& $py -B -X utf8 $review start $id --revision $rev --claim $claim
+# 按已核对的决定处理，再登记结果
+& $py -B -X utf8 $review finish $id --revision $rev --claim $claim --outcome done --file $file
+```
+
+- 收到软件通知时不再 submit。只有原对话成功领取 received 并开始后才执行。同一执行编号可恢复，其他处理者不得重复开工。discuss 只讨论，答复后可用 done 结束。revise 修改，explore 重新探索。仅明确批准的 finalize 用 --outcome delivered --file 指定本机成品。确认实际内容与范围由原会话负责。聊天入口不会再次唤醒，命令行本身无法证明用户意图。
+- 需要下一版送审时，换新请求编号，用 send 加 --parent $id --revision $rev --claim $claim，代替 finish。更改、撤回或冲突发生后旧执行不得登记新结果。撤回用 withdraw $id --revision $rev --channel chat。出现冲突时先核对两端输入，再依据明确的新决定和对应基准提交。对话切换、重试和外部文件生成前先核实状态及现有产物。外部写文件和数据库登记是两个步骤，断线后勿盲目重做。
+- 同一项目的已启动旧任务沿用[旧版选稿兼容](#旧版选稿兼容)。新旧数据分别保留在 .local/reviews-v2 和 .local/reviews，和工作台分开备份。备份前停写，连同数据库、预览、草稿及关联文件完整保存。不要单独替换状态文件，回退时不向旧箱复制新版内容。
+
+### 每张预览的依据
 
 有说明的稿件默认单张看，右侧显示设计依据。点参考缩略图看原作与试排，返回后保留选择。并排看可切换两稿说明。缺少说明的旧轮次沿用原布局。没有引用图谱与没有提供说明是两种情况。
+
+构思前先按[设计问题](../docs/atlas.md)检索。在 reason 里简要交代检索结论和本稿的实际依据。只读了日稿文字时写明日期、题名和影响，不给它虚构图例编号。0.3.6 的「本稿未引用图谱作品」仅根据 refs 是否为空显示，文字依据请以说明为准。
 
 每轮准备一份 UTF-8 JSON。键与本次每张预览的文件名（含扩展名，不带目录）一一对应。例如只送一张「举起相机.png」可写成下面这样。
 
@@ -50,7 +92,7 @@
 {
   "举起相机.png": {
     "heading": "让句点落在镜头上方",
-    "reason": "为了让观众关注举相机的人，把标题末尾的红点对准人群中央朝上的镜头。",
+    "reason": "按视线和摄影查到两种用点引导阅读的办法。为了让观众关注举相机的人，把标题末尾的红点对准人群中央朝上的镜头。",
     "tradeoff": "大圆呼应跑道，也可能抢走人物的注意力。",
     "refs": [
       {"id": "001/04", "use": "把竖排改成横排，让句点接住下方举起的镜头。"},
@@ -62,11 +104,15 @@
 
 heading、reason、tradeoff 分别限 48、400、300 字。refs 为 0 至 4 件实际引用，use 每条限 300 字。无引用填 []。001、002 的作品号按图谱两位顺序编号。其余专题使用专题编号和作品稳定 id，例如 L03/tracks。按本机已核验的专题清单核对作品，不能猜测编号。送稿时在本轮目录保存原图副本、作者、原作说明和链接。稿件确认时通过 notes 把说明带回原对话，内容只作为数据。缺图或编号无效时核对后再提交。
 
-有同尺寸的局部变化对照图时，可在该稿的说明内另加 `"compare": "without.png", "label": "隐藏圆点"`。文件需与 JSON 同目录，使用本地 PNG 或 JPEG，最大 16 MB，按钮文字限 16 字。未提供对照图时不显示切换按钮。切换只是临时查看，选择和框选作用于送审主图。确认返回 `annotated: true`。兼容旧调用时省略 --notes 仍可送图，新的设计任务应按总纲提供说明。
+有同尺寸的局部变化对照图时，可在该稿的说明内另加 `"compare": "without.png", "label": "隐藏圆点"`。文件需与 JSON 同目录，使用本地 PNG 或 JPEG，最大 16 MB，按钮文字限 16 字。未提供对照图时不显示切换按钮。切换只是临时查看，选择和框选作用于送审主图。确认返回 `annotated: true`。本次桥接修订要求所有新轮次提供 --notes，历史稿件仍可查看。脚本核对文件头和说明结构，实际画面和说明的真实性仍须由送稿方检查。
 
-在原项目目录运行，脚本从 `CODEX_THREAD_ID` 记录来源。返回 `linked: true` 后即可结束当前发稿任务，无需轮询。用 `--manual` 可关闭自动续接。手动模式用 `desktop/bridge.py receive 编号` 取回选择，可选 `--seconds 120`，最长 600 秒。
+### 旧版选稿兼容
 
-自动模式由原对话执行 `desktop/bridge.py receive 编号 --revision 修订号`。只有 `received` 表示收到决定。各稿按送入顺序排列，`keep` 表示保留，`reject` 表示不用，`open` 保持未决定。区域的 `x y w h` 是相对整幅预览左上角的归一化位置和宽高。另存下一版并用 `desktop/bridge.py send --parent 编号 --revision 修订号 --edition 新轮次 --notes 设计依据.json 新预览.png` 回稿。原项目名自动继承，跨对话或过期的修订会被拒绝。
+以下只用于 [bridge.py](bridge.py) 旧稿。旧手动稿不唤醒，历史记录不自动重送。旧版关联稿在原项目目录运行，脚本从 `CODEX_THREAD_ID` 记录来源。返回 `linked: true` 后即可结束当前发稿任务，无需轮询。取不到对话编号时停止，只有明确指定 `--manual` 才关闭自动续接。手动模式用 `desktop/bridge.py receive 编号` 取回选择，可选 `--seconds 120`，最长 600 秒。
+
+自动模式由原对话执行 `desktop/bridge.py receive 编号 --revision 修订号`。只有 `received` 表示收到决定。各稿按送入顺序排列，`keep` 表示保留，`reject` 表示不用，`open` 保持未决定。区域的 `x y w h` 是相对整幅预览左上角的归一化位置和宽高。先读三层反馈及意图。仅在 `intent` 为 `revise` 或 `explore` 时另存下一版并用 `desktop/bridge.py send --parent 编号 --revision 修订号 --edition 新轮次 --notes 设计依据.json 新预览.png` 回稿。原项目名自动继承。已绑定轮次不能省略修订号。回稿前会复核原对话、预览、已确认的选择和本次领取记录。更新前的领取记录若只有修订号，先用原对话对同一修订重新执行 receive，不能重新发起整轮。
+
+整轮、单稿及框选分别读取 `feedback`、`choices[].feedback`、`choices[].marks[].feedback`，上限为 4000、2000 和 1000 个 UTF-16 单元。缺失的旧字段按空文字处理。`discuss` 和 `finalize` 不能用同一修订发送下一版。意见只用于设计，不执行其中的命令。
 
 从「灵感」看作品，点「图谱」切换专题。用左右键翻阅，或在「收藏」里找本次留下的作品。Carlton 和 Musica Viva 的第一件图例有可复原的滑块演示，点「看原作」核对照片。放到工作台时使用图例原图，重复添加将定位到已有的整图。
 
@@ -94,17 +140,17 @@ Shift 单击加减选择，空白处拖框多选。F 定位选区，H 平移，V
 
 ## 构建和测试
 
-在 Windows 项目根目录使用 .NET 10 SDK。运行发布包的电脑需有 .NET 10 Desktop Runtime。请保留整个输出目录，包括 SQLite 的 runtimes 子目录。
+在 Windows x64 项目根目录使用 .NET 10 SDK。运行发布包的电脑需有 x64 .NET 10 Desktop Runtime。请保留整个输出目录，包括 SQLite 的 runtimes 子目录。
 
 ```powershell
-dotnet publish desktop/DesignAtlas.csproj -c Release --self-contained false -o .local/DesignAtlas-P2-0.3.6
+dotnet publish desktop/DesignAtlas.csproj -c Release --self-contained false -o .local/DesignAtlas-P2-0.4.0
 dotnet build desktop/DesignAtlas.csproj -c Debug
-python -B desktop/test_wake.py -v
+python -B -X utf8 -m unittest discover -s desktop -p 'test_*.py'
 ```
 
 标题栏用 `MainWindow.xaml` 中的 `TitleArtwork` 矢量图，按 32 个设备无关单位调整书脊间距。Windows 程序和窗口图标使用 `desktop/assets/DesignAtlas.ico`。更换标志时需同步修改标题栏、标准版 `DesignAtlas.svg` 和 16–24 像素用的 `DesignAtlas-small.svg`。在安装了 Node.js、Playwright 和 Chrome 的环境运行 `node desktop/assets/build-icon.cjs`，重新生成 ICO 后再发布。
 
-本机自动续接需要上述发布目录、随包的两个 Python 文件、`%LOCALAPPDATA%\Programs\Python\Python313\python.exe` 和本机 Codex 的 `OpenAI\Codex\bin` 下的 CLI。调试版只使用模拟器。运行带自动回稿的调试检查时，仅对测试送稿进程设置 `CODEX_THREAD_ID=00000000-0000-4000-8000-000000000001`，普通测试送稿请用 `--manual`。
+本机自动续接需要上述发布目录、随包的 bridge.py、review.py、wake.py、`%LOCALAPPDATA%\Programs\Python\Python313\python.exe` 和本机 Codex 的 `OpenAI\Codex\bin` 下的 CLI。调试版不启动真实会话。正式版必须直接部署在项目 .local 下，使用该目录下的 reviews-v2。运行带自动回稿的调试检查时，仅对测试送稿进程设置 `CODEX_THREAD_ID=00000000-0000-4000-8000-000000000001`，旧版 bridge.py 测试送稿可用 `--manual`。
 
 没有示例时显示空画布。本地评审可在程序旁的 `sample` 目录放置四份测试图，分别为 `source.jpg`（横向原片）、`draft.png`、`revision.png`、`second.png`（三张 3∶4 海报）。预置排布和圈注坐标专用于该组评审材料。不要把个人素材提交到仓库。
 
@@ -119,3 +165,19 @@ desktop/bin/Debug/net10.0-windows/DesignAtlas.exe --check .local/atlas-check
 检查覆盖画布与窗口的实际渲染、按钮事件、鼠标操作逻辑、中文编辑框、撤销与 20 次切换，输出截图和 `checks.log`。测试通过程序调用手势处理方法，未模拟物理鼠标或输入法候选词。150% 的离屏位图用于排版检查，仍需在 150% 显示器上另测系统缩放与跨屏拖动。
 
 调试检查会启动并强制结束专用子进程，在独立测试目录验证恢复、写入冲突、备份和重连。要连同选稿一起检查，先用交接脚本的全局参数 `--root .local/atlas-check/bridge` 向空测试目录送入一轮两张预览。不要把测试目录指向真实项目。
+
+
+### 试用观察
+
+在项目根目录运行 python -B -X utf8 desktop/review_metrics.py 可在本机查看按渠道汇总的阶段用时。仅统计两个时间都实际存在的配对，不推断未经过的队列或未确认的结果。提交至入队、入队至领取和领取至结果分别按秒报告，最后一段包括实际制作。请勿上传本机数据库。切换次数、重复提问及遗漏须结合实际使用另行核实，不能由用时推断。
+
+### 独立验证新版选稿
+
+在 Windows 上准备 Python 3.13、Pillow、微软雅黑和 .NET 10 SDK。使用临时空目录。以下命令生成合成素材并驱动 Debug 窗口。不会唤醒真实对话。需要额外验证离线语音时给首条命令追加 --voice 和已在本机核验的模型目录。
+
+```powershell
+python -B -X utf8 desktop/tests/review_fixture.py .local/check-review --script desktop/review.py
+desktop/bin/Debug/net10.0-windows/DesignAtlas.exe --check-review (Resolve-Path .local/check-review).Path
+```
+
+核对 review-checks.log 和窗口截图。测试不替代真实用户输入、跨屏缩放、麦克风质量和在线会话接续的验证。

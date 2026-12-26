@@ -64,11 +64,140 @@ internal static partial class Checks
                     for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++)
                         foreach(var item in Children<T>(VisualTreeHelper.GetChild(root,i))) yield return item;
                 }
+                Button ShelfTab(string code)=>Children<Button>(window.Reader).First(btn=>btn.IsVisible &&
+                    System.Windows.Automation.AutomationProperties.GetName(btn).StartsWith(code+" "));
                 Button ReadButton(string label)=>Children<Button>(window.Reader).First(btn=>btn.IsVisible && btn.Content?.ToString()?.StartsWith(label)==true);
                 if(window.Heading.Text.Contains("选稿"))
                 {
                     window.UpdateLayout();
                     Snapshot("review-inbox");
+                    TextBox Input(string name)=>Children<TextBox>(window.Reader).First(box=>box.IsVisible &&
+                        System.Windows.Automation.AutomationProperties.GetName(box)==name);
+                    bool connected=Directory.GetFiles(Path.Combine(output,"bridge"),"origin.json",SearchOption.AllDirectories).Any();
+                    Button Send()=>ReadButton(connected?"发送反馈":"确认选择");
+                    Require(!Send().IsEnabled,"empty revision stays disabled");
+                    var qa=Path.GetFullPath(Path.Combine(output,".."));
+                    bool voiceChecks=File.Exists(Path.Combine(qa,"audio","design2.wav")) &&
+                        File.Exists(Path.Combine(qa,"audio","design17.wav")) && VoiceEngine.Present(Path.Combine(qa,"model"));
+                    Button Mic(string name)=>Children<Button>(window.Reader).First(b=>b.IsVisible &&
+                        System.Windows.Automation.AutomationProperties.GetName(b).EndsWith(" · "+name));
+                    async Task Finish()
+                    {
+                        for(int j=0;j<500 && window.VoiceBusy;j++) await Task.Delay(25);
+                        Require(!window.VoiceBusy,"voice released");
+                    }
+                    if(voiceChecks)
+                    {
+                        window.TestVoiceFolder=Path.Combine(qa,"model");
+                        window.VoiceFixture=VoiceBench.Read(Path.Combine(qa,"audio","design2.wav"));
+                        string label="本轮整体反馈";
+                        var editor=Input(label);
+                        editor.Text="原文。";
+                        await Click(Mic(label));
+                        Require(window.VoiceBusy && !Send().IsEnabled && editor.IsReadOnly,"recording locks submit and editor");
+                        Require(!window.GoToSection("工作台"),"recording locks navigation");
+                        await Click(ReadButton("取消"));
+                        await Finish();
+                        Require(editor.Text=="原文。" && Send().IsEnabled,"cancel preserves text");
+                        await Click(Mic(label));
+                        await Click(Mic(label));
+                        await Finish();
+                        Require(editor.Text=="原文。不要动背景，只调整右上角的图标。","append whole feedback");
+                        editor.Undo();
+                        Require(editor.Text=="原文。","one undo per utterance");
+                        editor.Clear();
+                        async Task RouteKey(System.Windows.Input.Key key,RoutedEvent route)
+                        {
+                            // WPF consults the physical keyboard even for a synthetic F8 press.
+                            if(key==System.Windows.Input.Key.F8 && route==UIElement.PreviewKeyDownEvent)
+                            {
+                                for(int n=0;n<100 && System.Windows.Input.Keyboard.Modifiers!=System.Windows.Input.ModifierKeys.None;n++)
+                                    await Task.Delay(40);
+                                log.Add($"F8 modifiers {System.Windows.Input.Keyboard.Modifiers}, visible {editor.IsVisible}");
+                            }
+                            var ev=new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
+                                PresentationSource.FromVisual(editor),Environment.TickCount,key){RoutedEvent=route};
+                            editor.RaiseEvent(ev);
+                        }
+                        await RouteKey(System.Windows.Input.Key.F8,UIElement.PreviewKeyDownEvent);
+                        Require(window.VoiceBusy,"F8 starts dictation");
+                        await RouteKey(System.Windows.Input.Key.Escape,UIElement.PreviewKeyDownEvent);
+                        await Finish();
+                        Require(editor.Text=="","Esc discards captured audio");
+                        await RouteKey(System.Windows.Input.Key.F8,UIElement.PreviewKeyDownEvent);
+                        await RouteKey(System.Windows.Input.Key.F8,UIElement.PreviewKeyUpEvent);
+                        await Finish();
+                        Require(editor.Text.Contains("不要动背景"),"F8 release appends");
+                        editor.Clear();
+                        string single="本稿意见 01";
+                        await Click(Mic(single));
+                        await Click(Mic(single));
+                        await Finish();
+                        Require(Input(single).Text.Contains("右上角") && editor.Text=="","single review scoped");
+                        await Click(Mic(single)); await Click(Mic(single)); await Finish();
+                        Require(Input(single).Text=="不要动背景，只调整右上角的图标。不要动背景，只调整右上角的图标。","repeated speech appends");
+                        Input(single).Clear();
+                        window.VoiceFixture=new float[16000];
+                        await Click(Mic(label)); await Click(Mic(label)); await Finish();
+                        Require(string.IsNullOrEmpty(editor.Text) && !Send().IsEnabled,"silence yields no feedback");
+                    }
+                    Input("本轮整体反馈").Text="只补充一句整体要求，先不要加边框。";
+                    Require(Send().IsEnabled,"text-only feedback works");
+                    await Task.Delay(450);
+                    Snapshot("feedback-text");
+                    var draftPath=Directory.GetFiles(Path.Combine(output,"bridge"),"draft.json",SearchOption.AllDirectories).Single();
+                    var request=ReviewExchange.ReadRequest(Path.Combine(Path.GetDirectoryName(draftPath)!,"request.json"));
+                    var draft=new ReviewExchange(Path.Combine(output,"bridge"),request);
+                    Require(draft.Edited && draft.Feedback.Contains("不要加边框") && draft.Blocked==null &&
+                        draft.Choices.All(c=>c.Decision=="open" && c.Marks.Count==0),"draft survives reopen without any choice");
+                    var legacyDir=Path.Combine(output,"legacy");
+                    var legacy=Path.Combine(legacyDir,request.Id);
+                    Directory.CreateDirectory(legacy);
+                    foreach(var v1 in request.Variants)
+                        File.Copy(Path.Combine(Path.GetDirectoryName(draftPath)!,v1.File),Path.Combine(legacy,v1.File));
+                    File.WriteAllText(Path.Combine(legacy,"draft.json"),System.Text.Json.JsonSerializer.Serialize(
+                        new {id=request.Id,revision=Guid.NewGuid().ToString("N"),choices=request.Variants.Select(
+                            v1=>new {hash=v1.Hash,decision="open",marks=new[]{new{kind="keep",x=0,y=0,w=.1,h=.1}}})}));
+                    var oldReview=new ReviewExchange(legacyDir,request);
+                    Require(oldReview.Intent=="revise" && oldReview.Feedback=="" && oldReview.Choices[0].Marks[0].Feedback=="" &&
+                        oldReview.Blocked==null,"0.3.7 draft opens without invented text");
+                    if(connected)
+                    {
+                        // Exercise action boundaries on independent fake threads without editing the UI round.
+                        foreach(var action in new[]{"revise","explore","discuss","finalize"})
+                        {
+                            var dir=Path.Combine(output,"fake-"+action);
+                            var testFolder=Path.Combine(dir,request.Id);
+                            Directory.CreateDirectory(testFolder);
+                            foreach(var file in Directory.GetFiles(Path.GetDirectoryName(draftPath)!))
+                                if(Path.GetExtension(file) is ".png" or ".jpg" || Path.GetFileName(file) is "request.json" or "origin.json")
+                                    File.Copy(file,Path.Combine(testFolder,Path.GetFileName(file)));
+                            var session=new ReviewExchange(dir,request){Intent=action,Feedback="只用文字的反馈"};
+                            if(action=="finalize")session.Choices[0]=session.Choices[0] with { Decision="keep" };
+                            session.Persist(true);
+                            for(int i=0;i<60 && !session.State().Contains("已结束");i++)
+                                await Task.Delay(150);
+                            Require(File.Exists(Path.Combine(testFolder,"received.json")),action+" read in test bridge");
+                            Require(Directory.GetDirectories(dir).Length==(action is "revise" or "explore"?2:1),action+" correct next round count");
+                        }
+                    }
+                    await Click(ReadButton("先讨论"));
+                    Require(ReadButton(connected?"发起讨论":"确认选择").IsEnabled,"discussion action");
+                    await Click(ReadButton("确认定稿"));
+                    Require(!ReadButton(connected?"提交定稿":"确认选择").IsEnabled,"no finalize without selection");
+                    await Click(ReadButton("重新探索"));
+                    Require(Send().IsEnabled,"explore without rejection");
+                    await Click(ReadButton("修改并继续"));
+                    Input("本轮整体反馈").Clear();
+                    Input("本稿意见 01").Text="保留摄影现场的热闹感，标题和照片再靠近一点。";
+                    Require(Send().IsEnabled,"single text only");
+                    Input("本轮整体反馈").Text="想做成一本有现场感的校园摄影刊物。请减少装饰，保留人物和照片里的红色。";
+                    await Click(ReadButton("→"));
+                    Require(Input("本稿意见 02").Text.Length==0,"feedback bound to preview");
+                    await Click(ReadButton("←"));
+                    Require(Input("本稿意见 01").Text.Contains("热闹感"),"feedback survives navigation");
+                    await Task.Delay(450);
+                    Snapshot("feedback-one");
                     await Click(ReadButton("选这版"));
                     if(Children<TextBlock>(window.Reader).Any(t=>t.Text.StartsWith("设计依据　/")))
                     {
@@ -96,14 +225,65 @@ internal static partial class Checks
                         Require(Children<TextBlock>(window.Reader).Any(t=>t.Text=="本稿未引用图谱作品"),"explanation follows preview");
                         await Click(ReadButton("看 01 说明"));
                     }
-                    window.RegionChosen(0,"keep",new Rect(.15,.36,.18,.12));
+                    if(ReadButton("单张看").IsEnabled)await Click(ReadButton("单张看"));
+                    window.RegionChosen(0,"change",new Rect(.015,.012,.47,.139));
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    if(voiceChecks)
+                    {
+                        const string which="01    修改";
+                        window.VoiceFixture=VoiceBench.Read(Path.Combine(qa,"audio","design17.wav"));
+                        await Click(Mic(which));
+                        await Task.Delay(1150);
+                        Snapshot("voice-record");
+                        var clock=Stopwatch.StartNew();
+                        await Click(Mic(which));
+                        Require(!Send().IsEnabled,"no submit while transcribing");
+                        await Finish();
+                        log.Add("Stop to appended text ms "+clock.ElapsedMilliseconds);
+                        Require(Input(which).Text.Contains("照片对齐") && Input("本稿意见 01").Text.StartsWith("保留摄影"),"region text isolated");
+                        var reopened=new ReviewExchange(Path.Combine(output,"bridge"),request);
+                        Require(reopened.Choices[0].Marks[0].Feedback==Input(which).Text,"region voice saved");
+                        Snapshot("voice-result");
+                        window.Width=940;window.Height=640;
+                        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                        Snapshot("voice-small");
+                        window.Width=1320;window.Height=866;
+                        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                        await Click(Mic(which));
+                        await Click(Mic(which));
+                        if(window.VoiceBusy)await Click(ReadButton("取消"));
+                        await Finish();
+                        await Task.Delay(600);
+                        Require(Input(which).Text==reopened.Choices[0].Marks[0].Feedback,"late return ignored on cancel");
+                    }
+                    Input("01    修改").Text="让标题压进照片上沿，和举起的手臂呼应。";
+                    window.RegionChosen(0,"keep",new Rect(.34,.37,.32,.43));
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Input("02    保留").Text="保留人物举起相机的瞬间。";
+                    window.UpdateLayout();
+                    Snapshot("feedback-annotated");
+                    await Click(ReadButton("确认定稿"));
+                    Require(!ReadButton(connected?"提交定稿":"确认选择").IsEnabled,"no final with change marks");
+                    await Click(ReadButton("先讨论"));
+                    window.Width=940;window.Height=640;
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Snapshot("feedback-discuss");
+                    Require(Input("01    修改").Text.Contains("手臂"),"notes kept on intent switch");
+                    window.Width=1320;window.Height=866;
+                    await Click(ReadButton("修改并继续"));
+                    await Click(ReadButton("并排看"));
                     window.RegionChosen(1,"change",new Rect(.6,.25,.15,.32));
                     window.UpdateLayout();
+                    await Task.Delay(450);
                     Snapshot("review-marked");
                     var linked=Directory.GetFiles(Path.Combine(output,"bridge"),"origin.json",SearchOption.AllDirectories).Any();
                     if(linked) Require(!Directory.GetFiles(Path.Combine(output,"bridge"),"wake-*.json",SearchOption.AllDirectories).Any(),"draft does not wake Codex");
-                    await Click(ReadButton(linked?"确认并继续":"确认选择"));
+                    await Click(ReadButton(linked?"发送反馈":"确认选择"));
                     var reply=Directory.GetFiles(Path.Combine(output,"bridge"),"reply.json",SearchOption.AllDirectories).Single();
+                    var restored=new ReviewExchange(Path.Combine(output,"bridge"),ReviewExchange.ReadRequest(Path.Combine(Path.GetDirectoryName(reply)!,"request.json")));
+                    Require(restored.Feedback.Contains("现场感") && restored.Choices[0].Feedback.Contains("热闹感") &&
+                        restored.Choices[0].Marks[0].Feedback.Contains("手臂") && restored.Choices[1].Feedback=="" &&
+                        restored.Choices[1].Marks.Count==1 && !restored.Edited,"all feedback scopes restored");
                     Require(File.ReadAllText(reply).Contains("change"),"confirmed selections and regions written");
                     if(linked)
                     {
@@ -143,20 +323,20 @@ internal static partial class Checks
                     var incoming=Path.Combine(output,"incoming-003");
                     if(Directory.Exists(incoming))
                     {
-                        Require(!Children<Button>(window.Reader).Any(btn=>btn.Content?.ToString()?.StartsWith("003  ")==true),"staged topic hidden");
+                        Require(!Children<Button>(window.Reader).Any(btn=>System.Windows.Automation.AutomationProperties.GetName(btn).StartsWith("003 ")),"staged topic hidden");
                         Directory.Move(incoming,Path.Combine(topicDir,"003"));
                         window.GoToSection("图谱",false);
                         window.UpdateLayout();
-                        await Click(ReadButton("003  "));
+                        await Click(ShelfTab("003"));
                         window.UpdateLayout();
                         Require(Children<UniformGrid>(window.Reader).Single().Children.Count==3,"text entries retained when two pictures missing");
                         Require(window.CaptureDesk().Category==3,"new numbered topic discovered without restart");
                         window.CaptureDesk().Validate();
-                        await Click(ReadButton("瑞士国际主义"));
+                        await Click(ShelfTab("001"));
                     }
                     foreach(string code in new[]{"L01","L02","L03"}.Where(c=>Directory.Exists(Path.Combine(topicDir,c))))
                     {
-                        await Click(ReadButton(code));
+                        await Click(ShelfTab(code));
                         window.UpdateLayout();
                         var cards=Children<UniformGrid>(window.Reader).Single().Children;
                         Require(cards.Count>=3 && window.CaptureDesk().Category>=1000,code+" independent study shelf");
@@ -211,12 +391,13 @@ internal static partial class Checks
                         await Click(ReadButton("看图谱"));
                     }
                 }
-                await Click(ReadButton("孟菲斯"));
+                await Click(ShelfTab("002"));
                 await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                 Require(Children<UniformGrid>(window.Reader).Single().Children.Count==12,"Memphis works");
                 await Click(Children<UniformGrid>(window.Reader).Single().Children.OfType<Button>().First());
                 await Click(ReadButton("看图谱"));
-                await Click(ReadButton("每日研究"));
+                window.Command("daily");
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                 var latest=Children<TextBlock>(window.Reader).First(t=>t.FontSize==34).Text;
                 Require(Children<TextBlock>(window.Reader).Any(t=>t.Text=="正文已核验"),"verified daily available");
                 await VerifyDaily(output,Require);

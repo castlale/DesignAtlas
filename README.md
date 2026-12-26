@@ -14,15 +14,17 @@ Design Atlas is a system for studying design, making creative decisions with AI,
 | [Study index](docs/atlas.md) · [Daily research](docs/daily/) | Find work by design question. Distinguish a source, an observation, and a hypothesis worth trying. |
 | [Swiss Style](docs/swiss-style.md) · [Memphis](docs/memphis.md) | Study 24 works through two different interactive exhibitions. Download the repository and open [swiss.html](swiss.html) or [memphis.html](memphis.html) locally. |
 | [Project kit](kit/README.md) · [Worked example](examples/listening-room/README.md) | Start a brief, explain a draft's tradeoffs, and record exactly what was accepted or rejected. |
-| [Aesthetic memory](kit/审美记忆.md) · [Counterexamples](kit/反例库.md) | Keep a judgment tied to its context. Include an exception and decide what, if anything, to reuse in a later brief. |
+| [Aesthetic memory](kit/aesthetic-memory.md) · [Counterexamples](kit/counterexamples.md) | Keep a judgment tied to its context. Include an exception and decide what, if anything, to reuse in a later brief. |
 | [Research and Eagle](docs/daily.md) · [Topic format](docs/topics.md) | Trace published studies to their sources and keep private study images separate. |
-| [Windows workspace](desktop/README.md) · [Codex reviews](desktop/bridge.py) | Compare references on a canvas, inspect rationale, mark a detail, and request another draft from its original conversation. |
+| [Windows workspace](desktop/README.md) · [Codex reviews](desktop/review.py) | Compare references on a canvas, inspect rationale, mark a detail, and request another draft from its original conversation. |
 
 ## Get started
 
 **For the complete system**, [download the repository](https://github.com/castlale/DesignAtlas/archive/refs/heads/main.zip) or clone it. Start with the [system guide](docs/system.md). You can read the studies and use the Markdown kit without installing software. Research, templates and the app interface are primarily in Chinese.
 
-**For the Windows app**, download [v0.3.6 for Windows x64](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6), install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), extract the entire ZIP, and run ~DesignAtlas.exe~. It starts with an empty workspace. See the [build and integration guide](desktop/README.md).
+**For the current Windows workspace**, [build 0.4.0 from source](desktop/README.md#构建和测试). Continue in chat by default. Use Atlas for comparison or annotation, with one decision per version and scope. The [PowerPoint adapter](integrations/ppt-master/README.md) is optional.
+
+**For the earlier packaged app**, download [v0.3.6 for Windows x64](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6), install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), extract the entire ZIP, and run ~DesignAtlas.exe~. It starts with an empty workspace. See the [build and integration guide](desktop/README.md).
 
 ## What belongs to you
 

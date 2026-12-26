@@ -20,7 +20,7 @@ public partial class MainWindow
     private void StartDesk(SavedDesk? saved)
     {
         View.Fit();
-        OpenLibrary();
+        OpenLibrary(restorePage:saved!=null);
         if(saved!=null) ApplyDesk(saved,saved.Materialize());
         saveTimer.Tick+=(_,_)=>FlushDesk(false);
         ready=true;

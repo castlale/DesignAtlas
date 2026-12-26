@@ -18,13 +18,26 @@ def write(path, value):
     tmp = path.with_name(uuid.uuid4().hex + ".tmp")
     try:
         tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp, path)
+        # Windows readers can hold a short-lived lock on an earlier status.
+        for attempt in range(5):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(.04)
     finally:
         tmp.unlink(missing_ok=True)
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    def unique(pairs):
+        values = dict(pairs)
+        if len(values) != len(pairs):
+            raise ValueError("记录含有重复的字段或文件名")
+        return values
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
 
 
 def batch(root, number):
@@ -54,12 +67,78 @@ def origin_for(folder):
     return source
 
 
+def feedback(data, limit):
+    value = data.get("feedback", "")
+    if (not isinstance(value, str) or "\0" in value or
+            len(value.encode("utf-16-le")) > 2 * limit):
+        raise ValueError("反馈文字无效或过长")
+    return value
+
+
+def intent(reply):
+    action = reply.get("intent", "revise")
+    if action == "revise" and all(c["decision"] == "reject" for c in reply["choices"]):
+        return "explore"
+    return action
+
+
 def confirmed(folder, revision):
     reply = read(folder / "reply.json")
-    if (reply["revision"] != revision or reply["id"] != folder.name
+    if (not re.fullmatch("[0-9a-f]{32}", revision)
+            or reply["revision"] != revision or reply["id"] != folder.name
             or read(folder / "draft.json") != reply):
         raise ValueError("已改选，请等待最新确认")
+    choices = reply["choices"]
+    if not isinstance(choices, list) or not 1 <= len(choices) <= 12:
+        raise ValueError("确认结果缺少选稿")
+    action = reply.get("intent", "revise")
+    if action not in ("revise", "explore", "discuss", "finalize"):
+        raise ValueError("无法识别的提交意图")
+    has_text = bool(feedback(reply, 4000).strip())
+    for choice in choices:
+        if (not isinstance(choice, dict) or choice.get("decision") not in ("keep", "reject", "open")
+                or not isinstance(choice.get("marks"), list)
+                or (choice["decision"] == "reject" and choice["marks"])):
+            raise ValueError("选稿状态与局部标记不符")
+        has_text = bool(feedback(choice, 2000).strip()) or has_text
+        for mark in choice["marks"]:
+            if not isinstance(mark, dict) or mark.get("kind") not in ("keep", "change"):
+                raise ValueError("无法识别的局部标记")
+            feedback(mark, 1000)
+            x, y, w, h = (mark.get(k) for k in ("x", "y", "w", "h"))
+            if (not all(type(n) in (int, float) and 0 <= n <= 1
+                        for n in (x, y, w, h))
+                    or not w or not h or x+w > 1.00001 or y+h > 1.00001):
+                raise ValueError("局部标记超出预览范围")
+    kept = any(c["decision"] == "keep" for c in choices)
+    if action == "explore" and kept:
+        raise ValueError("重新探索前请取消已选整稿，保留细节可用框选")
+    if action == "finalize" and (not kept or any(
+            m["kind"] == "change" for c in choices for m in c["marks"])):
+        raise ValueError("定稿需要明确选中稿件，并处理所有待修改区域")
+    if action == "revise" and not has_text and all(
+            c["decision"] == "open" and not c["marks"] for c in choices):
+        raise ValueError("请填写反馈、选择稿件或标记局部")
     return reply
+
+
+def receipt(reply):
+    data = json.dumps(reply, sort_keys=True, separators=(",", ":")).encode()
+    return dict(revision=reply["revision"], digest=hashlib.sha256(data).hexdigest())
+
+
+def check_parent(parent, revision, thread):
+    if origin_for(parent)["thread"] != thread:
+        raise ValueError("无法跨对话回稿")
+    reply = confirmed(parent, revision)
+    if intent(reply) in ("discuss", "finalize"):
+        raise ValueError("此轮只讨论或定稿，不能自动回稿")
+    ack = parent / "received.json"
+    if not ack.is_file() or read(ack) != receipt(reply):
+        raise ValueError("请先在原对话用 receive 领取本次确认，再回稿")
+    request = read(parent / "request.json")
+    check_previews(parent, request, reply)
+    return request["project"]
 
 
 def send(args):
@@ -71,18 +150,20 @@ def send(args):
         if not args.parent or not args.revision or not thread:
             raise ValueError("下一版需要原对话、轮次和修订号")
         parent = batch(args.root, args.parent)
-        if origin_for(parent)["thread"] != thread:
-            raise ValueError("无法跨对话回稿")
-        confirmed(parent, args.revision)
-        args.project = read(parent / "request.json")["project"]
+        args.project = check_parent(parent, args.revision, thread)
         number = uuid.uuid5(uuid.UUID(args.parent), args.revision).hex
         if (args.root / number / "request.json").exists():
             return dict(id=number, status="already_sent")
-    if not args.project:
-        raise ValueError("首次送稿需要 --project")
+    if not thread and not args.manual:
+        raise ValueError("缺少原对话，请在原项目对话送稿或明确使用 --manual")
+    if not getattr(args, "notes", None):
+        raise ValueError("每张预览都需要设计依据，请提供 --notes")
+    if not args.project or not args.project.strip() or not args.edition.strip():
+        raise ValueError("请核对项目和轮次名称，首次送稿需要 --project")
     folder = args.root / number
     for source in args.images:
-        if source.suffix.lower() not in (".jpg", ".jpeg", ".png") or not source.is_file():
+        if (source.suffix.lower() not in (".jpg", ".jpeg", ".png")
+                or source.is_symlink() or not source.is_file()):
             raise ValueError(f"请提供本地 PNG 或 JPEG 预览图，检查 {source.name}")
     args.root.mkdir(parents=True, exist_ok=True)
     # On Windows a private temporary directory can exclude the desktop user
@@ -92,13 +173,13 @@ def send(args):
     try:
         prepare(args, staged, thread, number)
         if args.parent:
-            confirmed(parent, args.revision)
+            check_parent(parent, args.revision, thread)
         staged.rename(folder)
     finally:
         if staged.exists():
             shutil.rmtree(staged)
     return dict(id=number, status="ready", count=len(args.images), linked=bool(thread),
-                annotated=bool(getattr(args, "notes", None)))
+                annotated=True)
 
 
 def note_text(data, key, limit=300):
@@ -175,23 +256,25 @@ def rationale(folder, data, directory):
 
 def prepare(args, folder, thread, number):
     variants = []
-    notes = getattr(args, "notes", None)
-    if notes:
-        if notes.stat().st_size > 256_000:
-            raise ValueError("设计说明文件过大")
-        descriptions = read(notes)
-        if (not isinstance(descriptions, dict) or len(descriptions) != len(args.images)
-                or set(descriptions) != {p.name for p in args.images}):
-            raise ValueError("设计依据须以预览文件名为键，每份预览恰好对应一份说明")
+    notes = args.notes
+    if notes.stat().st_size > 256_000:
+        raise ValueError("设计说明文件过大")
+    descriptions = read(notes)
+    if (not isinstance(descriptions, dict) or len(descriptions) != len(args.images)
+            or set(descriptions) != {p.name for p in args.images}):
+        raise ValueError("设计依据须以预览文件名为键，每份预览恰好对应一份说明")
     for i, source in enumerate(args.images, 1):
         suffix = source.suffix.lower()
         target = folder / f"{i:02d}{suffix}"
         shutil.copyfile(source, target)
+        with target.open("rb") as stream:
+            if not stream.read(8).startswith(b"\x89PNG\r\n\x1a\n" if suffix == ".png" else b"\xff\xd8\xff"):
+                raise ValueError("预览内容与 PNG 或 JPEG 扩展名不符")
         variants.append(dict(file=target.name, title=source.stem,
                              hash=hashlib.sha256(target.read_bytes()).hexdigest().upper()))
-        if notes:
-            variants[-1]["notes"] = rationale(folder, descriptions[source.name], notes.parent)
+        variants[-1]["notes"] = rationale(folder, descriptions[source.name], notes.parent)
     request = dict(id=number, project=args.project, edition=args.edition, variants=variants)
+    request["linked"] = bool(thread)
     if args.parent:
         request.update(parent=args.parent, parentRevision=args.revision)
     data = json.dumps(request, ensure_ascii=False, indent=2).encode("utf-8")
@@ -202,49 +285,62 @@ def prepare(args, folder, thread, number):
 
 def receive(args):
     folder = batch(args.root, args.id)
+    request = read(folder / "request.json")
+    if not args.revision and (request.get("linked") or (folder / "origin.json").exists()):
+        raise ValueError("已绑定的轮次须提供 --revision 并由原对话领取")
     if args.revision:
         if origin_for(folder)["thread"] != current_thread():
             raise ValueError("对话与稿件不符")
         confirmed(folder, args.revision)
-    request = read(folder / "request.json")
-    expected = [v["hash"] for v in request["variants"]]
     deadline = time.monotonic() + args.seconds
     if args.seconds:
         write(folder / "listening.json", {"until": int(time.time()) + args.seconds})
     try:
-        return collect(args, folder, request, expected, deadline)
+        return collect(args, folder, request, deadline)
     finally:
         if args.seconds:
             (folder / "listening.json").unlink(missing_ok=True)
 
 
-def collect(args, folder, request, expected, deadline):
+def check_previews(folder, request, reply):
+    if (request["id"] != folder.name or
+            [c["hash"] for c in reply["choices"]] != [v["hash"] for v in request["variants"]]):
+        raise ValueError("返回结果与原始稿件不匹配")
+    for item in request["variants"]:
+        file = folder / item["file"]
+        if (file.parent != folder or file.is_symlink()
+                or hashlib.sha256(file.read_bytes()).hexdigest().upper() != item["hash"]):
+            raise ValueError("原预览已被替换")
+
+
+def collect(args, folder, request, deadline):
     while True:
         editing = False
-        if (folder / "reply.json").is_file():
+        has_reply = (folder / "reply.json").is_file()
+        if has_reply:
             revision = read(folder / "reply.json")["revision"]
             if (folder / "draft.json").is_file():
                 editing = read(folder / "draft.json")["revision"] != revision
-        if not editing and (folder / "reply.json").is_file():
+        if has_reply and not editing:
             reply = confirmed(folder, args.revision or revision)
-            choices = reply["choices"]
-            if (reply["id"] != args.id or request["id"] != args.id
-                    or [c["hash"] for c in choices] != expected):
-                raise ValueError("返回结果与原始稿件不匹配")
-            for item, choice in zip(request["variants"], choices):
-                file = folder / item["file"]
-                if (file.parent != folder or file.is_symlink()
-                        or hashlib.sha256(file.read_bytes()).hexdigest().upper() != item["hash"]):
-                    raise ValueError("原预览已被替换")
-                choice["file"] = str(file.resolve())
-                if choice["decision"] not in ("keep", "reject", "open"):
-                    raise ValueError("无法识别的选择")
+            check_previews(folder, request, reply)
+            choices = []
+            for item, original in zip(request["variants"], reply["choices"]):
+                choice = {k: original[k] for k in ("hash", "decision", "marks")}
+                choice["feedback"] = feedback(original, 2000)
+                choice["file"] = str((folder / item["file"]).resolve())
                 choice["title"] = item["title"]
                 if "notes" in item:
                     choice["notes"] = item["notes"]
-            write(folder / "received.json", {"revision": reply["revision"]})
-            return dict(project=request["project"], edition=request["edition"],
-                        status="received", **reply)
+                choices.append(choice)
+            if (args.revision and origin_for(folder)["thread"] != current_thread()
+                    or request != read(folder / "request.json")
+                    or receipt(confirmed(folder, revision)) != receipt(reply)):
+                raise ValueError("确认或稿件已变化，请重新领取")
+            write(folder / "received.json", receipt(reply))
+            return dict(id=args.id, revision=revision, choices=choices,
+                        intent=intent(reply), feedback=feedback(reply, 4000),
+                        project=request["project"], edition=request["edition"], status="received")
         if time.monotonic() >= deadline:
             return dict(id=args.id, status="editing" if editing else
                         "opened" if (folder / "opened.json").exists() else "ready")
@@ -271,7 +367,11 @@ def main():
     get.set_defaults(run=receive)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(args.run(args), ensure_ascii=False))
+    try:
+        result = args.run(args)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -71,7 +71,7 @@ public partial class MainWindow
             button.Padding=new Thickness(0,6,0,6);
             return button;
         }
-        var back=Link("←   设计图谱",()=>{category=0;RenderSection();});
+        var back=Link("←   设计图谱",()=>{category=lastShelf;RenderSection();});
         back.Foreground=Mint;
         rail.Children.Add(back);
         var dateLabel=Copy("每日研究",27,Brushes.White,true);

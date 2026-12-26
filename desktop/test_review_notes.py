@@ -34,6 +34,41 @@ class ReviewNotesTests(unittest.TestCase):
     def test_no_reference(self):
         self.assertEqual(self.deliver()[1], self.payload)
 
+    def test_require_notes_and_explicit_manual(self):
+        with patch.dict("os.environ", CODEX_THREAD_ID=""):
+            self.args.manual = False
+            with self.assertRaisesRegex(ValueError, "manual"):
+                self.deliver()
+            self.args.manual = True
+            self.args.notes = None
+            with self.assertRaisesRegex(ValueError, "notes"):
+                bridge.send(self.args)
+        self.assertFalse(bridge.ROOT.exists())
+
+    def test_bad_preview(self):
+        self.file.write_bytes(b"plain text")
+        with self.assertRaisesRegex(ValueError, "扩展名"):
+            self.deliver()
+
+    def test_duplicate_keys(self):
+        self.args.notes.write_text('{"example.png": {}, "example.png": {}}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "重复"):
+            bridge.send(self.args)
+
+    def test_manual_legacy_receive(self):
+        folder, _ = self.deliver()
+        request = bridge.read(folder / "request.json")
+        request.pop("linked")
+        item = request["variants"][0]
+        item.pop("notes")
+        bridge.write(folder / "request.json", request)
+        reply = dict(id=folder.name, revision="a"*32, choices=[
+            dict(hash=item["hash"], decision="reject", marks=[])])
+        for name in ("draft.json", "reply.json"):
+            bridge.write(folder / name, reply)
+        result = bridge.receive(Namespace(root=bridge.ROOT, id=folder.name, revision=None, seconds=0))
+        self.assertEqual(result["status"], "received")
+
     def test_missing_description(self):
         self.args.images.append(self.file)
         with self.assertRaises(ValueError):

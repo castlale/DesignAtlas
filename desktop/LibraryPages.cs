@@ -14,12 +14,12 @@ public partial class MainWindow
     private HashSet<string> favorites = [];
     private string section = "工作台", sectionTitle = "", origin = "图谱";
     private bool browsing => section!="工作台";
-    private int current, category;
+    private int current, category, lastShelf;
     private double shelfOffset;
     private static readonly Brush Charcoal=Surface.Solid("#202024"), Ivory=Surface.Solid("#F6F3EC");
     private static readonly Brush Accent=Surface.Solid("#B23824");
     private static readonly string[] Navigation=["灵感","图谱","收藏","复盘","审美","选稿","工作台"];
-    internal void OpenLibrary()
+    internal void OpenLibrary(bool restorePage=false)
     {
         Rail.SizeChanged+=(_,_)=>{
             foreach(Button btn in Pages.Children)
@@ -37,15 +37,16 @@ public partial class MainWindow
         library.Load();
         WatchDaily();
         LoadReviews(dir);
-        GoToSection(inbox.Count>0?"选稿":library.Works.Count>0?"灵感":"工作台",false);
+        // Restore the user's own page without first loading an unrelated review.
+        if(!restorePage) GoToSection(inbox.Count>0?"选稿":library.Works.Count>0?"灵感":"工作台",false);
     }
 
     internal bool GoToSection(string next,bool animate=true)
     {
-        if(!Navigation.Contains(next) || View.Viewing) return false;
+        if(activeVoice!=null || !Navigation.Contains(next) || View.Viewing) return false;
         if(section==next && animate)
         {
-            if(section=="图谱" && category==2) { category=0;RenderSection(); }
+            if(section=="图谱" && category==2) { category=lastShelf;RenderSection(); }
             return true;
         }
         if(animate) Transition(Math.Sign(Array.IndexOf(Navigation,next)-Array.IndexOf(Navigation,section)));
@@ -96,7 +97,7 @@ public partial class MainWindow
         else if(e.Key==Key.Escape)
         {
             if(section=="灵感") ReturnToIndex();
-            else if(section=="图谱" && category==2) { category=0;RenderSection(); }
+            else if(section=="图谱" && category==2) { category=lastShelf;RenderSection(); }
             else GoToSection("灵感");
             e.Handled=true;
         }
@@ -112,7 +113,7 @@ public partial class MainWindow
         int target=current+step;
         if(target<0 || target>=library.Works.Count) return;
         int from=library.Works[current].Category, to=library.Works[target].Category;
-        if(from!=to && (from>=3 || to>=3)) return;
+        if(from!=to) return;
         Transition(step);
         current=target;
         RenderSection();
@@ -124,6 +125,7 @@ public partial class MainWindow
         if(!library.ReloadTopics()) return false;
         current=Math.Max(0,library.Works.FindIndex(w=>w.Id==id));
         if(category>=3 && !library.Topics.ContainsKey(category)) category=0;
+        if(lastShelf>=3 && !library.Topics.ContainsKey(lastShelf)) lastShelf=0;
         return true;
     }
     private void BringToBoard(Picture picture,string name)
@@ -144,6 +146,7 @@ public partial class MainWindow
     }
     private void RenderSection()
     {
+        CancelVoice();
         if(section is "图谱" or "收藏") CheckTopics();
         sectionTitle=section;
         if(section=="选稿")
@@ -173,7 +176,7 @@ public partial class MainWindow
         }
         else
         {
-            var body=new StackPanel {Margin=new Thickness(54,38,54,55),MaxWidth=1290};
+            var body=new StackPanel {Margin=section=="图谱"?new Thickness(36,26,36,44):new Thickness(54,38,54,55),MaxWidth=1290};
             if(section is "图谱" or "收藏") Shelf(body);
             else if(section=="复盘") Review(body);
             else if(section=="审美") Taste(body);
@@ -206,27 +209,9 @@ public partial class MainWindow
     private void Shelf(StackPanel body)
     {
         bool saved=section=="收藏";
-        body.Children.Add(Copy(saved?"我的收藏":"设计图谱",38,null,true));
-        if(!saved)
-        {
-            var filters=new WrapPanel { Margin=new Thickness(0,10,0,22) };
-            void Filter(int tab,string name,int count)
-            {
-                var button=Control(name+"   "+count,()=>
-                { Transition(Math.Sign(tab-category));category=tab;RenderSection(); },category==tab);
-                button.Margin=new Thickness(0,0,9,8);
-                filters.Children.Add(button);
-            }
-            Filter(0,"瑞士国际主义",library.Works.Count(w=>w.Category==0));
-            Filter(1,"孟菲斯",library.Works.Count(w=>w.Category==1));
-            Filter(2,"每日研究",library.Issues.Count);
-            foreach(var (id,t) in library.Topics.OrderBy(kv=>kv.Key>=1000?kv.Key:-kv.Key))
-                Filter(id,t.Code+"  "+t.Title,t.Works.Count);
-            body.Children.Add(filters);
-            if(library.TopicErrors>0) body.Children.Add(Copy($"有 {library.TopicErrors} 个专题未通过核验，已跳过更新。",14,Accent));
-            if(library.Topics.TryGetValue(category,out var topic)) TopicHeader(body,topic);
-        }
-        var grid=new UniformGrid{Columns=!saved && library.Topics.TryGetValue(category,out var selected) && selected.Works.Count==3?3:4};
+        if(!saved){AtlasShelf(body);return;}
+        body.Children.Add(Copy("我的收藏",38,null,true));
+        var grid=new UniformGrid{Columns=4};
         for(int i=0;i<library.Works.Count;i++)
         {
             var item=library.Works[i];

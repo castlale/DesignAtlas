@@ -19,6 +19,9 @@ public partial class MainWindow : Window
     {
         var app = new Application();
 #if DEBUG
+        if(args is ["--check-review",var box])return Checks.RunReview(app,box);
+        if(args is ["--voice-device",var dest])return VoiceBench.Device(dest);
+        if(args is ["--voice-bench",var dir,var threads])return VoiceBench.Run(dir,int.Parse(threads));
         if (args.Length == 2 && args[0]=="--check")
             return Checks.Run(app,new MainWindow{ TestInbox=Path.Combine(args[1],"bridge") },args[1]);
         if (args.Length == 2 && args[0]=="--crash-check")
@@ -31,6 +34,12 @@ public partial class MainWindow : Window
             var state=db.Load();
             var window=new MainWindow(db,state);
             if(args is ["--daily"]) window.Loaded+=(_,_)=>window.Command("daily");
+            if(args is ["--atlas",var code] && int.TryParse(code,out int issue) && issue>=3)
+                window.Loaded+=(_,_)=>{
+                    if(!window.library.Topics.ContainsKey(issue))return;
+                    window.category=issue;
+                    window.GoToSection("图谱",false);
+                };
             return app.Run(window);
         }
         catch(Exception ex) when(WorkspaceStore.Recoverable(ex))
@@ -45,6 +54,23 @@ public partial class MainWindow : Window
     {
         store=database;
         InitializeComponent();
+        PreviewKeyUp+=VoiceKeysUp;
+        Deactivated+=(_,_)=>activeVoice?.Stop?.Invoke();
+        PreviewMouseDown+=(_,e)=>{
+            if(activeVoice is {} v && !v.Frame.IsMouseOver && Reader.IsMouseOver)
+            {
+                v.Box.BringIntoView();
+                e.Handled=true;
+            }
+        };
+        Closed+=(_,_)=>{
+            CancelVoice();
+            if(recognition is {} loaded)
+                _=loaded.ContinueWith(async t=>{
+                    await decodeLock.WaitAsync();
+                    try{t.Result.Dispose();}finally{decodeLock.Release();}
+                },TaskContinuationOptions.OnlyOnRanToCompletion);
+        };
         var area = SystemParameters.WorkArea;
         Width = Math.Min(area.Width*.93,1500);
         Height = Math.Min(area.Height*.93,980);
@@ -144,7 +170,7 @@ public partial class MainWindow : Window
         if(GoToSection(command)) return;
         if(browsing && command=="help")
         {
-            MessageBox.Show(this,"在灵感里用左右键翻阅，点击图谱挑选作品。\n收藏自动保存在本机，点右上角可备份与恢复。\n\n选择「放到工作台」加入原作，点「灵感」回到刚才的作品。\n工作台内按 F1 可查看画布操作。","Design Atlas");
+            MessageBox.Show(this,"选稿时点击麦克风开始，再点停止。也可在意见框按住 F8 说话，松开转写。Esc 取消。\n\n在灵感里用左右键翻阅，点击图谱挑选作品。\n收藏自动保存在本机，点右上角可备份与恢复。\n\n选择「放到工作台」加入原作，点「灵感」回到刚才的作品。\n工作台内按 F1 可查看画布操作。","Design Atlas");
             return;
         }
         if(browsing) return;
@@ -212,6 +238,8 @@ public partial class MainWindow : Window
     }
     private void Keys(object sender,KeyEventArgs e)
     {
+        if(VoiceKeysDown(e))return;
+        if(section=="选稿" && e.OriginalSource is TextBox) return;
         if(e.Key==Key.S && Keyboard.Modifiers==ModifierKeys.Control)
         {
             if(!View.Dragging) FlushDesk(true);

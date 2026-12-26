@@ -112,8 +112,8 @@ public partial class MainWindow
         actions.Children.Add(Control("放到工作台",()=>BringToBoard(work.Picture!,work.Name),true));
         var prev=Put(Control("←  上一件",()=>Turn(-1)),955,674);
         var next=Put(Control("下一件  →",()=>Turn(1)),1075,674);
-        prev.IsEnabled=current>0;
-        next.IsEnabled=current<library.Works.Count-1 && library.Works[current+1].Category<3;
+        prev.IsEnabled=current>0 && library.Works[current-1].Category==work.Category;
+        next.IsEnabled=current<library.Works.Count-1 && library.Works[current+1].Category==work.Category;
         host.Children.Add(new Viewbox{Child=art,Stretch=Stretch.Uniform});
         return host;
     }

@@ -18,49 +18,6 @@ public partial class MainWindow
         return bookmark;
     }
 
-    private void TopicHeader(StackPanel body,Topic topic)
-    {
-        var (paper,ink,accent)=EditionColors(topic.Layout);
-        var banner=new DockPanel{Background=paper,Margin=new Thickness(0,0,0,6)};
-        var start=Control("从头研读   →",()=>{current=library.Works.IndexOf(topic.Works[0]);GoToSection("灵感");});
-        start.Background=accent;
-        start.Foreground=paper;
-        start.VerticalAlignment=VerticalAlignment.Center;
-        start.Margin=new Thickness(12,0,26,0);
-        DockPanel.SetDock(start,Dock.Right);
-        banner.Children.Add(start);
-        var lead=new StackPanel {Margin=new Thickness(26,14,10,12)};
-        lead.Children.Add(Copy(topic.Title+"    /    "+(topic.Code.StartsWith('L')?"本机试刊 ":"专题 ")+topic.Code,24,accent,true));
-        lead.Children.Add(Copy(topic.Summary,16,ink));
-        banner.Children.Add(lead);
-        body.Children.Add(banner);
-        var open=Control("打开交互实验  ↗",()=>{
-            try
-            {
-                Topic.Verified(topic.Html,16_000_000);
-                Process.Start(new ProcessStartInfo(topic.Html){UseShellExecute=true});
-            }
-            catch(Exception e) when(WorkspaceStore.Recoverable(e) || e is System.ComponentModel.Win32Exception)
-            { MessageBox.Show("无法核验或打开本机专题网页，请检查同步记录。","设计图谱"); }
-        });
-        open.HorizontalAlignment=HorizontalAlignment.Right;
-        open.Padding=new Thickness(12,5,12,5);
-        open.VerticalAlignment=VerticalAlignment.Top;
-        open.ToolTip="用默认浏览器打开已核验的本地网页";
-        var row=new DockPanel{Margin=new Thickness(0,4,0,10)};
-        DockPanel.SetDock(open,Dock.Right);
-        row.Children.Add(open);
-        var article=new StackPanel { Margin=new Thickness(0,15,0,10),MaxWidth=860,HorizontalAlignment=HorizontalAlignment.Left };
-        foreach(var line in topic.Article.Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries))
-        {
-            bool heading=line.StartsWith('#');
-            var text=heading?Copy(line.TrimStart('#',' '),21,Forest,true):ArticleText(line,false);
-            article.Children.Add(text);
-        }
-        row.Children.Add(new Expander{Header="阅读专题全文与出处",Content=article,Foreground=Forest,FontSize=16});
-        body.Children.Add(row);
-    }
-
     private FrameworkElement TopicStudy(Study work,Topic topic)
     {
         var picture=work.Photo();

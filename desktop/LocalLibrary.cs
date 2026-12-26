@@ -21,6 +21,7 @@ internal record Study(string Id,string Name,string Title,string Author,string Ye
 
 internal partial class LocalLibrary(string root)
 {
+    internal string Root => root;
     internal readonly List<Study> Works=[];
     internal List<DailyIssue> Issues {get;private set;}=[];
     internal string ArtRoot=>Path.Combine(root,"daily-art");
