@@ -1,0 +1,139 @@
+{
+  "id": "012",
+  "title": "安娜·阿特金斯",
+  "summary": "九幅藻类蓝晒，三页手写文字。沿着枝条往回看，一行小字该放在哪里？",
+  "works": [
+    {
+      "id": "root",
+      "name": "散开的细枝",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "先找枝条合拢的地方",
+      "note": "顺着右上方的细枝往回看，许多岔路在偏左下的一点汇合。浅色题签也落在左半页，靠近这个结点的下方。",
+      "tip": "给「河口笔记」排插图，先找枝条汇合处，再从那里向下找字。",
+      "url": "https://www.metmuseum.org/art/collection/search/291531",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-037.jpg"
+    },
+    {
+      "id": "fan",
+      "name": "偏向一边的扇面",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "长的一侧可以更空",
+      "note": "标本从右下的亮点向左上展开。下方小字横写，既没有跟着细丝倾斜，也没有铺满整个扇面。",
+      "tip": "给「逆风」排一页芒草照片，保留穗子的倾角，让图名横着读。",
+      "url": "https://www.metmuseum.org/art/collection/search/291533",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-039.jpg"
+    },
+    {
+      "id": "low",
+      "name": "横向的一丛",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "中间这一片蓝有多深",
+      "note": "浅色细丝向两边摊开，中心下方留出一大片蓝。题签贴近下边，离标本远，和书页底边却很近。",
+      "tip": "给「潮线」横幅配名，保留下一行蓝地，再比较贴近图和贴近页脚。",
+      "url": "https://www.metmuseum.org/art/collection/search/291540",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-046.jpg"
+    },
+    {
+      "id": "lean",
+      "name": "一枝向左",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "最亮处和落款处",
+      "note": "下方尖点往上分叉，左上几条浅枝明显外探。小字靠页底，中心大致对着下方尖点，右侧露出多层书页。",
+      "tip": "排「风从左来」时把照片亮部与图名分别盖住，看剩下的重心。",
+      "url": "https://www.metmuseum.org/art/collection/search/291580",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-087.jpg"
+    },
+    {
+      "id": "gap",
+      "name": "低垂的枝梢",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "最长的名字放在哪儿",
+      "note": "底部的枝梢分向两侧，题签从左下方向右伸展。它比前页更长，落在几根下垂的细线之外。",
+      "tip": "用「东岸湿地植物观察记录」试排，先沿最低的梢端划出安全空隙。",
+      "url": "https://www.metmuseum.org/art/collection/search/291581",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-088.jpg"
+    },
+    {
+      "id": "bloom",
+      "name": "一团浅光",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "亮块和细字怎样共处",
+      "note": "中间像一小团云，边缘松，中心白点聚得密。图名落在下方一条浅蓝窄带里，字的亮度没有连成第二团光。",
+      "tip": "做「花期」图册，缩成邮票大小，看花与图名哪一块先亮起来。",
+      "url": "https://www.metmuseum.org/art/collection/search/291596",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-103.jpg"
+    },
+    {
+      "id": "small",
+      "name": "细小的树冠",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "小标本也能占一页",
+      "note": "中央只见小小一簇，枝间透出底色。靠下的长题签比它还宽。前一页是白团压住细字，这页最宽的浅色形状变成了字签。",
+      "tip": "给「一点苔」做对页，先固定两页图名位置，只比较中心轮廓。",
+      "url": "https://www.metmuseum.org/art/collection/search/291597",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-104.jpg"
+    },
+    {
+      "id": "group",
+      "name": "上三与下一",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "一句话把四簇分成两组",
+      "note": "上方三簇细丝围成浅弧，下方单独一簇更宽更白。底部长签特意说到上面三件，位置成了读句子所需的线索。",
+      "tip": "为「初叶与成叶」做四图对照，写出「上排三片为初叶」，再换窄屏检查。",
+      "url": "https://www.metmuseum.org/art/collection/search/291601",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-108.jpg"
+    },
+    {
+      "id": "return",
+      "name": "两行短签",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "枝条很细，字能换行",
+      "note": "有几根细线从下方向上绕出很大的空圈，底端收成一束。字签在这束线下折成两行，第二行较短。",
+      "tip": "把「东岸水草／夏季记录」分两行，让换行落在语义停顿处。",
+      "url": "https://www.metmuseum.org/art/collection/search/291646",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-153.jpg"
+    },
+    {
+      "id": "contents",
+      "name": "第一部分目录",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "标题居中，名单靠齐",
+      "note": "看浅蓝矩形内的三个起点。卷次和目录标题在中间，下面几行名称从相近的左边起笔，页尾收在两道短横上。",
+      "tip": "为「海边手记」排目录，先遮掉标题，看能否从左边逐行找到篇名。",
+      "url": "https://www.metmuseum.org/art/collection/search/291503",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-009.jpg"
+    },
+    {
+      "id": "dotted",
+      "name": "第九部分名单",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "一行点，省下一串字",
+      "note": "有的行写满名称，下一行左边只留一串点，后半段才出现文字。再往下有一行重新从左侧写满，像另起一组。",
+      "tip": "给「潮间带名录」分组，试着让同组后续条目缩进，比较完整名与省写名。",
+      "url": "https://www.metmuseum.org/art/collection/search/291524",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-030.jpg"
+    },
+    {
+      "id": "errata",
+      "name": "勘误页",
+      "author": "Anna Atkins",
+      "year": "约 1853 年",
+      "title": "让眼睛横着找替换项",
+      "note": "勘误页有上下两段。两边都是手写，若干词下有横线，左右之间还有短划。眼睛需要一行一行地从旧词找到对应的新词。",
+      "tip": "给「馆签更正」排旧称和新称，遮住其他行，检查两边是否仍能一一相配。",
+      "url": "https://www.metmuseum.org/art/collection/search/291500",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-006.jpg"
+    }
+  ]
+}

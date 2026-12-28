@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>012　蓝纸上的名字 · Design Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f1dd;background:radial-gradient(ellipse at 72% 22%,#145b8c,transparent 65%),linear-gradient(112deg,#06274c,#073968 62%,#042946);background-color:#073968;min-height:100vh;font:16px/1.8 "Microsoft YaHei",sans-serif}
+a,button{color:inherit;font:inherit;text-underline-offset:5px;cursor:pointer}button{border:0;background:transparent;padding:6px 0}
+:focus-visible{outline:3px solid #ffc889;outline-offset:4px}a:hover,button:hover{color:#ffda99}header,footer,nav,.spread,.bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header,footer{font-size:14px;padding:16px 0}body>header,main,footer{width:min(90%,1240px);margin:auto}
+header{border-bottom:1px solid #bbd4e760}header a,footer a{text-decoration:none}header>a{font:bold 19px Georgia;letter-spacing:1px}
+nav{gap:26px}footer{border-top:1px solid #bbd4e760}
+main{min-height:calc(100svh - 150px);display:grid;align-content:center;padding:24px 0}
+h1,h2,.serif{font-family:Georgia,"Songti SC",SimSun,serif;margin:0;line-height:1.2}h1{font-size:clamp(54px,6.8vw,98px);font-weight:500;letter-spacing:.06em;margin:28px 0}h2{font-size:clamp(30px,3.3vw,48px);margin:16px 0;text-wrap:balance}
+.k,.tag,small,summary{font-size:14px;color:#c4dfed}.k{letter-spacing:.13em}.latin{font:italic 22px/1.28 Georgia;color:#c6e0ed;overflow-wrap:anywhere}
+.copy{width:45%;padding:0 1.5%}p{margin:14px 0}.cover .copy{width:48%}.cover figure{width:50%}
+figure{margin:0;text-align:center;width:48%;min-width:0}figure svg,figure img{display:block;width:100%;height:clamp(360px,66vh,640px);object-fit:contain}figcaption{margin-top:8px}svg text{fill:currentColor}
+.cover svg{height:clamp(370px,72vh,760px)}
+.try{padding-left:1em;border-left:2px solid #b5def4}.cta{display:inline-block;margin-top:18px;background:#f2edd9;color:#103961;text-decoration:none;padding:9px 22px}.cta:hover{color:#071936;background:white}
+summary{cursor:pointer}details{margin-top:15px}#star{white-space:nowrap}#star[aria-pressed=true]{color:#ffda99}#contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#contents a{display:flex;align-items:center;gap:12px;text-decoration:none}#contents svg{width:28%;flex:none}#contents b{display:block;font-weight:400}#contents small{display:block}
+input{width:100%;accent-color:#ffe4a2;margin:18px 0;cursor:pointer}label{display:block}#sample{max-width:650px}#sample svg{height:auto}
+#toggle{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.spread{flex-direction:column;gap:16px}.copy,.cover .copy,.cover figure,figure{width:100%;padding:0}figure{order:-1}.cover figure{order:0}.cover svg,figure svg,figure img{height:47svh;min-height:270px;max-height:460px}#contents{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:18px}main{align-content:start}h1{margin:14px 0}.cover h1 br{display:none}.cover h1{font-size:clamp(34px,8vw,58px)}.cta{margin-top:6px}.bar{gap:7px}.k{letter-spacing:0}.latin{font-size:18px}}
+@media(max-width:550px){#contents{grid-template-columns:1fr;gap:5px}header,footer{font-size:13px;gap:5px}header>a{font-size:16px;letter-spacing:0}nav{gap:13px}.tag{font-size:13px}#contents svg{height:116px}p{font-size:15px}footer{gap:9px}header{padding:12px 0}body>header,main,footer{width:91%}}
+</style>
+<header><a href="#cover">Design Atlas</a><nav><a href="#plate-01">研读</a><a href="#contents">目录</a><a href="#lab">实验</a></nav></header>
+<main></main>
+<footer><button id="prev">← 上一页</button><a href="#cover" id="pos"></a><button id="next">下一页 →</button></footer>
+<script>
+const pages=[{"id": "root", "name": "散开的细枝", "author": "Anna Atkins", "year": "约 1853 年", "title": "先找枝条合拢的地方", "note": "顺着右上方的细枝往回看，许多岔路在偏左下的一点汇合。浅色题签也落在左半页，靠近这个结点的下方。", "tip": "给「河口笔记」排插图，先找枝条汇合处，再从那里向下找字。", "url": "https://www.metmuseum.org/art/collection/search/291531", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-037.jpg", "more": "标本的外框很宽，题签却无须对着外框正中。试着遮住右上端，再看字签和基部的相对位置。最远的枝尖消失了，联系仍在。", "limit": "两件标本的基部叠在一起时，这种找法会给出两个答案，宜先分开标本。", "latin": "Griffithsia multifida", "num": "2005.100.557 (34)", "asset": "16440185FF962D64FDD2B481468AD68359E23AF187424736E4BCDF4D649016CA.jpg"}, {"id": "fan", "name": "偏向一边的扇面", "author": "Anna Atkins", "year": "约 1853 年", "title": "长的一侧可以更空", "note": "标本从右下的亮点向左上展开。下方小字横写，既没有跟着细丝倾斜，也没有铺满整个扇面。", "tip": "给「逆风」排一页芒草照片，保留穗子的倾角，让图名横着读。", "url": "https://www.metmuseum.org/art/collection/search/291533", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-039.jpg", "more": "先沿最长的一束读到顶，再看小字。两条方向彼此区别，读完形状后有一处能停眼。把照片转正会同时改变这两个方向的关系。", "limit": "若横排压住了扇面末端，先换字的位置。仅为水平对齐切掉穗尖，会丢掉风向。", "latin": "Griffithsia setacea", "num": "2005.100.557 (36)", "asset": "736BD0987CB8B2B08A8D005186617CC86536B7CFF2E8BDF264DDFB3F0F096FB1.jpg"}, {"id": "low", "name": "横向的一丛", "author": "Anna Atkins", "year": "约 1853 年", "title": "中间这一片蓝有多深", "note": "浅色细丝向两边摊开，中心下方留出一大片蓝。题签贴近下边，离标本远，和书页底边却很近。", "tip": "给「潮线」横幅配名，保留下一行蓝地，再比较贴近图和贴近页脚。", "url": "https://www.metmuseum.org/art/collection/search/291540", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-046.jpg", "more": "把下边缘临时挡住，题签很容易一起消失。这里的远距离能成立，跟整页只有一件标本有关。上一页靠方向分工，这一页靠空白分开两次阅读。", "limit": "连续滚动的图集一旦露出下一幅，悬在空处的图名就可能被认成下一幅的标题。", "latin": "Polysiphonia thuyoides", "num": "2005.100.557 (43)", "asset": "B45769B402297301DF5FCC93C8BDFE168B58C60ADFCFEBA6B572878EC582F472.jpg"}, {"id": "lean", "name": "一枝向左", "author": "Anna Atkins", "year": "约 1853 年", "title": "最亮处和落款处", "note": "下方尖点往上分叉，左上几条浅枝明显外探。小字靠页底，中心大致对着下方尖点，右侧露出多层书页。", "tip": "排「风从左来」时把照片亮部与图名分别盖住，看剩下的重心。", "url": "https://www.metmuseum.org/art/collection/search/291580", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-087.jpg", "more": "如果把右侧纸边也算进蓝色画幅，居中位置会偏右。先确定自己在对齐整张馆藏照片、单张蓝纸还是枝条，再落字。", "limit": "翻拍物有厚书脊或厚纸边时，以整张数字图的中心为准容易漂移。", "latin": "Rhodomela lycopodoides", "num": "2005.100.557 (84)", "asset": "FDC4BDD34B4E7A87B3E33FE2257B47A8887D1E8C19A118187CB58D48182EFE85.jpg"}, {"id": "gap", "name": "低垂的枝梢", "author": "Anna Atkins", "year": "约 1853 年", "title": "最长的名字放在哪儿", "note": "底部的枝梢分向两侧，题签从左下方向右伸展。它比前页更长，落在几根下垂的细线之外。", "tip": "用「东岸湿地植物观察记录」试排，先沿最低的梢端划出安全空隙。", "url": "https://www.metmuseum.org/art/collection/search/291581", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-088.jpg", "more": "看题签两端，再看正上方。文字能否横着放下，取决于整行上方最低的细节。只在行中间量一次距离，最容易漏掉两头。", "limit": "遇到细枝向下伸进字行，宁可折成两行，也别把浅色小字直接压在线上。", "latin": "Bonnemaisonia asparagoides", "num": "2005.100.557 (85)", "asset": "B1739A557F4014ED676C983187F71CC3A3AA1C91BAE4EAD661206F33D2B7D81C.jpg"}, {"id": "bloom", "name": "一团浅光", "author": "Anna Atkins", "year": "约 1853 年", "title": "亮块和细字怎样共处", "note": "中间像一小团云，边缘松，中心白点聚得密。图名落在下方一条浅蓝窄带里，字的亮度没有连成第二团光。", "tip": "做「花期」图册，缩成邮票大小，看花与图名哪一块先亮起来。", "url": "https://www.metmuseum.org/art/collection/search/291596", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-103.jpg", "more": "对照下一张。两页都有很大的蓝地，区别是这一团中心的亮面能连起来。若在下方加同样醒目的实白条，小字还没读，白条就会先跳出来。", "limit": "在需要先查编号的馆藏索引里，图名本来就应当更显眼，不适合把字一起压暗。", "latin": "Callithamnion roseum", "num": "2005.100.557 (100)", "asset": "0E81152A91100A7C6EFE1D8150498F3FB713B8A41BDBB67D877C9820291B59DA.jpg"}, {"id": "small", "name": "细小的树冠", "author": "Anna Atkins", "year": "约 1853 年", "title": "小标本也能占一页", "note": "中央只见小小一簇，枝间透出底色。靠下的长题签比它还宽。前一页是白团压住细字，这页最宽的浅色形状变成了字签。", "tip": "给「一点苔」做对页，先固定两页图名位置，只比较中心轮廓。", "url": "https://www.metmuseum.org/art/collection/search/291597", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-104.jpg", "more": "把两页按同样的纸高并排，再把各自标本放大到同宽。第二种看法很适合认枝形，但第一种才看得见图名相对于标本有多长。", "limit": "这只是两张图版内的视觉比例，未校准标尺，不能据此比较生物实际大小。", "latin": "Callithamnion thuyoides", "num": "2005.100.557 (101)", "asset": "5C9AEADFB45B0D1C78CE565467894EDC54076E38B97A60CD6FA9E1F8EC5DA5E4.jpg"}, {"id": "group", "name": "上三与下一", "author": "Anna Atkins", "year": "约 1853 年", "title": "一句话把四簇分成两组", "note": "上方三簇细丝围成浅弧，下方单独一簇更宽更白。底部长签特意说到上面三件，位置成了读句子所需的线索。", "tip": "为「初叶与成叶」做四图对照，写出「上排三片为初叶」，再换窄屏检查。", "url": "https://www.metmuseum.org/art/collection/search/291601", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-108.jpg", "more": "先遮住签条，试着按形状分组。再看馆方题名对上方三件的说明。短语借用了版面上的方位，这样可以少画三条引线。", "limit": "若手机把四件排成一列，方位描述立即失效。把它们保留在一幅图里，或改用稳定编号。", "latin": "Confera arcta - the three upper specimens in the young state", "num": "2005.100.557 (105)", "asset": "980C785C2A1C8E053B5B822FBFB6C7EB6323BDD0F042816AF48E32A3DFFC529E.jpg"}, {"id": "return", "name": "两行短签", "author": "Anna Atkins", "year": "约 1853 年", "title": "枝条很细，字能换行", "note": "有几根细线从下方向上绕出很大的空圈，底端收成一束。字签在这束线下折成两行，第二行较短。", "tip": "把「东岸水草／夏季记录」分两行，让换行落在语义停顿处。", "url": "https://www.metmuseum.org/art/collection/search/291646", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-153.jpg", "more": "把上一页的长句和此处的短行并排看。此页下端很窄，折行让一整块文字靠近收束处，左右没有伸出两根很长的横线。", "limit": "同一物种名拆成两行若看起来像两条记录，就需缩小行距或换一个断点。", "latin": "Enteromorpha compressa, ß prolifera", "num": "2005.100.557 (150)", "asset": "2459FDFE30744E71AEC7F48FAB7349481CBC4B61CD71702974423D2C7783DD3D.jpg"}, {"id": "contents", "name": "第一部分目录", "author": "Anna Atkins", "year": "约 1853 年", "title": "标题居中，名单靠齐", "note": "看浅蓝矩形内的三个起点。卷次和目录标题在中间，下面几行名称从相近的左边起笔，页尾收在两道短横上。", "tip": "为「海边手记」排目录，先遮掉标题，看能否从左边逐行找到篇名。", "url": "https://www.metmuseum.org/art/collection/search/291503", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-009.jpg", "more": "从标本页翻到目录页，原来给图让出的中间位置现在由一块文字占据。大标题只读一次，逐条寻找时，左边反复出现的起点更有用。", "limit": "篇名过长而折行后，如果第二行也顶到最左，就很容易被数成下一项。", "latin": "Part I Contents", "num": "2005.100.557 (6)", "asset": "68D4AC447E55C00C264907085B2F5822B470409B35274BE82781CD817C04F160.jpg"}, {"id": "dotted", "name": "第九部分名单", "author": "Anna Atkins", "year": "约 1853 年", "title": "一行点，省下一串字", "note": "有的行写满名称，下一行左边只留一串点，后半段才出现文字。再往下有一行重新从左侧写满，像另起一组。", "tip": "给「潮间带名录」分组，试着让同组后续条目缩进，比较完整名与省写名。", "url": "https://www.metmuseum.org/art/collection/search/291524", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-030.jpg", "more": "先不读拉丁文，只顺着最左边往下看。文字和点列交替，给密集名单做了分段。点列具体代指什么还需逐行核读，不能只凭外观补全。", "limit": "搜索结果被单独截取或导出时，应保留全称。只剩点列的一条无法独立辨认。", "latin": "Part IX", "num": "2005.100.557 (27)", "asset": "4C8DF7A19C42BD3DD1F2EF32541F65BC46E2ED1D4D4E3EEE9EC000458D33475F.jpg"}, {"id": "errata", "name": "勘误页", "author": "Anna Atkins", "year": "约 1853 年", "title": "让眼睛横着找替换项", "note": "勘误页有上下两段。两边都是手写，若干词下有横线，左右之间还有短划。眼睛需要一行一行地从旧词找到对应的新词。", "tip": "给「馆签更正」排旧称和新称，遮住其他行，检查两边是否仍能一一相配。", "url": "https://www.metmuseum.org/art/collection/search/291500", "imageUrl": "https://images.metmuseum.org/CRDImages/ph/web-large/DP-17302-006.jpg", "more": "这页和第九部分名单同样出现点与线，用途却变了。目录强调向下找组，勘误更依赖左右配对。试着用纸盖住中间的短划，看长短不一的行还能否对上。", "limit": "若旧称或新称会折行，单靠中间的横线不够。让每对名称共享一个行框，或逐条写明更正关系。", "latin": "Errata", "num": "2005.100.557 (3)", "asset": "DD15F7353B817D558DE3089C00EA9D9E2400C566B2FC0E53E398340B52EE2459.jpg"}],q=s=>document.querySelector(s),main=q('main'),marks=new Set(),pad=i=>String(i).padStart(2,'0')
+const slug=['cover',...pages.map((w,i)=>'plate-'+pad(i+1)),'lab','contents']
+const local=/\/[A-F0-9]{64}\.html$/.test(location.pathname), shelf=/\/shelf-012-[A-F0-9]{10}\.html$/.test(location.pathname)
+let ix=0
+function plant(x,y,h,wide,angle,seed,depth=5){
+ let d='',rnd=()=>((seed=seed*16807%2147483647)/2147483647),f=n=>n.toFixed(1)
+ function grow(x,y,l,a,k){
+  let m=a+(rnd()-.5)*.35,X=x+l*Math.sin(m),Y=y-l*Math.cos(m)
+  d+='M'+f(x)+' '+f(y)+' Q'+f(x+l*.56*Math.sin(a))+' '+f(y-l*.56*Math.cos(a))+' '+f(X)+' '+f(Y)
+  if(!k)return
+  grow(X,Y,l*(.73+rnd()*.18),m,k-1)
+  for(let s of [-1,1]){let t=.45+.5*rnd();grow(x+(X-x)*t,y+(Y-y)*t,l*(.58+.27*rnd()),m+s*wide*(.5+rnd()*.77),k-1)}
+ }
+ grow(x,y,h*.27,angle,depth)
+ return '<path fill="none" stroke="currentColor" stroke-width=".84" stroke-linecap="round" d="'+d+'"/>'
+}
+const frame=(s,label,v='0 0 440 500')=>'<svg viewBox="'+v+'" role="img" aria-label="'+label+'">'+s+'</svg>'
+function illustration(i){
+ let s='',o=pages[i],t=[180,240,213,179,189,185,180,185,204][i]
+ function bunch(x,y,h,a,b,n,w,k=4){for(let j=0;j<n;j++)s+=plant(x,y,h*(.79+Math.sin((j+.5)/n*Math.PI)*.21),w,a+(b-a)*j/(n-1),239+j*527+i,k)}
+ if(i==0)bunch(176,336,268,-.63,.96,6,.53,5)
+ if(i==1)bunch(236,362,290,-.78,.32,16,.18)
+ if(i==2)bunch(211,256,139,-1.67,1.63,15,.29)
+ if(i==3)bunch(174,317,213,-1.19,.56,6,.33,5)
+ if(i==4)bunch(194,365,264,-1.17,1.14,7,.55)
+ if(i==5)bunch(201,247,74,-Math.PI,Math.PI,21,.82)
+ if(i==6)bunch(194,264,78,-.68,.55,4,.5)
+ if(i==7){for(let x of [94,203,319])bunch(x,x==203?148:183,90,-.45,.46,7,.28);bunch(205,385,154,-.79,.73,8,.6,5)}
+ if(i==8)bunch(211,410,339,-.45,.22,4,.29,3)
+ if([0,3,4].includes(i))s='<g transform="translate(38 0) scale(.89 1)">'+s+'</g>'
+ if(i<9){let w=[102,77,102,112,156,113,126,277,93][i],y=i===8?439:422
+ s+='<g transform="translate('+t+','+y+')"><rect opacity=".1" height="'+(i===8?39:22)+'" width="'+w+'" x="'+(-w/2)+'" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M-'+w*.4+' 11h'+w*.8+(i===8?' M-20 27h40':'')+'"/></g>'}
+ else{
+ let x=i===11?79:126,n=[7,11,16][i-9]
+ s+='<rect x="'+(x-18)+'" y="49" width="'+(440-x*2+24)+'" height="391" fill="currentColor" opacity=".08"/>'
+ for(let j=0;j<n;j++){
+ let y=(i===9?174:115)+j*(i===11?18:26),a=x+((i===10&&![0,2,4,8].includes(j))||(i===9&&[2,3].includes(j))?59:0)
+ s+='<path stroke="currentColor" stroke-width="2" d="M'+a+' '+y+'h'+(86+j*17%36)+(i===11?' m39 0h100':'')+'"/>'
+ if(a>x)s+='<path stroke="currentColor" stroke-dasharray="2 6" d="M'+x+' '+y+'h54"/>'
+ }
+ s+='<path stroke="currentColor" stroke-width="3" d="M178 79h73'+(i===9?' M175 109h79 M186 389h62 M186 394h62':'')+'"/>'
+ }
+ return frame(s,o.name+' · 构图示意')
+}
+function go(step){location.hash=slug[(ix+step+slug.length)%slug.length]}
+function draw(){
+ ix=Math.max(0,slug.indexOf(location.hash.slice(1)))
+ q('#pos').textContent='012　/　'+(ix===0?'封面':ix===13?'实验':ix===14?'目录':pad(ix)+' · 12')
+ if(ix===0){
+ main.innerHTML='<section id="cover" class="spread cover"><div class="copy"><div class="k">蓝晒图册　·　专题 012</div><h1>蓝纸上的<br>名字</h1><div class="latin">Anna Atkins　/　1843–53</div><p>沿着枝条往回看，<br>一行小字该落在哪里？</p><a class="cta" href="#plate-01">翻开十二页　→</a></div><figure>'+illustration(0)+'<figcaption class="tag">Griffithsia multifida　·　构图示意</figcaption></figure></section>'
+ }else if(ix===14){
+ main.innerHTML='<h2>翻到哪一页？</h2><div id="contents">'+pages.map((o,i)=>'<a href="#'+slug[i+1]+'">'+illustration(i)+'<span><small>'+pad(i+1)+'　'+o.name+(marks.has(i)?' ★':'')+'</small><b>'+o.title+'</b></span></a>').join('')+'</div><p class="tag">星标仅在本次阅读中保留。图为原创关系示意，馆藏照片与著录见各页出处。</p>'
+ }else if(ix===13){
+ main.innerHTML='<section id="lab" class="spread"><div class="copy"><div class="k">中文实验　/　河口采集簿</div><h2>哪一枝叫青羽？</h2><p>只移动题签。请两位读者分别看左侧版和居中版，指一指名称属于哪一枝，也可以回答不确定。</p><label>题签横向位置　<output></output><input type="range" min="0" max="100" value="0"></label><button id="reset">↺　复原到左枝</button><details><summary>看设定与边界</summary><p>原本指左枝。两枝虚构，字号与高度不变。居中也可能指整幅图。未做真人测试，鉴别标本请另加编号。</p></details></div><figure id="sample"></figure></section>'
+ const stems=plant(120,326,230,.45,-.08,37,6)+plant(326,326,208,.34,.09,530,6)
+ function show(){let n=+q('input').value;q('output').textContent=n+'%';q('#sample').innerHTML=frame(stems+'<text x="'+(120+2.06*n)+'" y="381" font-size="22" text-anchor="middle">青 羽</text>','两枝水草和一张可移动题签','0 0 446 431')}
+ q('input').oninput=show;q('#reset').onclick=()=>{q('input').value=0;show()};show()
+ }else{
+ const i=ix-1,o=pages[i]
+ main.innerHTML='<article class="spread"><figure id="photo"></figure><div class="copy"><div class="bar"><div class="k">图版 '+pad(ix)+'　/　'+o.name+'</div><button id="star" title="本次阅读收藏"></button></div><h2 id="heading">'+o.title+'</h2><div class="latin">'+o.latin+'</div><p>'+o.note+'</p><p class="try">'+o.tip+'</p><details><summary>再看一眼 · 什么时候会失效？</summary><p>'+o.more+'</p><p>'+o.limit+'</p></details><p class="tag">Anna Atkins　·　约 1853 年　·　蓝晒<br>The Met　'+o.num+'　/　公共领域</p><a id="source" href="'+o.url+'" target="_blank" rel="noopener noreferrer">看馆藏记录 ↗</a></div></article>'
+ function star(){q('#star').textContent=marks.has(i)?'★ 已收藏':'☆ 收藏';q('#star').setAttribute('aria-pressed',marks.has(i))}
+ q('#star').onclick=()=>{marks.has(i)?marks.delete(i):marks.add(i);star()};star()
+ let photo=q('#photo'),pic=new Image()
+ function diagram(){photo.innerHTML=illustration(i)+'<figcaption class="tag">构图示意 · 线段代表题签或字行</figcaption>'}
+ function render(real){if(real){photo.replaceChildren(pic)}else diagram()
+ let toggle=document.createElement('button');toggle.id='toggle';toggle.textContent=real?'馆藏整页　/　看构图示意':'返回馆藏整页';toggle.onclick=()=>{render(!real);q('#toggle').focus({preventScroll:true})};photo.append(toggle)}
+ diagram()
+ if((local||shelf)&&location.protocol==='file:'){pic.alt=o.name+' · The Met';pic.onload=()=>render(true);pic.src=(shelf?'topics/012/':'')+o.asset}
+ }
+ scrollTo(0,0)
+}
+q('#prev').onclick=()=>go(-1);q('#next').onclick=()=>go(1)
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')location.hash='contents'})
+addEventListener('hashchange',draw);draw()
+</script></html>
