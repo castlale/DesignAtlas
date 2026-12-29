@@ -1,0 +1,18 @@
+<div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+    aria-expanded="false">16:40 船票</button>
+  <ul class="dropdown-menu" id="qy-ticket-actions">
+    <li><button class="dropdown-item" type="button" data-value="北堤 → 白鹭湾 · 1 号泊位">乘船凭证</button></li>
+    <li><button class="dropdown-item" type="button" data-value="成人票 ¥ 24 · 含随身行李">票价详情</button></li>
+    <li><button class="dropdown-item" type="button" data-value="请在开航前到站务台办理。">改签规则</button></li>
+  </ul>
+</div>
+<p id="qy-ticket-text" class="mt-3 mb-0" role="status">北堤 → 白鹭湾 · 1 号泊位</p>
+<script>
+for (const item of document.querySelectorAll('#qy-ticket-actions button')) {
+  item.onclick = () => {
+    document.querySelector('#qy-ticket-text').textContent = item.dataset.value;
+    item.closest('.dropdown').querySelector('.dropdown-toggle').focus();
+  };
+}
+</script>

@@ -1,0 +1,20 @@
+<label class="form-label" for="qy-photo">行李照片</label>
+<input type="file" id="qy-photo" class="form-control" accept="image/jpeg,image/png" aria-describedby="qy-local">
+<p class="form-text" id="qy-local">选择一张 PNG 或 JPG，仅在本机显示文件名和大小。</p>
+<div class="d-flex gap-2 align-items-center flex-wrap">
+  <output class="text-break" for="qy-photo" id="qy-filename">尚未选择</output>
+  <button class="btn btn-outline-secondary btn-sm" type="button" disabled id="qy-remove">移除</button>
+</div>
+<script>
+(() => {
+  const picker = document.querySelector('#qy-photo');
+  const clear = document.querySelector('#qy-remove');
+  const name = document.querySelector('#qy-filename');
+  picker.onchange = () => {
+    const file = picker.files[0];
+    clear.disabled = !file;
+    name.value = file ? file.name + ' · ' + Math.ceil(file.size/1024) + ' KiB' : '尚未选择';
+  };
+  clear.onclick = () => { picker.value = ''; picker.onchange(); picker.focus(); };
+})();
+</script>

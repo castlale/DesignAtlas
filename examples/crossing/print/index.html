@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青屿轮渡 · 北堤往白鹭湾临时公告（模拟样张）</title>
+  <style>
+    @page { size: A3 portrait; margin: 0; }
+
+    :root {
+      --ink: #073957;
+      --alert: #c6321c;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+    }
+
+    * { box-sizing: border-box; }
+    body, p, h1, h2, ol { margin: 0; }
+    body {
+      background: #dce3e5;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+    main {
+      container-type: inline-size;
+      width: min(100%, 297mm, max(32rem, 70.7svh));
+      margin-inline: auto;
+      background: white;
+    }
+    article {
+      min-height: 141.4cqi;
+      padding: 5.3cqi;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 2.65cqi;
+      font-weight: 550;
+    }
+    header, .route, h1, .next h2, .sailing, .later h2, ol {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header {
+      gap: 2.8cqi;
+      padding-bottom: 2.4cqi;
+      border-bottom: .35cqi solid;
+    }
+    header strong {
+      font: 900 4.5cqi/1 var(--serif);
+      letter-spacing: .065em;
+    }
+    .venue { margin-right: auto; }
+    .sample { font-size: 2.2cqi; }
+    .route {
+      font: 850 8.4cqi/1 var(--serif);
+      letter-spacing: .04em;
+    }
+    .route svg { width: 39.5cqi; }
+    h1, .sailing {
+      font-size: 18.8cqi;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -.025em;
+    }
+    h1 { color: var(--alert); }
+    h1 span { font-size: 16.75cqi; letter-spacing: 0; }
+    h1 time, .sailing time { margin-left: -.072em; }
+    .details { margin-top: 2.4cqi; font-size: 3cqi; }
+    .details span { margin-left: -.46em; }
+    .details strong {
+      display: block;
+      margin-top: 3cqi;
+      font-size: 6cqi;
+      letter-spacing: .04em;
+      font-weight: 750;
+    }
+    .next {
+      padding-top: 4.2cqi;
+      border-top: .23cqi solid;
+    }
+    .next h2 {
+      margin-bottom: 1.2cqi;
+      font-size: 4.8cqi;
+      font-weight: 800;
+    }
+    .next h2 span { font-size: 3.3cqi; font-weight: 600; }
+    .berth { display: flex; align-items: baseline; gap: 1.1cqi; }
+    .berth span { font-size: 7.25cqi; letter-spacing: 0; }
+    .later { border-top: .75cqi solid; padding-top: 3.5cqi; }
+    .later h2 { font-size: 3.5cqi; font-weight: 750; }
+    .later h2 span { font-size: 2.6cqi; font-weight: 550; }
+    ol { padding: 0; list-style: none; margin-top: 3.4cqi; }
+    li { font-size: 2.45cqi; }
+    li time {
+      display: block;
+      margin: 0 0 1cqi -.04em;
+      font-size: 6.1cqi;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+    @media screen and (max-width: 480px) {
+      header, .sample { font-size: 3.2cqi; }
+      .details { font-size: 3.8cqi; }
+      .next h2 span { font-size: 3.7cqi; }
+      .later h2 { font-size: 4.1cqi; }
+      .later h2 span { font-size: 3.5cqi; }
+      ol { flex-wrap: wrap; gap: 1.5cqi; }
+      li { font-size: 3.38cqi; }
+      li time { display: inline; font-size: 5.1cqi; margin-right: 2cqi; }
+    }
+    @media print {
+      body { background: white; }
+      main { width: 297mm; }
+      article { min-height: 419.5mm; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article aria-label="北堤往白鹭湾临时公告">
+      <header>
+        <strong>青屿轮渡</strong>
+        <span class="venue">北堤候船厅</span>
+        <b>临时公告</b>
+        <span class="sample">模拟样张</span>
+      </header>
+      <p class="route">
+        北堤
+        <svg viewBox="0 0 560 180" fill="currentColor" role="img" aria-label="开往">
+          <path d="M0 142h533l-24-21 9-3 42 27-42 27-9-3 24-21H0z"/>
+          <path d="M12 132h126l50-5h127l-5 8H12zm52-13 106-6 43 6z"/>
+          <path d="M141 97h232l73-11-18 30-27 19H194l-43-14z"/>
+          <path d="M161 88h232v11H161zm9-39h193l12 34H159zm81-36h99l11 30H237z"/>
+          <path d="M148 43h231v7H148zm85-35h127v6H233zm-53 9h28l10 26h-27z"/>
+          <g fill="white">
+            <path d="M259 20h20v16h-26zm27 0h24v16h-24zm31 0h26l6 16h-32z"/>
+            <path d="M177 57h21v19h-28zm29 0h23v19h-23zm31 0h23v19h-23zm31 0h23v19h-23zm31 0h23v19h-23zm31 0h26l7 19h-33z"/>
+            <circle cx="375" cy="112" r="6"/><circle cx="400" cy="108" r="6"/>
+          </g>
+          <path d="M179 82h6v8h-6zm34 0h6v8h-6zm34 0h6v8h-6zm34 0h6v8h-6zm34 0h6v8h-6zm34 0h6v8h-6z"/>
+          <path d="M60 42q21-7 40 6 12-25 44-26-34 11-40 36-22-14-44-16zm-26 27q14-5 25 3 10-17 31-16-23 9-28 25-15-11-28-12z"/>
+        </svg>
+        白鹭湾
+      </p>
+      <section>
+        <h1><time datetime="16:40">16:40</time> <span>停航</span></h1>
+        <p class="details">
+          <span>“海桐”原定从 1 号泊位开出</span>
+          <strong>持原票的旅客，请先向站务确认</strong>
+        </p>
+      </section>
+      <section class="next">
+        <h2>下一班 <span>“白鹭”　<time datetime="17:25">17:25</time> 抵达</span></h2>
+        <p class="sailing"><time datetime="17:00">17:00</time> <span class="berth">2<span>号泊位</span></span></p>
+      </section>
+      <section class="later">
+        <h2>后续班次 <span>航程 25 分钟</span></h2>
+        <ol>
+          <li><time datetime="17:20">17:20</time>青岚 · 1 号泊位</li>
+          <li><time datetime="17:40">17:40</time>海桐 · 2 号泊位</li>
+          <li><time datetime="18:00">18:00</time>白鹭 · 1 号泊位</li>
+          <li><time datetime="18:20">18:20</time>青岚 · 2 号泊位</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

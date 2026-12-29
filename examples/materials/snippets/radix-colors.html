@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN" data-host="web" data-key="radix-colors">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>明暗色阶 · Radix Colors</title>
+
+<style>
+:root{--paper:#faf9f4;--white:#fffefa;--ink:#172e30;--quiet:#4c6263;--line:#c9d1c9;--accent:#ad3718;--pine:#09594e;--field:#e6eee8;--serif:Georgia,"Noto Serif SC","Songti SC",serif;--ui:"Segoe UI","Microsoft YaHei UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink);color-scheme:light;font:15px/1.68 var(--ui)}
+main{max-width:1120px;margin:auto;padding:0 clamp(18px,5.4vw,72px) 48px}
+body,h1,p{margin:0}
+main a{color:var(--pine);text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select,input[type=range],input[type=checkbox]{cursor:pointer}
+button{background:transparent;border:1px solid var(--line);padding:7px 15px;border-radius:2px;font-weight:550}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:7px;flex:none}
+input[type=range]{min-width:64px;width:100%;height:29px;margin:0}
+input{accent-color:var(--pine)}
+select,input[type=search]{max-width:100%;padding:6px 10px;background:var(--white);border:1px solid #80928b;border-radius:3px;min-height:41px}
+button:hover{background:#e0e9e3}
+button.ink,button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+button.ink:hover{background:#113c36}
+:focus-visible{outline:3px solid #005ab3;outline-offset:4px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;border-bottom:1px solid var(--line);font-size:13px;font-weight:650;letter-spacing:.04em}
+.mast span+span{font:600 12px/1.2 Consolas,monospace;letter-spacing:.15em;color:var(--quiet)}
+.mast i{color:var(--accent);padding:0 .45em;font-style:normal}
+h1{font:650 clamp(29px,4.4vw,45px)/1.32 var(--serif);margin:25px 0 9px;letter-spacing:.01em}
+h1 small{font:italic 400 .64em/1.2 Georgia,serif;color:var(--quiet);margin-inline-start:.35em;display:inline-block;letter-spacing:0}
+.leadtext{color:var(--quiet);font-size:16px;max-width:48em}
+#demo{margin:23px 0 14px}
+.stage{background:var(--white);border:1px solid var(--line);position:relative;padding:clamp(17px,3.3vw,38px)}
+.bar{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:17px 0 8px}
+.bar label,.bar .ctl{display:flex;gap:6px;flex-direction:column;font-size:14px;font-weight:600;flex:1 0 122px;min-width:0;max-width:100%}
+.bar .check{flex-direction:row;align-items:center;flex:0 0 auto;font-weight:500}
+.bar .check input{margin:0 4px 0 0}
+.bar output{font-weight:600;font-variant-numeric:tabular-nums}
+.sub,.line{color:var(--quiet);font-size:14px}
+footer{padding:13px 0 20px}
+footer p{display:grid;grid-template-columns:4.4rem 1fr;gap:4px;margin:7px 0;text-wrap:pretty}
+footer strong{color:var(--pine)}
+footer p+p strong{color:var(--accent)}
+details{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:12px 0}
+summary{font-weight:650;color:var(--pine);padding:5px 0}
+details p{padding:8px 0 13px}
+#snippet,pre{font:14px/1.65 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#123336;color:#f6f5e9;border:none;width:100%;display:block}
+#snippet{height:15rem;resize:vertical;margin-top:12px;white-space:pre;overflow:auto}
+pre{max-height:29rem;overflow:auto}
+#copied{margin-left:12px;color:var(--pine)}
+.source{display:grid;gap:6px;font:13px/1.6 Consolas,monospace}
+[data-host=reader] .source a{display:none}
+#plate{display:flex;justify-content:center;align-items:center;min-height:240px;height:min(58vh,620px);overflow:hidden;background:#edece4;padding:14px}
+#plate img{height:100%;width:100%;object-fit:contain}
+#plate.detail{padding:0}
+#plate.detail img{object-fit:cover}
+#meta{font:italic 16px/1.5 Georgia,serif;overflow-wrap:anywhere;flex:1 0 180px;color:var(--quiet)}
+.specimen{min-height:270px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px clamp(10px,2vw,20px)}
+#sample{width:100%;max-width:100%;line-height:1.26;overflow-wrap:anywhere;display:block;text-wrap:balance;font-synthesis:none}
+#sample.vertical{writing-mode:vertical-rl;width:auto;height:5.1em;max-height:420px}
+#testline{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#testline p{font-size:18px}
+#symbol{display:flex;align-items:center;gap:18px;min-height:98px;background:var(--field);padding:10px 20px}
+#symbol b{font-size:17px;overflow-wrap:anywhere}
+#symbol .frame{display:grid;place-items:center;width:65px;flex:none}
+#glyphs{display:grid;gap:3px;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));padding-top:15px}
+#glyphs button{display:grid;place-items:center;padding:0;height:46px;border-color:transparent}
+#glyphs button:hover{border-color:#668477}
+#glyphs svg{max-width:94%;max-height:90%}
+#swatches{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+#swatches button{height:85px;padding:0;border:1px solid #142b3329;font-size:13px;font-weight:650;position:relative}
+#swatches button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px;z-index:1}
+#swatches button[aria-pressed=true]:focus-visible{outline-color:#005ab3;outline-width:4px}
+#inktest{margin-top:18px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+#inktest b{display:block;font-family:var(--serif);font-size:clamp(24px,4vw,40px)}
+#values{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-variant-numeric:tabular-nums}
+#values b{color:var(--pine)}
+#weave{width:100%;height:104px;display:block;border:1px solid var(--line)}
+#patterns{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px auto 0}
+#patterns button{min-width:0;padding:4px;height:56px;background-clip:content-box;border:1px solid #8b998f}
+#patterns canvas{display:block;width:100%;height:100%}
+#patterns [aria-pressed=true]{outline:2px solid var(--pine);outline-offset:1px}
+.motion{background:#e7ede7;display:grid;align-content:center;justify-items:center;gap:13px;min-height:282px}
+.note{background:#fffdf5;padding:18px;width:min(370px,100%);border-left:4px solid var(--accent);box-shadow:0 7px 12px #1737380c}
+.note b{font-family:var(--serif);font-size:20px}
+.note p{margin-top:5px}
+.motion .ink{min-width:150px}
+#vueApp{min-height:250px;display:flex;align-items:center;justify-content:center}
+#vueApp>div{max-width:100%;width:420px}
+#vueApp .multiselect{font-family:var(--ui);font-size:1rem;margin:12px 0;--ms-ring-color:#187a6e40;--ms-option-bg-selected:#09594e;--ms-option-bg-selected-pointed:#0b483f;--ms-tag-bg:#09594e;--ms-border-color:#81988e;--ms-max-height:11rem;--ms-radius:3px;--ms-placeholder-color:#576c68;--ms-tag-font-size:14px}
+#vueApp .multiselect button{padding:0}
+#vueApp .multiselect-tag{padding:4px 9px;min-width:0}
+#vueApp output{color:var(--pine);font-size:14px}
+@media(max-width:650px){
+  .mast{height:49px}h1{margin-top:20px}h1 small{margin:6px 0 0;display:block}
+  .bar{gap:14px}.leadtext{font-size:15px}.bar .check{flex-basis:100%}
+  #swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  #swatches button{height:56px}#patterns{grid-template-columns:repeat(4,1fr)}#patterns button{height:43px}
+  .specimen{min-height:215px}#plate{height:min(54vh,520px)}
+  #vueApp{padding-inline:12px}.sub{font-size:13px}
+}
+@media(max-width:380px){.bar label{flex-basis:100%}#symbol{padding-inline:8px;gap:8px}#patterns{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+</head>
+<body>
+<main>
+  <header class="mast"><span>界面材料 <i> / </i> 10</span><span>DESIGN ATLAS</span></header>
+  <h1>明暗色阶 <small lang="en">Radix Colors</small></h1>
+  <p class="leadtext">比较 31 组十二级色阶。选择文字色，放在同色系第 1 级底色上看实际对比。</p>
+  <div id="demo" aria-label="试用区"><div class="bar"><label>选择色系<select id="family"></select></label><label class="check">
+        <input type="checkbox" id="dark">深色样本</label></div>
+        <div id="swatches" aria-label="前景色"></div>
+        <div id="inktest"><b>花期之外</b><span>04.17　到一层东厅集合</span></div>
+        <div id="values"><span id="value"></span><b id="ratio" role="status"></b></div></div>
+  <footer>
+    <p><strong>试一试</strong> 切换深浅底色，比较第 8 级和第 12 级的文字对比。</p>
+    <p><strong>留意</strong> 数值仅针对当前 sRGB 实色与底色。透明、渐变或图片背景需要重新量。</p>
+  </footer>
+  <details id="example">
+    <summary>取用当前示例</summary>
+    <p id="method">复制当前组的 12 个 CSS 色值和文字用法。按 WCAG 2.2 普通文字的 4.5:1 参考值核对。</p>
+    <button type="button" class="ink" id="copy">复制代码</button>
+    <span id="copied" role="status"></span>
+    <textarea aria-label="示例代码" id="snippet" spellcheck="false" readonly></textarea>
+  </details>
+  <details id="license">
+    <summary>来源与许可</summary>
+    <p>@radix-ui/colors 3.0.0 · MIT</p>
+    <p class="source"><a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale" rel="noopener noreferrer" target="_blank">原始资料 ↗</a><span>https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale</span></p>
+    <pre id="credits">@radix-ui/colors 3.0.0 · MIT
+MIT License
+
+Copyright (c) 2021 Radix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+  </details>
+</main>
+<script id="info" type="application/json">{"key":"radix-colors","name":"明暗色阶","hues":["琥珀","蓝","古铜","褐","绯红","青","金","草绿","灰","绿","靛蓝","鸢尾","翡翠","黄绿","灰紫","薄荷","橄榄","橙","粉","梅紫","紫","红","红宝石","鼠尾草","沙黄","天蓝","蓝灰","蓝绿","番茄","紫罗兰","黄"],"scales":{"amber":{"light":["#fefdfb","#fefbe9","#fff7c2","#ffee9c","#fbe577","#f3d673","#e9c162","#e2a336","#ffc53d","#ffba18","#ab6400","#4f3422"],"dark":["#16120c","#1d180f","#302008","#3f2700","#4d3000","#5c3d05","#714f19","#8f6424","#ffc53d","#ffd60a","#ffca16","#ffe7b3"]},"blue":{"light":["#fbfdff","#f4faff","#e6f4fe","#d5efff","#c2e5ff","#acd8fc","#8ec8f6","#5eb1ef","#0090ff","#0588f0","#0d74ce","#113264"],"dark":["#0d1520","#111927","#0d2847","#003362","#004074","#104d87","#205d9e","#2870bd","#0090ff","#3b9eff","#70b8ff","#c2e6ff"]},"bronze":{"light":["#fdfcfc","#fdf7f5","#f6edea","#efe4df","#e7d9d3","#dfcdc5","#d3bcb3","#c2a499","#a18072","#957468","#7d5e54","#43302b"],"dark":["#141110","#1c1917","#262220","#302a27","#3b3330","#493e3a","#5a4c47","#6f5f58","#a18072","#ae8c7e","#d4b3a5","#ede0d9"]},"brown":{"light":["#fefdfc","#fcf9f6","#f6eee7","#f0e4d9","#ebdaca","#e4cdb7","#dcbc9f","#cea37e","#ad7f58","#a07553","#815e46","#3e332e"],"dark":["#12110f","#1c1816","#28211d","#322922","#3e3128","#4d3c2f","#614a39","#7c5f46","#ad7f58","#b88c67","#dbb594","#f2e1ca"]},"crimson":{"light":["#fffcfd","#fef7f9","#ffe9f0","#fedce7","#facedd","#f3bed1","#eaacc3","#e093b2","#e93d82","#df3478","#cb1d63","#621639"],"dark":["#191114","#201318","#381525","#4d122f","#5c1839","#6d2545","#873356","#b0436e","#e93d82","#ee518a","#ff92ad","#fdd3e8"]},"cyan":{"light":["#fafdfe","#f2fafb","#def7f9","#caf1f6","#b5e9f0","#9ddde7","#7dcedc","#3db9cf","#00a2c7","#0797b9","#107d98","#0d3c48"],"dark":["#0b161a","#101b20","#082c36","#003848","#004558","#045468","#12677e","#11809c","#00a2c7","#23afd0","#4ccce6","#b6ecf7"]},"gold":{"light":["#fdfdfc","#faf9f2","#f2f0e7","#eae6db","#e1dccf","#d8d0bf","#cbc0aa","#b9a88d","#978365","#8c7a5e","#71624b","#3b352b"],"dark":["#121211","#1b1a17","#24231f","#2d2b26","#38352e","#444039","#544f46","#696256","#978365","#a39073","#cbb99f","#e8e2d9"]},"grass":{"light":["#fbfefb","#f5fbf5","#e9f6e9","#daf1db","#c9e8ca","#b2ddb5","#94ce9a","#65ba74","#46a758","#3e9b4f","#2a7e3b","#203c25"],"dark":["#0e1511","#141a15","#1b2a1e","#1d3a24","#25482d","#2d5736","#366740","#3e7949","#46a758","#53b365","#71d083","#c2f0c2"]},"gray":{"light":["#fcfcfc","#f9f9f9","#f0f0f0","#e8e8e8","#e0e0e0","#d9d9d9","#cecece","#bbbbbb","#8d8d8d","#838383","#646464","#202020"],"dark":["#111111","#191919","#222222","#2a2a2a","#313131","#3a3a3a","#484848","#606060","#6e6e6e","#7b7b7b","#b4b4b4","#eeeeee"]},"green":{"light":["#fbfefc","#f4fbf6","#e6f6eb","#d6f1df","#c4e8d1","#adddc0","#8eceaa","#5bb98b","#30a46c","#2b9a66","#218358","#193b2d"],"dark":["#0e1512","#121b17","#132d21","#113b29","#174933","#20573e","#28684a","#2f7c57","#30a46c","#33b074","#3dd68c","#b1f1cb"]},"indigo":{"light":["#fdfdfe","#f7f9ff","#edf2fe","#e1e9ff","#d2deff","#c1d0ff","#abbdf9","#8da4ef","#3e63dd","#3358d4","#3a5bc7","#1f2d5c"],"dark":["#11131f","#141726","#182449","#1d2e62","#253974","#304384","#3a4f97","#435db1","#3e63dd","#5472e4","#9eb1ff","#d6e1ff"]},"iris":{"light":["#fdfdff","#f8f8ff","#f0f1fe","#e6e7ff","#dadcff","#cbcdff","#b8baf8","#9b9ef0","#5b5bd6","#5151cd","#5753c6","#272962"],"dark":["#13131e","#171625","#202248","#262a65","#303374","#3d3e82","#4a4a95","#5958b1","#5b5bd6","#6e6ade","#b1a9ff","#e0dffe"]},"jade":{"light":["#fbfefd","#f4fbf7","#e6f7ed","#d6f1e3","#c3e9d7","#acdec8","#8bceb6","#56ba9f","#29a383","#26997b","#208368","#1d3b31"],"dark":["#0d1512","#121c18","#0f2e22","#0b3b2c","#114837","#1b5745","#246854","#2a7e68","#29a383","#27b08b","#1fd8a4","#adf0d4"]},"lime":{"light":["#fcfdfa","#f8faf3","#eef6d6","#e2f0bd","#d3e7a6","#c2da91","#abc978","#8db654","#bdee63","#b0e64c","#5c7c2f","#37401c"],"dark":["#11130c","#151a10","#1f2917","#29371d","#334423","#3d522a","#496231","#577538","#bdee63","#d4ff70","#bde56c","#e3f7ba"]},"mauve":{"light":["#fdfcfd","#faf9fb","#f2eff3","#eae7ec","#e3dfe6","#dbd8e0","#d0cdd7","#bcbac7","#8e8c99","#84828e","#65636d","#211f26"],"dark":["#121113","#1a191b","#232225","#2b292d","#323035","#3c393f","#49474e","#625f69","#6f6d78","#7c7a85","#b5b2bc","#eeeef0"]},"mint":{"light":["#f9fefd","#f2fbf9","#ddf9f2","#c8f4e9","#b3ecde","#9ce0d0","#7ecfbd","#4cbba5","#86ead4","#7de0cb","#027864","#16433c"],"dark":["#0e1515","#0f1b1b","#092c2b","#003a38","#004744","#105650","#1e685f","#277f70","#86ead4","#a8f5e5","#58d5ba","#c4f5e1"]},"olive":{"light":["#fcfdfc","#f8faf8","#eff1ef","#e7e9e7","#dfe2df","#d7dad7","#cccfcc","#b9bcb8","#898e87","#7f847d","#60655f","#1d211c"],"dark":["#111210","#181917","#212220","#282a27","#2f312e","#383a36","#454843","#5c625b","#687066","#767d74","#afb5ad","#eceeec"]},"orange":{"light":["#fefcfb","#fff7ed","#ffefd6","#ffdfb5","#ffd19a","#ffc182","#f5ae73","#ec9455","#f76b15","#ef5f00","#cc4e00","#582d1d"],"dark":["#17120e","#1e160f","#331e0b","#462100","#562800","#66350c","#7e451d","#a35829","#f76b15","#ff801f","#ffa057","#ffe0c2"]},"pink":{"light":["#fffcfe","#fef7fb","#fee9f5","#fbdcef","#f6cee7","#efbfdd","#e7acd0","#dd93c2","#d6409f","#cf3897","#c2298a","#651249"],"dark":["#191117","#21121d","#37172f","#4b143d","#591c47","#692955","#833869","#a84885","#d6409f","#de51a8","#ff8dcc","#fdd1ea"]},"plum":{"light":["#fefcff","#fdf7fd","#fbebfb","#f7def8","#f2d1f3","#e9c2ec","#deade3","#cf91d8","#ab4aba","#a144af","#953ea3","#53195d"],"dark":["#181118","#201320","#351a35","#451d47","#512454","#5e3061","#734079","#92549c","#ab4aba","#b658c4","#e796f3","#f4d4f4"]},"purple":{"light":["#fefcfe","#fbf7fe","#f7edfe","#f2e2fc","#ead5f9","#e0c4f4","#d1afec","#be93e4","#8e4ec6","#8347b9","#8145b5","#402060"],"dark":["#18111b","#1e1523","#301c3b","#3d224e","#48295c","#54346b","#664282","#8457aa","#8e4ec6","#9a5cd0","#d19dff","#ecd9fa"]},"red":{"light":["#fffcfc","#fff7f7","#feebec","#ffdbdc","#ffcdce","#fdbdbe","#f4a9aa","#eb8e90","#e5484d","#dc3e42","#ce2c31","#641723"],"dark":["#191111","#201314","#3b1219","#500f1c","#611623","#72232d","#8c333a","#b54548","#e5484d","#ec5d5e","#ff9592","#ffd1d9"]},"ruby":{"light":["#fffcfd","#fff7f8","#feeaed","#ffdce1","#ffced6","#f8bfc8","#efacb8","#e592a3","#e54666","#dc3b5d","#ca244d","#64172b"],"dark":["#191113","#1e1517","#3a141e","#4e1325","#5e1a2e","#6f2539","#883447","#b3445a","#e54666","#ec5a72","#ff949d","#fed2e1"]},"sage":{"light":["#fbfdfc","#f7f9f8","#eef1f0","#e6e9e8","#dfe2e0","#d7dad9","#cbcfcd","#b8bcba","#868e8b","#7c8481","#5f6563","#1a211e"],"dark":["#101211","#171918","#202221","#272a29","#2e3130","#373b39","#444947","#5b625f","#63706b","#717d79","#adb5b2","#eceeed"]},"sand":{"light":["#fdfdfc","#f9f9f8","#f1f0ef","#e9e8e6","#e2e1de","#dad9d6","#cfceca","#bcbbb5","#8d8d86","#82827c","#63635e","#21201c"],"dark":["#111110","#191918","#222221","#2a2a28","#31312e","#3b3a37","#494844","#62605b","#6f6d66","#7c7b74","#b5b3ad","#eeeeec"]},"sky":{"light":["#f9feff","#f1fafd","#e1f6fd","#d1f0fa","#bee7f5","#a9daed","#8dcae3","#60b3d7","#7ce2fe","#74daf8","#00749e","#1d3e56"],"dark":["#0d141f","#111a27","#112840","#113555","#154467","#1b537b","#1f6692","#197cae","#7ce2fe","#a8eeff","#75c7f0","#c2f3ff"]},"slate":{"light":["#fcfcfd","#f9f9fb","#f0f0f3","#e8e8ec","#e0e1e6","#d9d9e0","#cdced6","#b9bbc6","#8b8d98","#80838d","#60646c","#1c2024"],"dark":["#111113","#18191b","#212225","#272a2d","#2e3135","#363a3f","#43484e","#5a6169","#696e77","#777b84","#b0b4ba","#edeef0"]},"teal":{"light":["#fafefd","#f3fbf9","#e0f8f3","#ccf3ea","#b8eae0","#a1ded2","#83cdc1","#53b9ab","#12a594","#0d9b8a","#008573","#0d3d38"],"dark":["#0d1514","#111c1b","#0d2d2a","#023b37","#084843","#145750","#1c6961","#207e73","#12a594","#0eb39e","#0bd8b6","#adf0dd"]},"tomato":{"light":["#fffcfc","#fff8f7","#feebe7","#ffdcd3","#ffcdc2","#fdbdaf","#f5a898","#ec8e7b","#e54d2e","#dd4425","#d13415","#5c271f"],"dark":["#181111","#1f1513","#391714","#4e1511","#5e1c16","#6e2920","#853a2d","#ac4d39","#e54d2e","#ec6142","#ff977d","#fbd3cb"]},"violet":{"light":["#fdfcfe","#faf8ff","#f4f0fe","#ebe4ff","#e1d9ff","#d4cafe","#c2b5f5","#aa99ec","#6e56cf","#654dc4","#6550b9","#2f265f"],"dark":["#14121f","#1b1525","#291f43","#33255b","#3c2e69","#473876","#56468b","#6958ad","#6e56cf","#7d66d9","#baa7ff","#e2ddfe"]},"yellow":{"light":["#fdfdf9","#fefce9","#fffab8","#fff394","#ffe770","#f3d768","#e4c767","#d5ae39","#ffe629","#ffdc00","#9e6c00","#473b1f"],"dark":["#14120b","#1b180f","#2d2305","#362b00","#433500","#524202","#665417","#836a21","#ffe629","#ffff57","#f5e147","#f6eeb4"]}}}</script>
+<script>
+'use strict';
+(() => {
+ const spec=JSON.parse(document.getElementById('info').textContent);
+ const $=id=>document.getElementById(id);
+ const listen=(id,fn)=>$(id).addEventListener('input',fn);
+ const make=(tag,text)=>{const n=document.createElement(tag); n.textContent=text;return n;};
+ const fillOptions=(node,options)=>{for(const [value,label] of options)node.add(new Option(label,value));};
+ const snippet=(value)=>{$('snippet').value=value; $('copied').textContent='';};
+ $('copy').onclick=async()=>{
+   const code=$('snippet').value;
+   try {
+     await navigator.clipboard.writeText(code);
+     if(code===$('snippet').value)$('copied').textContent='已复制';
+   } catch {
+     $('snippet').focus();$('snippet').select();
+     $('copied').textContent='已选中，请按 Ctrl+C';
+   }
+ };
+ let level=12;
+const swatches=[];
+function luminance(hex){
+ const [r,g,b]=hex.slice(1).match(/../g).map(t=>parseInt(t,16)/255)
+  .map(c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4));
+ return .2126*r+.7152*g+.0722*b;
+}
+function ratio(a,b){
+ const aa=luminance(a),bb=luminance(b);
+ return (Math.max(aa,bb)+.05)/(Math.min(aa,bb)+.05);
+}
+for(let j=1;j<=12;j++){
+ const b=make('button',j);b.type='button';
+ b.onclick=()=>{level=j;paint()};
+ $('swatches').append(b);swatches.push(b);
+}
+fillOptions($('family'),Object.keys(spec.scales).map((c,i)=>[c,spec.hues[i]+' · '+c]));
+$('family').value='jade';
+function paint(){
+ const scale=$('family').value,mode=$('dark').checked?'dark':'light',colors=spec.scales[scale][mode];
+ swatches.forEach((el,i)=>{
+   el.style.backgroundColor=colors[i];
+   el.style.color=luminance(colors[i])>.18?'#000':'#fff';
+   el.title=scale+'-'+(i+1)+' '+colors[i];
+   el.setAttribute('aria-label',el.title);
+   el.setAttribute('aria-pressed',String(level===i+1));
+ });
+ const ink=colors[level-1],paper=colors[0],score=ratio(ink,paper);
+ $('inktest').style.color=ink;$('inktest').style.backgroundColor=paper;
+ $('value').textContent=scale+'-'+level+' '+ink.toUpperCase()+' / '+paper.toUpperCase();
+ $('ratio').textContent=score.toFixed(2)+' : 1　'+(score>=4.5?'达到常规文字 4.5:1':'低于常规文字 4.5:1');
+ const lines=colors.map((value,i)=>`  --${scale}-${i+1}: ${value};`);
+ snippet(`:root {\n${lines.join('\n')}\n}\n.title { color: var(--${scale}-${level}); background: var(--${scale}-1); }\n/*\n${$('credits').textContent}\n*/`);
+}
+listen('family',paint);listen('dark',paint);paint();
+
+ document.documentElement.dataset.ready='yes';
+})();
+</script>
+</body></html>

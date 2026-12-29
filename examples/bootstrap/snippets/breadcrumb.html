@@ -1,0 +1,39 @@
+<nav aria-label="航线位置">
+  <ol class="breadcrumb align-items-baseline" id="qy-crumbs"></ol>
+</nav>
+<p class="h5" id="qy-harbour" aria-live="polite"></p>
+<button class="btn btn-outline-primary btn-sm mt-2" id="qy-detail" type="button">查看白鹭湾详情</button>
+<script>
+(() => {
+  const names = ['航线总览', '北岸航线', '白鹭湾'];
+  const notes = ['两个航区 · 北岸与南岛', '北岸航线 · 3 个停靠站', '白鹭湾 · 下船后步行 5 分钟到海堤'];
+  const trail = document.querySelector('#qy-crumbs');
+  const detail = document.querySelector('#qy-detail');
+  function render(level, moved) {
+    trail.replaceChildren();
+    names.slice(0,level+1).forEach((name,i) => {
+      const li = document.createElement('li');
+      li.className = 'breadcrumb-item';
+      if (i === level) {
+        li.classList.add('active');
+        li.setAttribute('aria-current','page');
+        li.textContent = name;
+      } else {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-link p-0 align-baseline';
+        b.textContent = name;
+        b.onclick = () => render(i,true);
+        li.append(b);
+      }
+      trail.append(li);
+    });
+    const heading = document.querySelector('#qy-harbour');
+    heading.textContent = notes[level];
+    detail.hidden = level === 2;
+    if (moved) { heading.tabIndex = -1; heading.focus(); }
+  }
+  detail.onclick = () => render(2,true);
+  render(2,false);
+})();
+</script>

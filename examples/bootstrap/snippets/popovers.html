@@ -1,0 +1,15 @@
+<p class="text-body-secondary mb-2">北堤 → 白鹭湾 → 南岛</p>
+<div class="d-flex gap-3 align-items-center flex-wrap">
+  <strong class="fs-4">¥ 38</strong>
+  <button type="button" id="qy-combo" class="btn btn-outline-primary"
+    data-bs-placement="bottom" data-bs-title="联程范围"
+    data-bs-content="含两段客渡。到白鹭湾后请换乘南岛线。">什么是联程票？</button>
+</div>
+<script>
+(() => {
+  const trigger = document.querySelector('#qy-combo');
+  const hint = new bootstrap.Popover(trigger);
+  trigger.onkeydown = e => { if (e.key === 'Escape') hint.hide(); };
+  trigger.onblur = () => hint.hide();
+})();
+</script>

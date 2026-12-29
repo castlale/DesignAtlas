@@ -1,0 +1,27 @@
+<button class="btn btn-primary" type="button" id="qy-pin">暂存行程</button>
+<div class="mt-3" role="status" aria-live="polite" aria-atomic="true">
+  <div class="toast" id="qy-feedback">
+    <div class="toast-body d-flex gap-2 align-items-center justify-content-between">
+      <span>已暂存 16:40 班次</span>
+      <button class="btn btn-link btn-sm flex-shrink-0" type="button" id="qy-undo">撤销</button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.querySelector('#qy-feedback');
+  const toast = new bootstrap.Toast(box,{autohide:false});
+  const save = document.querySelector('#qy-pin');
+  save.onclick = () => {
+    save.textContent = '已暂存';
+    save.disabled = true;
+    toast.show();
+  };
+  document.querySelector('#qy-undo').onclick = () => toast.hide();
+  box.addEventListener('hidden.bs.toast', () => {
+    save.textContent = '暂存行程';
+    save.disabled = false;
+    save.focus();
+  });
+})();
+</script>

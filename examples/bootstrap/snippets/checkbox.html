@@ -1,0 +1,19 @@
+<fieldset id="qy-extras">
+  <legend class="fs-6 fw-semibold">附加服务（可多选）</legend>
+  <div class="form-check mb-2">
+    <input class="form-check-input" id="qy-storage" value="3" type="checkbox">
+    <label class="form-check-label" for="qy-storage">行李寄存　¥ 3</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" id="qy-cycle" value="8" type="checkbox">
+    <label class="form-check-label" for="qy-cycle">单车托运　¥ 8</label>
+  </div>
+</fieldset>
+<output class="d-block border-top mt-3 pt-2" id="qy-extra-cost" for="qy-storage qy-cycle">附加费 ¥ 0</output>
+<script>
+document.querySelector('#qy-extras').onchange = e => {
+  const checked = e.currentTarget.querySelectorAll(':checked');
+  const sum = [...checked].reduce((total,box) => total + Number(box.value),0);
+  document.querySelector('#qy-extra-cost').value = '附加费 ¥ ' + sum;
+};
+</script>

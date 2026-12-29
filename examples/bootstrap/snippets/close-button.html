@@ -1,0 +1,27 @@
+<div id="qy-tips" class="vstack gap-2">
+  <div class="d-flex align-items-center justify-content-between gap-3 border-bottom py-2">
+    西门旁有行李寄存柜
+    <button class="btn-close" type="button" aria-label="关闭行李寄存提示"></button>
+  </div>
+  <div class="d-flex align-items-center justify-content-between gap-3 border-bottom py-2">
+    服务台提供纸质地图
+    <button class="btn-close" type="button" aria-label="关闭地图提示"></button>
+  </div>
+</div>
+<button id="qy-restore" class="btn btn-link px-0 mt-2" type="button" disabled>恢复提示</button>
+<script>
+(() => {
+  const clear = document.querySelectorAll('#qy-tips button');
+  const undo = document.querySelector('#qy-restore');
+  for (const b of clear) b.onclick = () => {
+    b.parentElement.classList.replace('d-flex','d-none');
+    undo.disabled = false;
+    undo.focus();
+  };
+  undo.onclick = () => {
+    for (const b of clear) b.parentElement.classList.replace('d-none','d-flex');
+    clear[0].focus();
+    undo.disabled = true;
+  };
+})();
+</script>

@@ -1,0 +1,20 @@
+<p class="fw-semibold">第 1 排 · 船头方向 ↑</p>
+<div class="d-flex gap-2 flex-wrap" id="qy-seats">
+  <button type="button" class="btn btn-outline-primary" data-bs-title="左舷，可看海堤">A1 靠窗</button>
+  <button type="button" class="btn btn-outline-primary" data-bs-title="靠近前门">A2 过道</button>
+</div>
+<p class="mt-3 mb-0 text-body-secondary" role="status" id="qy-choice">尚未选座</p>
+<script>
+for (const seat of document.querySelectorAll('#qy-seats button')) {
+  const tip = new bootstrap.Tooltip(seat);
+  seat.onkeydown = e => { if (e.key === 'Escape') tip.hide(); };
+  seat.onclick = () => {
+    for (const b of seat.parentElement.children) {
+      b.classList.toggle('active', b === seat);
+      b.setAttribute('aria-pressed', String(b === seat));
+    }
+    document.querySelector('#qy-choice').textContent = '已选 ' + seat.textContent;
+    tip.hide();
+  };
+}
+</script>

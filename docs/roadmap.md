@@ -2,6 +2,10 @@
 
 [项目首页](../README.md) / [完整构想](vision.md)
 
+## 0.7.0 阅读版
+
+[Windows 阅读入口](../desktop/Reader/README.md)集中显示专题、核验日稿、阶段成果和 Eagle 素材。用[同一场展览](../examples/florilegium/README.md)对照读图、招贴和场次表。用[离线组件](../examples/bootstrap/README.md)和[材料试样](../examples/materials/README.md)核对交互、来源、使用条件与代码。按阅读路径验证筛选、返回位置、窄窗口、整窗操作与脚本隔离。
+
 ## 0.4.0 按需选稿
 
 从[桌面端说明](../desktop/README.md#在软件里选稿)查看交接、备份和独立测试步骤。新稿默认在聊天连续制作，按需进入选稿。两个入口共用决定、执行权及版本记录。多页整稿与局部批注分开处理。旧稿保留原协议。

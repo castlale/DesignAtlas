@@ -1,0 +1,11 @@
+<label for="qy-sign" class="form-label">接站牌文字</label>
+<input type="text" id="qy-sign" class="form-control" maxlength="16" aria-describedby="qy-limit" placeholder="例如 北堤接站">
+<div class="form-text d-flex justify-content-between" id="qy-limit">
+  <span>最多 16 个字符</span><output for="qy-sign" id="qy-length">0 / 16</output>
+</div>
+<script>
+document.querySelector('#qy-sign').oninput = e => {
+  const input = e.currentTarget;
+  document.querySelector('#qy-length').value = input.value.length + ' / ' + input.maxLength;
+};
+</script>

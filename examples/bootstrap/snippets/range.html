@@ -1,0 +1,13 @@
+<label for="qy-margin" class="form-label">16:40 开航 · 提前多久出门？</label>
+<input type="range" class="form-range" min="5" max="30" step="5" value="15" id="qy-margin"
+  aria-valuetext="提前 15 分钟">
+<div class="d-flex justify-content-between small text-body-secondary"><span>5 分钟</span><span>30 分钟</span></div>
+<output for="qy-margin" id="qy-leave" class="h5 mt-3 mb-0">提前 15 分钟 · 16:25 出门</output>
+<script>
+document.querySelector('#qy-margin').oninput = e => {
+  const slider = e.currentTarget;
+  const text = '提前 ' + slider.value + ' 分钟';
+  slider.setAttribute('aria-valuetext',text);
+  document.querySelector('#qy-leave').value = text + ' · 16:' + (40 - slider.valueAsNumber) + ' 出门';
+};
+</script>

@@ -1,0 +1,44 @@
+<p id="qy-ticket" aria-live="polite">现有船票　<strong>16:40 · 1 号泊位</strong></p>
+<button class="btn btn-primary" type="button" data-bs-toggle="modal"
+  data-bs-target="#qy-confirm" id="qy-change-ticket">改签至 17:00</button>
+<div class="modal fade" id="qy-confirm" tabindex="-1" aria-labelledby="qy-confirm-heading"
+  aria-describedby="qy-confirm-body">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="qy-confirm-heading">确认改签船次？</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="取消改签"></button>
+      </div>
+      <div class="modal-body" id="qy-confirm-body">
+        <p>原班　16:40 · 1 号泊位</p>
+        <p class="fw-semibold">新班　17:00 · 2 号泊位</p>
+        仅修改示例中的船票。
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-primary" id="qy-accept" data-bs-dismiss="modal">确认改签</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const start = document.querySelector('#qy-change-ticket');
+  const status = document.querySelector('#qy-ticket');
+  const dialog = document.querySelector('#qy-confirm');
+  // If the dialog ends the document, Tab can reach the browser before focusin.
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey && e.target.id === 'qy-accept') {
+      e.preventDefault();
+      dialog.querySelector('.btn-close').focus();
+    }
+  });
+  document.querySelector('#qy-accept').onclick = () => {
+    status.textContent = '已改签至 17:00 · 2 号泊位';
+    start.hidden = true;
+  };
+  dialog.addEventListener('hidden.bs.modal', () => {
+    if (start.hidden) { status.tabIndex = -1; status.focus(); }
+  });
+})();
+</script>

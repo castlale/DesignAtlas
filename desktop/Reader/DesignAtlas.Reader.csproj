@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DesignAtlas</RootNamespace>
+    <ApplicationManifest>..\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\assets\DesignAtlas.ico</ApplicationIcon>
+    <Version>0.7.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Design Atlas Reader</Product>
+    <WebViewPackageVersion>1.0.4402.50</WebViewPackageVersion>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- A separate PDB would still leave its absolute pathname in the published DLL. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="$(WebViewPackageVersion)"/>
+    <None Include="$(NuGetPackageRoot)/microsoft.web.webview2/$(WebViewPackageVersion)/LICENSE.txt;$(NuGetPackageRoot)/microsoft.web.webview2/$(WebViewPackageVersion)/NOTICE.txt"
+          Link="licenses/WebView2/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+    <Resource Include="..\assets\DesignAtlas.ico" Link="assets\DesignAtlas.ico"/>
+    <!-- No workspace engine, voice, approval queue or asset editor. -->
+    <!-- Shared research inputs are compiled from Shared/ in this standalone source edition. -->
+    <Compile Remove="Shared\**\*.cs"/>
+    <Compile Include="Shared\LocalMedia.cs;Shared\ResearchLibrary.cs;Shared\Topics.cs;Shared\DailyResearch.cs;Shared\DailyArt.cs" Link="Shared\%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="..\..\kit\resources\catalog.json" LogicalName="DesignAtlas.Reader.Resources.json"/>
+    <EmbeddedResource Include="..\..\kit\resources\patterns.json" LogicalName="DesignAtlas.Reader.Patterns.json"/>
+    <EmbeddedResource Include="..\..\examples\crossing\index.html" LogicalName="DesignAtlas.Reader.Crossing.html"/>
+    <EmbeddedResource Include="..\..\examples\crossing\print\index.html" LogicalName="DesignAtlas.Reader.Notice.html"/>
+    <EmbeddedResource Include="..\..\examples\bootstrap\index.html" LogicalName="DesignAtlas.Reader.Bootstrap.html"/>
+    <EmbeddedResource Include="..\..\examples\bootstrap\booking.html" LogicalName="DesignAtlas.Reader.Fare.html"/>
+    <EmbeddedResource Include="..\..\examples\florilegium\index.html" LogicalName="DesignAtlas.Reader.Exhibition.html"/>
+    <EmbeddedResource Include="..\..\examples\materials\edition.json" LogicalName="DesignAtlas.Reader.Materials.json"/>
+    <!-- Keep the reviewed set explicit. Adding an unrelated file must never enable a new script. -->
+    <SampleKey Include="lily;amaryllis;limodorum;rose;noto-serif-sc;noto-sans-sc;fraunces;space-grotesk;lucide;radix-colors;patternomaly;motion-animate;vue-multiselect"/>
+    <EmbeddedResource Include="@(SampleKey->'..\..\examples\materials\snippets\%(Identity).html')">
+      <LogicalName>DesignAtlas.Reader.Material.%(Filename).html</LogicalName>
+    </EmbeddedResource>
+    <None Include="..\..\examples\bootstrap\vendor\LICENSE-*.txt" Link="licenses/Bootstrap/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+    <None Include="..\..\examples\materials\vendor\**\LICENSE.txt" Link="licenses/Materials/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+    <None Include="..\..\examples\materials\sources.json" Link="licenses/Materials/sources.json" CopyToPublishDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

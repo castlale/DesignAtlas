@@ -1,0 +1,143 @@
+{
+  "packages": {
+    "fontsource-variable-fraunces": {
+      "name": "@fontsource-variable/fraunces",
+      "version": "6.0.2",
+      "license": "OFL-1.1",
+      "archive": "https://registry.npmjs.org/@fontsource-variable/fraunces/-/fraunces-6.0.2.tgz",
+      "integrity": "sha512-XPrCYBSld7FrpOBTETVF52TcdmHpbs0b69ICQTBhzjuGeNMEVECN1BKXeilAOpjdsMXPYdIxzzFq9/4ohxyI4w=="
+    },
+    "fontsource-variable-noto-sans-sc": {
+      "name": "@fontsource-variable/noto-sans-sc",
+      "version": "6.0.1",
+      "license": "OFL-1.1",
+      "archive": "https://registry.npmjs.org/@fontsource-variable/noto-sans-sc/-/noto-sans-sc-6.0.1.tgz",
+      "integrity": "sha512-r0MRzKz3oF4+Owc1/Pc5mI6H/gMBL/TW8qWmdqhiSPuXmS1F+t4lAz5VpuXD9y/F7BOvqAglnDIK8JY+KOrJlA=="
+    },
+    "fontsource-variable-noto-serif-sc": {
+      "name": "@fontsource-variable/noto-serif-sc",
+      "version": "6.0.1",
+      "license": "OFL-1.1",
+      "archive": "https://registry.npmjs.org/@fontsource-variable/noto-serif-sc/-/noto-serif-sc-6.0.1.tgz",
+      "integrity": "sha512-HkI14HPqsiU2QRLXsJH1jrRnKvaZT6XzWHJquGw6Rz0lIQ7b8L2P1txCBXal+1CWOb2jO3nQroYxSbXiH2OZQA=="
+    },
+    "fontsource-variable-space-grotesk": {
+      "name": "@fontsource-variable/space-grotesk",
+      "version": "6.0.1",
+      "license": "OFL-1.1",
+      "archive": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-6.0.1.tgz",
+      "integrity": "sha512-Ao3YgLXRRPgzwOa57VNGdGcLIoc/bIf8AGRt70Tz3+YoWTKUZAY1540aO3QkX5L5Yj345ze+1vh4AkQS8LimxA=="
+    },
+    "lucide-static": {
+      "name": "lucide-static",
+      "version": "0.468.0",
+      "license": "ISC",
+      "archive": "https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz",
+      "integrity": "sha512-JvpWui2umxRyEVMoETfMzb+qKqibV/sdoqJbKmW1JLdkuhXluJKoO6NqCbvCK/vAbUuH5bTEFD4T6uECsrNcnA=="
+    },
+    "motion": {
+      "name": "motion",
+      "version": "12.23.24",
+      "license": "MIT",
+      "archive": "https://registry.npmjs.org/motion/-/motion-12.23.24.tgz",
+      "integrity": "sha512-Rc5E7oe2YZ72N//S3QXGzbnXgqNrTESv8KKxABR20q2FLch9gHLo0JLyYo2hZ238bZ9Gx6cWhj9VO0IgwbMjCw=="
+    },
+    "patternomaly": {
+      "name": "patternomaly",
+      "version": "1.3.2",
+      "license": "MIT",
+      "archive": "https://registry.npmjs.org/patternomaly/-/patternomaly-1.3.2.tgz",
+      "integrity": "sha512-70UhA5+ZrnNgdfDBKXIGbMHpP+naTzfx9vPT4KwIdhtWWs0x6FWZRJQMXXhV2jcK0mxl28FA/2LPAKArNG058Q=="
+    },
+    "radix-ui-colors": {
+      "name": "@radix-ui/colors",
+      "version": "3.0.0",
+      "license": "MIT",
+      "archive": "https://registry.npmjs.org/@radix-ui/colors/-/colors-3.0.0.tgz",
+      "integrity": "sha512-FUOsGBkHrYJwCSEtWRCIfQbZG7q1e6DgxCIOe1SUQzDe/7rXXeA47s8yCn6fuTNQAj1Zq4oTFi9Yjp3wzElcxg=="
+    },
+    "vue": {
+      "name": "vue",
+      "version": "3.5.48",
+      "license": "MIT",
+      "archive": "https://registry.npmjs.org/vue/-/vue-3.5.48.tgz",
+      "integrity": "sha512-gKZNTRN5XnjUZsCxzP8FmJPh2CjeyQhigwnmCFugna0DrXhPFm6MQJvq2VBaE5sFcargITTOkpExdhUXzn6SOQ=="
+    },
+    "vueform-multiselect": {
+      "name": "@vueform/multiselect",
+      "version": "2.6.11",
+      "license": "MIT",
+      "archive": "https://registry.npmjs.org/@vueform/multiselect/-/multiselect-2.6.11.tgz",
+      "integrity": "sha512-iG4TGfqE3baftbSGF0PhoS+xZOCnV0ChkDo9rwhJ/Qi2YlCdb6tyQCjvyug3jnzncga8+d85kx0WvG7rDYFqiA=="
+    }
+  },
+  "art": {
+    "2020.164": {
+      "filename": "lily.jpg",
+      "label": "卷瓣百合",
+      "alt": "五朵垂下的红百合，下方附鳞茎与花部解剖图",
+      "title": "Lillium Pomponium (Turban Lily), plate 7 from Les Liliacées",
+      "artists": [
+        "De Gouy (French, 1670–1830)",
+        "Pierre-Joseph Redouté (French, 1759–1840)"
+      ],
+      "date": "1802–16",
+      "medium": "stipple engraving with hand coloring",
+      "credit": "Nancy F. and Joseph P. Keithley Collection Gift",
+      "url": "https://www.clevelandart.org/art/2020.164",
+      "image": "https://openaccess-cdn.clevelandart.org/2020.164/2020.164_web.jpg",
+      "rights": "CC0",
+      "sha256": "4d78bf2bceea13803344b7eb9deb960c2da41029abb3c8d1585291b0932c533b"
+    },
+    "1955.322": {
+      "filename": "amaryllis.jpg",
+      "label": "黄花与鳞茎",
+      "alt": "弯曲长叶间有一簇黄花，鳞茎下露出根须",
+      "title": "Les Liliacées:  Amaryllis Lutes",
+      "artists": [
+        "Henri Joseph Redouté (French, 1766–1853)"
+      ],
+      "date": "1802–1816",
+      "medium": "stipple and line engraving, with hand coloring",
+      "credit": "Gift of The Print Club of Cleveland in honor of Arnold M. Davis",
+      "url": "https://www.clevelandart.org/art/1955.322",
+      "image": "https://openaccess-cdn.clevelandart.org/1955.322/1955.322_web.jpg",
+      "rights": "CC0",
+      "sha256": "6441a482c989f2f6ad11f1e97582af26db96d2b66d9370625bb345b64c03b314"
+    },
+    "1955.326": {
+      "filename": "limodorum.jpg",
+      "label": "紫红花序",
+      "alt": "一片长叶与两枝紫红小花，根系向纸面下方展开",
+      "title": "Les Liliacées:  Limodorum purpureum",
+      "artists": [
+        "Pierre-Joseph Redouté (French, 1759–1840)"
+      ],
+      "date": "1802–16",
+      "medium": "stipple and line engraving, with hand coloring",
+      "credit": "Gift of The Print Club of Cleveland in honor of Arnold M. Davis",
+      "url": "https://www.clevelandart.org/art/1955.326",
+      "image": "https://openaccess-cdn.clevelandart.org/1955.326/1955.326_web.jpg",
+      "rights": "CC0",
+      "sha256": "a979cb68752a80e9f5daebd9e3e61842542f64e86a4900f0e749620dc5df891a"
+    },
+    "1943.138": {
+      "filename": "rose.jpg",
+      "label": "月季",
+      "alt": "一枝粉色月季与数枚花苞，右下附剖开的果实",
+      "title": "The Roses: China or Bengal Rose",
+      "artists": [
+        "Henri Joseph Redouté (French, 1766–1853)",
+        "Bessin (French)",
+        "Pierre-Joseph Redouté"
+      ],
+      "date": "1817–24",
+      "medium": "color stipple with watercolor added by hand",
+      "credit": "Gift of The Print Club of Cleveland, for the Donald Gray Memorial Collection",
+      "url": "https://www.clevelandart.org/art/1943.138",
+      "image": "https://openaccess-cdn.clevelandart.org/1943.138/1943.138_web.jpg",
+      "rights": "CC0",
+      "sha256": "bdafe29589478766206df01e64d7427042b3752ab031f543bcfc7df05d9813d1"
+    }
+  }
+}

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "lily",
+    "group": "图版",
+    "title": "卷瓣百合",
+    "titleEn": "Lillium Pomponium",
+    "art": "2020.164",
+    "name": "百合图版 · Cleveland 2020.164",
+    "use": "五朵花集中在上端，下端能看到鳞茎和花的分解图。先读红花，再展开全幅查细节。",
+    "avoid": "只截红花会抹去分解图与原纸边界。作研究图版时保留完整视图。",
+    "exercise": "切换局部与全幅，找出藏在叶片左边的鳞茎。",
+    "tags": [
+      "植物版画",
+      "百合",
+      "红花",
+      "标本",
+      "局部裁切",
+      "手工上色",
+      "图版"
+    ]
+  },
+  {
+    "id": "amaryllis",
+    "group": "图版",
+    "title": "黄花与鳞茎",
+    "titleEn": "Amaryllis Lutes",
+    "art": "1955.322",
+    "name": "黄花图版 · Cleveland 1955.322",
+    "use": "长叶向两侧弯曲，黄色花苞藏在下半部。比较首屏构图和原作中花苞的位置。",
+    "avoid": "依照纸张几何中心盲裁，会挤掉左右舒展的叶尖。",
+    "exercise": "看过局部后返回全幅，确认最上面的叶尖伸向哪边。",
+    "tags": [
+      "植物版画",
+      "黄花",
+      "负空间",
+      "长叶",
+      "鳞茎",
+      "图版"
+    ]
+  },
+  {
+    "id": "limodorum",
+    "group": "图版",
+    "title": "紫红花序",
+    "titleEn": "Limodorum purpureum",
+    "art": "1955.326",
+    "name": "花序图版 · Cleveland 1955.326",
+    "use": "两枝花序被长叶隔开。标题沿叶片方向排时，观察两组花还能否同时读到。",
+    "avoid": "长叶并非画面中唯一的视觉重点。放文字前先核对花枝和根须。",
+    "exercise": "从全幅切到细节，比较大叶片两侧的花序。",
+    "tags": [
+      "植物版画",
+      "花序",
+      "构图",
+      "叶片",
+      "图版",
+      "手工上色"
+    ]
+  },
+  {
+    "id": "rose",
+    "group": "图版",
+    "title": "月季",
+    "titleEn": "China or Bengal Rose",
+    "art": "1943.138",
+    "name": "月季图版 · Cleveland 1943.138",
+    "use": "花、苞、叶与果实共处一张纸。可用作标注与细节视图的参照。",
+    "avoid": "纸色不是透明底。深色界面直接改变混合模式时，须复查粉色花瓣。",
+    "exercise": "从盛开的花回到全幅，找出右下角剖开的果实。",
+    "tags": [
+      "植物版画",
+      "蔷薇",
+      "月季",
+      "花苞",
+      "构图",
+      "图版"
+    ]
+  },
+  {
+    "id": "noto-serif-sc",
+    "group": "字体",
+    "title": "中文宋体",
+    "titleEn": "Noto Serif SC",
+    "packages": [
+      "noto-serif-sc"
+    ],
+    "existing": "noto-serif-sc",
+    "use": "把展名放大，比较横竖笔画和字面内留白，再缩到图注大小。",
+    "avoid": "试样使用改名的有限字集。实际项目需按正文补全字形，复核细笔画与小字号。",
+    "exercise": "切换横题与竖题，比较相同文字在不同字重下的阅读节奏。",
+    "url": "https://fontsource.org/fonts/noto-serif-sc"
+  },
+  {
+    "id": "noto-sans-sc",
+    "group": "字体",
+    "title": "中文黑体",
+    "titleEn": "Noto Sans SC",
+    "packages": [
+      "noto-sans-sc"
+    ],
+    "existing": "noto-sans-sc",
+    "use": "读一条状态提示，观察字重和行宽是否足以区分展名、时间和余位。",
+    "avoid": "试样使用改名的有限字集。长段落和真实输入法显示须另验。",
+    "exercise": "缩小文字并改变字重，检查笔画密集的「展览」是否仍可辨。",
+    "url": "https://fontsource.org/fonts/noto-sans-sc"
+  },
+  {
+    "id": "fraunces",
+    "group": "字体",
+    "title": "柔和衬线",
+    "titleEn": "Fraunces",
+    "packages": [
+      "fraunces"
+    ],
+    "name": "Fraunces · 拉丁可变字体",
+    "use": "用拉丁衬线排植物图谱的英文副题，比较正斜体的轮廓与日期。",
+    "avoid": "这里只提供拉丁字形。先用实际中英文核对基线与字号比例。",
+    "exercise": "打开斜体，比较日期与拉丁名是否仍适合共用字重。",
+    "url": "https://fontsource.org/fonts/fraunces",
+    "terms": "https://openfontlicense.org/open-font-license-official-text/",
+    "tags": [
+      "英文字体",
+      "衬线",
+      "斜体",
+      "拉丁文",
+      "日期",
+      "可变字重"
+    ]
+  },
+  {
+    "id": "space-grotesk",
+    "group": "字体",
+    "title": "几何无衬线",
+    "titleEn": "Space Grotesk",
+    "packages": [
+      "space-grotesk"
+    ],
+    "name": "Space Grotesk · 拉丁可变字体",
+    "use": "把场次、时间与编号排列在一起，调整字号和字重，核对时间数字的相对宽度。",
+    "avoid": "只含拉丁子集。数值需要纵向比较时，还要检查目标字体的等宽数字特性。",
+    "exercise": "切换到时间与数字，比较最轻和最重两端。",
+    "url": "https://fontsource.org/fonts/space-grotesk",
+    "terms": "https://openfontlicense.org/open-font-license-official-text/",
+    "tags": [
+      "英文字体",
+      "无衬线",
+      "几何字体",
+      "日期",
+      "数字",
+      "可变字重"
+    ]
+  },
+  {
+    "id": "lucide",
+    "group": "界面材料",
+    "title": "线性图标",
+    "titleEn": "Lucide",
+    "packages": [
+      "lucide-static"
+    ],
+    "existing": "lucide",
+    "use": "在相同的工具栏尺寸下比较 56 枚图标。选中一枚可以直接取 SVG。",
+    "avoid": "描边加粗会压缩小尺寸内的空隙。图标含义有歧义时保留动作名称。",
+    "exercise": "找出心仪的图标，把尺寸改成 16 像素，再改变线宽。",
+    "url": "https://lucide.dev/icons/"
+  },
+  {
+    "id": "radix-colors",
+    "group": "界面材料",
+    "title": "明暗色阶",
+    "titleEn": "Radix Colors",
+    "packages": [
+      "radix-ui-colors"
+    ],
+    "existing": "radix-colors",
+    "use": "比较 31 组十二级色阶。选择文字色，放在同色系第 1 级底色上看实际对比。",
+    "avoid": "数值仅针对当前 sRGB 实色与底色。透明、渐变或图片背景需要重新量。",
+    "exercise": "切换深浅底色，比较第 8 级和第 12 级的文字对比。",
+    "url": "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale"
+  },
+  {
+    "id": "patternomaly",
+    "group": "界面材料",
+    "title": "填充纹理",
+    "titleEn": "Patternomaly",
+    "packages": [
+      "patternomaly"
+    ],
+    "name": "Patternomaly · 可重复纹理",
+    "use": "用图案给票面边缘或图表分类。21 种纹理都能调整间距，再取 CSS 背景。",
+    "avoid": "细密图案压在小字背后会影响识别。优先放在边带或大面积图形中。",
+    "exercise": "在相同尺寸下比较斜线和点阵，再把间距缩到最小。",
+    "url": "https://github.com/ashiguruma/patternomaly",
+    "terms": "https://github.com/ashiguruma/patternomaly/blob/master/LICENSE",
+    "tags": [
+      "纹理",
+      "图案",
+      "材质",
+      "图表",
+      "填充",
+      "平铺",
+      "色盲",
+      "灰度"
+    ]
+  },
+  {
+    "id": "motion-animate",
+    "group": "界面材料",
+    "title": "可中断过渡",
+    "titleEn": "Motion",
+    "packages": [
+      "motion"
+    ],
+    "name": "Motion animate · 原生网页过渡",
+    "use": "在单页上展开和收起图注。连按时从当前位置接续，减弱动态效果时直接到达目标状态。",
+    "avoid": "动画只帮助维持对象关系。不能让读者等它放完才能继续操作。",
+    "exercise": "将时间调长，迅速展开再收起，然后开启减弱动态效果重试。",
+    "url": "https://motion.dev/docs/animate",
+    "terms": "https://github.com/motiondivision/motion/blob/main/LICENSE.md",
+    "tags": [
+      "动效",
+      "转场",
+      "中断",
+      "状态反馈",
+      "减弱动态效果",
+      "动画",
+      "原生网页"
+    ]
+  },
+  {
+    "id": "vue-multiselect",
+    "group": "界面材料",
+    "title": "检索与多选",
+    "titleEn": "Vueform Multiselect",
+    "packages": [
+      "vue",
+      "vueform-multiselect"
+    ],
+    "name": "Vueform Multiselect · Vue 3 检索多选",
+    "use": "从多场活动中查询并选入最多两个主题。搜索结果为空时，之前的选择保留。",
+    "avoid": "仅有少数且需要逐项对比的候选时，优先用直接可见的复选框。",
+    "exercise": "搜索「花」，选择两个主题。清除一个后，再搜索「图版」。",
+    "url": "https://github.com/vueform/multiselect",
+    "terms": "https://github.com/vueform/multiselect/blob/main/LICENSE.md",
+    "tags": [
+      "Vue",
+      "多选",
+      "选择器",
+      "搜索",
+      "标签",
+      "上限",
+      "下拉框"
+    ]
+  }
+]

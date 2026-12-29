@@ -1,0 +1,17 @@
+<div class="mb-3" style="min-height:4.5rem" aria-live="polite">
+  <div id="qy-loading" class="placeholder-glow">
+    <span class="visually-hidden">正在获取船期</span>
+    <span class="placeholder col-7" aria-hidden="true"></span><br>
+    <span class="placeholder col-5" aria-hidden="true"></span>
+  </div>
+  <div id="qy-loaded" hidden><strong>16:40 北堤 → 白鹭湾</strong><br>1 号泊位 · 余 12 位</div>
+</div>
+<button class="btn btn-outline-primary" type="button" id="qy-fill">显示船期</button>
+<script>
+document.querySelector('#qy-fill').onclick = e => {
+  const ready = document.querySelector('#qy-loaded');
+  ready.hidden = !ready.hidden;
+  document.querySelector('#qy-loading').hidden = !ready.hidden;
+  e.currentTarget.textContent = ready.hidden ? '显示船期' : '查看占位';
+};
+</script>

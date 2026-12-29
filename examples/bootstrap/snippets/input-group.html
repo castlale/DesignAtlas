@@ -1,0 +1,15 @@
+<label class="form-label" for="qy-hours">行李寄存时长</label>
+<div class="input-group">
+  <input id="qy-hours" type="number" required min="1" max="12" value="2" class="form-control"
+    aria-describedby="qy-unit qy-rate">
+  <span class="input-group-text" id="qy-unit">小时</span>
+</div>
+<div class="form-text" id="qy-rate">每小时 3 元，按整小时计，可寄存 1 至 12 小时。</div>
+<output class="fw-semibold mt-2" id="qy-cost" for="qy-hours">合计 6 元</output>
+<script>
+document.querySelector('#qy-hours').oninput = e => {
+  const field = e.currentTarget;
+  document.querySelector('#qy-cost').value = field.validity.valid
+    ? '合计 ' + field.valueAsNumber * 3 + ' 元' : '请输入 1 至 12 之间的整数';
+};
+</script>

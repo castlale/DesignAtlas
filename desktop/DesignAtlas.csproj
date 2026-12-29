@@ -10,6 +10,7 @@
     <Version>0.4.0</Version>
     <ApplicationIcon>assets\DesignAtlas.ico</ApplicationIcon>
     <Product>Design Atlas</Product>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Reader\**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16"/>

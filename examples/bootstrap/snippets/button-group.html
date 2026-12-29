@@ -1,0 +1,14 @@
+<div class="btn-group" id="qy-shifts" role="group" aria-label="查看时段">
+  <input id="qy-am" type="radio" class="btn-check" name="qy-shift" value="07:30　08:40" checked>
+  <label class="btn btn-outline-primary" for="qy-am">早班</label>
+  <input id="qy-noon" type="radio" class="btn-check" name="qy-shift" value="11:00　12:10">
+  <label class="btn btn-outline-primary" for="qy-noon">午班</label>
+  <input id="qy-pm" type="radio" class="btn-check" name="qy-shift" value="17:40　18:20">
+  <label class="btn btn-outline-primary" for="qy-pm">晚班</label>
+</div>
+<output class="d-block mt-3" id="qy-shift-times" for="qy-am qy-noon qy-pm">07:30　08:40</output>
+<script>
+document.querySelector('#qy-shifts').onchange = e => {
+  document.querySelector('#qy-shift-times').value = e.target.value;
+};
+</script>

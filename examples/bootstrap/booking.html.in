@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>单程票价试算 · 青屿轮渡</title>
+{{VENDOR}}
+<style>
+:root{--pine:#0a5551;--ink:#123737;--muted:#48635f;--paper:#f8f8f1;--line:#c8d3ca;--ember:#ae3e1c}
+body{color:var(--ink);background:var(--paper);font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;line-height:1.55}
+main,.bar{width:min(1100px,88%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,header strong,.account>div,.sum,.dock,.ticketcap{display:flex;align-items:center;justify-content:space-between}
+.bar{min-height:70px;gap:12px}
+header strong{font-size:20px;gap:.64rem;white-space:nowrap}
+header span{font-size:14px;color:var(--muted);text-align:right}
+header svg{width:31px;height:31px;fill:var(--pine)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:start;gap:min(10vw,112px);padding-block:clamp(30px,6vh,68px)}
+h1{font-size:clamp(2rem,3.36vw,3rem);font-weight:650;letter-spacing:-.035em;margin:0 0 12px;font-family:Georgia,"Noto Serif SC","Songti SC",serif}
+.intro{color:var(--muted);margin:0 0 26px}
+.step{border-top:1px solid var(--line);display:grid;grid-template-columns:46px minmax(0,1fr);padding:22px 0 24px}
+.step>span,.ticketcap span{font:600 14px/1.7 Consolas,monospace;color:var(--ember);letter-spacing:.06em}
+legend,.form-label{font-size:17px!important;font-weight:650;margin:0 0 12px;float:none}
+output{font-size:14px;color:var(--muted)}
+.form-check-input:checked{background-color:var(--pine);border-color:var(--pine)}
+.form-check-input,.form-select{border:1px solid #7e9994;box-shadow:none}
+.form-check-input,.form-check-label,select{cursor:pointer}
+.form-check-input{margin-top:.28em}
+.form-check{min-height:28px}
+.form-select{max-width:320px;border-radius:4px;padding-block:10px;color:var(--ink)}
+:focus-visible{outline:3px solid #095e96!important;outline-offset:3px}
+#qy-extra-cost,#qy-zone,#qy-price{margin-top:8px!important;border:none!important;padding:0!important;font-weight:400!important}
+.summary{position:sticky;top:28px;margin:6px 0}
+#bill{background:#fff;box-shadow:0 10px 30px #172e2f0d}
+.ticketcap{background:var(--pine);color:white;padding:14px 7%;column-gap:12px}
+.ticketcap h2{font-size:18px;font-weight:600;margin:0}
+.ticketcap span{font-size:13px;color:#fff2c8}
+.scene{position:relative;background:#faf0d9;overflow:hidden;min-height:160px;isolation:isolate;padding:23px 7% 0}
+.scene p{margin:0;font-size:15px;color:var(--muted)}
+.scene strong{font-size:30px;font-family:Georgia,"Noto Serif SC","Songti SC",serif}
+.harbour{position:absolute;width:min(92%,358px);height:auto;bottom:0;right:0;z-index:-1;mask-image:linear-gradient(105deg,transparent 3%,#000 50%)}
+.account{padding:22px 7% 18px}
+.account>div{padding:8px 0;align-items:baseline;gap:12px}
+.account b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#seatline{font-size:14px;color:var(--muted)}
+.sum{position:relative;border-top:2px dashed var(--line);padding:19px 7%;font-weight:650}
+.sum::before,.sum::after{content:"";position:absolute;top:-11px;left:-10px;background:var(--paper);height:20px;width:20px;border-radius:50%}
+.sum::after{left:auto;right:-10px}
+#total{font:600 36px/1.3 "Segoe UI",sans-serif;color:var(--pine);font-variant-numeric:tabular-nums}
+.reset{display:block;margin:16px auto 0;color:var(--pine);border:none;border-bottom:1px solid;padding:6px 1px;background:none;font-weight:600}
+.reset:hover{color:var(--ember)}
+.dock{display:none}
+@media(max-width:860px){
+  main{gap:38px;width:90%}
+}
+@media(max-width:740px){
+  html{scroll-padding-bottom:90px}
+  .bar,main{width:min(90%,510px)}
+  .bar{min-height:60px}
+  header strong{font-size:17px;gap:6px}header span{font-size:13px}
+  main{display:block;padding-bottom:105px}.step{grid-template-columns:36px 1fr;padding-block:17px}.intro{font-size:15px;margin-bottom:22px}
+  .summary{position:static;margin-top:16px}
+  .dock{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--pine);color:#fff;padding:13px 5% calc(13px + env(safe-area-inset-bottom));z-index:2}
+  .dock a{color:#fff;font-size:15px;text-underline-offset:5px}
+  .dock strong{font-size:22px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:400px){
+  .scene strong{font-size:25px}.harbour{width:99%}.scene{min-height:151px;padding-top:15px}
+  header span{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1h4v5h7v7l5 2-4 9-10-4-10 4-4-9 5-2V6h7zM10 9v3l6-2 6 2V9zM1 27q4 3 8 0t8 0 8 0l6-1v3l-6 1q-4 3-8 0t-8 0-8 0z"/></svg>青屿轮渡</strong>
+  <span>虚构航线　仅供试算</span>
+</div></header>
+<main>
+  <form id="fare" autocomplete="off" tabindex="-1">
+    <h1>单程票价试算</h1>
+    <p class="intro">先选一张船票。甲板和客舱同价，托运费另计。</p>
+    <section class="step"><span aria-hidden="true">01</span><div>
+{{SELECT}}
+    </div></section>
+    <section class="step"><span aria-hidden="true">02</span><div>
+{{RADIO}}
+    </div></section>
+    <section class="step"><span aria-hidden="true">03</span><div>
+{{CHECKBOX}}
+    </div></section>
+  </form>
+  <div class="summary">
+    <section id="bill" aria-labelledby="bill-title" tabindex="-1">
+      <div class="ticketcap"><h2 id="bill-title">费用明细</h2><span>QY · 016</span></div>
+      <div class="scene"><p>青屿线　单程</p><strong>北岸 → 青屿</strong>{{ART}}</div>
+      <div class="account">
+        <div><span id="fare-name">成人票</span><b id="base">¥ 24</b></div>
+        <div id="seatline"><span id="area">甲板</span><span>已含座位</span></div>
+        <div><span>行李寄存</span><b id="storage">—</b></div>
+        <div><span>单车托运</span><b id="cycle">—</b></div>
+      </div>
+      <div class="sum"><span>合计</span><output id="total" aria-label="合计" aria-live="polite" for="qy-type qy-storage qy-cycle">¥ 24</output></div>
+    </section>
+    <button type="reset" form="fare" class="reset">重新选择</button>
+  </div>
+</main>
+<div class="dock"><span>合计　<strong id="compact">¥ 24</strong></span><a href="#bill">看明细 ↓</a></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  function calculate() {
+    const option = $('qy-type').selectedOptions[0];
+    const fare = {adult:24,child:12,family:36}[option.value];
+    const storage = $('qy-storage').checked ? Number($('qy-storage').value) : 0;
+    const cycle = $('qy-cycle').checked ? Number($('qy-cycle').value) : 0;
+    $('fare-name').textContent = option.textContent;
+    $('area').textContent = $('qy-class').querySelector('input:checked').value;
+    $('base').textContent = '¥ ' + fare;
+    $('storage').textContent = storage ? '¥ ' + storage : '—';
+    $('cycle').textContent = cycle ? '¥ ' + cycle : '—';
+    $('compact').textContent = $('total').value = '¥ ' + (fare + storage + cycle);
+  }
+  function sync() {
+    for (const id of ['qy-type','qy-class','qy-extras']) {
+      const target = id === 'qy-class' ? $(id).querySelector(':checked') : $(id);
+      target.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  }
+  $('fare').addEventListener('change',calculate);
+  // The reset event fires before the browser restores the form controls.
+  $('fare').addEventListener('reset',() => requestAnimationFrame(() => {
+    sync();
+    $('qy-type').focus();
+  }));
+  window.addEventListener('pageshow',sync);
+  const jump = document.querySelector('.dock a');
+  new IntersectionObserver(([entry]) => {
+    const atBill = entry.isIntersecting;
+    jump.href = atBill ? '#fare' : '#bill';
+    jump.textContent = atBill ? '回到选择 ↑' : '看明细 ↓';
+  }, { rootMargin:'0px 0px -76px 0px',threshold:0.9 }).observe($('total'));
+  calculate();
+})();
+</script>
+</body>
+</html>

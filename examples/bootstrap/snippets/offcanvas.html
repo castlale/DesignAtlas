@@ -1,0 +1,34 @@
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas"
+  data-bs-target="#qy-filter" aria-controls="qy-filter">筛选班次</button>
+<p class="mt-3 mb-0" id="qy-ships" aria-live="polite">16:40 已满　17:00 余 9 位</p>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="qy-filter" aria-labelledby="qy-filter-title">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title h5" id="qy-filter-title">筛选北堤班次</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="取消筛选"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="form-check mb-4">
+      <input type="checkbox" id="qy-free" class="form-check-input">
+      <label class="form-check-label" for="qy-free">只看有余位</label>
+    </div>
+    <button class="btn btn-primary" id="qy-apply" type="button" data-bs-dismiss="offcanvas">应用</button>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.querySelector('#qy-free');
+  let saved = false;
+  const panel = document.querySelector('#qy-filter');
+  panel.addEventListener('show.bs.offcanvas', () => box.checked = saved);
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey && e.target.id === 'qy-apply') {
+      e.preventDefault();
+      panel.querySelector('.btn-close').focus();
+    }
+  });
+  document.querySelector('#qy-apply').onclick = () => {
+    saved = box.checked;
+    document.querySelector('#qy-ships').textContent = saved ? '17:00 余 9 位' : '16:40 已满　17:00 余 9 位';
+  };
+})();
+</script>

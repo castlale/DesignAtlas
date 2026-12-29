@@ -1,0 +1,13 @@
+<label class="form-label" for="qy-type">单程票种</label>
+<select class="form-select" id="qy-type">
+  <option value="adult">成人票</option>
+  <option value="child">儿童票</option>
+  <option value="family">亲子票</option>
+</select>
+<output id="qy-price" for="qy-type" class="mt-3 fw-semibold">¥ 24 · 1 名成人</output>
+<script>
+document.querySelector('#qy-type').onchange = e => {
+  const fares = { adult:'¥ 24 · 1 名成人', child:'¥ 12 · 1 名儿童', family:'¥ 36 · 1 大 1 小' };
+  document.querySelector('#qy-price').value = fares[e.currentTarget.value];
+};
+</script>

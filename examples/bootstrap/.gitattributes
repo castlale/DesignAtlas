@@ -1,0 +1,5 @@
+vendor/* -text
+index.html text eol=lf
+booking.html text eol=lf
+*.html.in text eol=lf
+snippets/*.html text eol=lf

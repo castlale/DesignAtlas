@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>设计材料 · 植物图谱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#182e2e;font:15px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{display:grid;grid-template-columns:clamp(236px,23vw,335px) minmax(0,1fr);max-width:1760px;margin:auto}
+nav,iframe{height:100vh;height:100dvh}
+nav{background:#edf0e8;border-right:1px solid #c5cfca;padding:27px 15px 16px;overflow:auto}
+h1{font:650 25px/1.5 Georgia,"Songti SC",serif;margin:7px 13px}
+p{color:#4c635b;margin:4px 13px 17px}
+small,h2,span{font:600 13px/1.4 Consolas,"Microsoft YaHei UI",monospace}
+small,h2{margin:14px;letter-spacing:.04em;color:#92402b}
+h2{margin:19px 11px 7px}
+a{display:flex;color:inherit;text-decoration:none;padding:9px 11px;align-items:center;gap:18px;line-height:1.42}
+a span{min-width:1.4em}
+a:hover{background:#dedfd3}
+a[aria-current=true]{background:#07584f;color:white;font-weight:600}
+a:focus-visible,select:focus-visible{outline:3px solid #025aba;outline-offset:1px}
+iframe{border:0;width:100%;display:block}
+#mobile{display:none}
+@media(max-width:820px){
+ main{display:block}nav{height:60px;overflow:visible;padding:10px 16px;border-bottom:1px solid #c5cfca;border-right:none}
+ nav>*:not(#mobile){display:none}#mobile{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ label{white-space:nowrap;font-weight:600}select{font:inherit;padding:5px 9px;background:#faf9f4;color:#15312b;min-width:0;max-width:70%;border:1px solid #81948b;height:39px}
+ iframe{height:calc(100vh - 60px);height:calc(100dvh - 60px)}
+}
+</style>
+</head>
+<body>
+<main>
+ <nav aria-label="设计材料">
+  <small>DESIGN ATLAS　/　01</small>
+  <h1>设计材料</h1>
+  <p>植物图谱 · 13 份离线试样</p>
+  {{CATEGORIES}}
+  <div id="mobile"><label for="jump">设计材料</label><select id="jump">{{OPTIONS}}</select></div>
+ </nav>
+ <iframe id="sheet" title="设计材料试样"></iframe>
+</main>
+<script>
+ const links=[...document.querySelectorAll('nav a')];
+ const jump=document.querySelector('#jump');
+ function show(){
+   const active=links.find(a=>a.hash===location.hash)||links[0];
+   for(const a of links)a.setAttribute('aria-current',String(a===active));
+   jump.value=active.hash.slice(1);
+   // Switching an existing frame's src adds a second history item for the same choice.
+   const frame=document.createElement('iframe');
+   frame.id='sheet';frame.title=active.textContent.trim();document.title=frame.title+' · 设计材料';
+   frame.src='snippets/'+jump.value+'.html';
+   document.querySelector('iframe').replaceWith(frame);
+   if(active.offsetHeight)active.scrollIntoView({block:'nearest'});
+ }
+ jump.onchange=()=>location.hash=jump.value;
+ addEventListener('hashchange',show);
+ show();
+</script>
+</body></html>

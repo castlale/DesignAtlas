@@ -1,0 +1,23 @@
+<button id="qy-lookup" class="btn btn-primary" type="button">
+  <span class="spinner-border spinner-border-sm me-1" aria-hidden="true" hidden></span>
+  <span>查询余位</span>
+</button>
+<p id="qy-result" role="status" class="mt-3 mb-0">17:00 · 2 号泊位</p>
+<script>
+(() => {
+  const go = document.querySelector('#qy-lookup');
+  const result = document.querySelector('#qy-result');
+  go.onclick = () => {
+    go.disabled = true;
+    go.firstElementChild.hidden = false;
+    go.lastElementChild.textContent = '查询中';
+    result.textContent = '正在查询 17:00 班次…';
+    setTimeout(() => {
+      go.disabled = false;
+      go.firstElementChild.hidden = true;
+      go.lastElementChild.textContent = '再次查询';
+      result.textContent = '17:00 · 2 号泊位 · 余 9 位';
+    },1200);
+  };
+})();
+</script>

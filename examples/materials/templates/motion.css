@@ -1,0 +1,14 @@
+
+.pair{display:grid;grid-template-columns:34% minmax(0,1fr);gap:clamp(16px,3vw,34px);margin:20px 0}
+.pair figure{margin:0;display:flex;flex-direction:column}
+.pair img{display:block;flex:1 1 0;height:0;min-height:200px;width:100%;object-fit:contain;background:#e9e7de}
+.pair figcaption{font-size:12px;color:var(--quiet);margin-top:5px;text-align:center}
+.pair #demo{margin:0}.pair .motion{padding:20px 14px;min-height:240px}
+.pair .bar{gap:8px 16px}.pair .note{box-shadow:none}
+@media(max-height:630px){
+  .mast{height:36px} h1{font-size:29px;margin:10px 0 3px} h1 small{display:inline;margin-left:9px}
+  .leadtext{font-size:14px}.pair{margin:10px 0}
+  .pair .motion{min-height:196px;padding:10px;gap:9px}.pair .note{padding:10px;font-size:14px}
+  .pair .note b{font-size:18px}.pair .bar{padding:8px 0 3px}
+}
+@media(max-width:520px){.pair{grid-template-columns:1fr}.pair img{height:240px}}

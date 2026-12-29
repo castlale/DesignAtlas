@@ -1,0 +1,22 @@
+<p class="fs-5 fw-semibold" aria-live="polite">航线消息
+  <span id="qy-unread" class="badge rounded-pill text-bg-primary">3</span>
+  <span class="visually-hidden">条未读</span>
+</p>
+<div class="d-flex flex-wrap gap-2">
+  <button class="btn btn-outline-primary btn-sm" type="button" id="qy-read">读一条</button>
+  <button class="btn btn-outline-secondary btn-sm" type="button" id="qy-all">全部已读</button>
+</div>
+<script>
+(() => {
+  const count = document.querySelector('#qy-unread');
+  const one = document.querySelector('#qy-read');
+  const all = document.querySelector('#qy-all');
+  function render(n) {
+    count.textContent = n;
+    one.disabled = all.disabled = n === 0;
+    if (!n) count.classList.replace('text-bg-primary','text-bg-secondary');
+  }
+  one.onclick = () => render(Number(count.textContent)-1);
+  all.onclick = () => render(0);
+})();
+</script>

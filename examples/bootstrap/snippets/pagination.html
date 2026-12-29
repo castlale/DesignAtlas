@@ -1,0 +1,29 @@
+<p class="h5 mb-3" id="qy-times" aria-live="polite">16:40　17:00</p>
+<nav aria-label="出发时间分页">
+  <ul class="pagination pagination-sm mb-0" id="qy-pager">
+    <li class="page-item"><button class="page-link" type="button" disabled>上一页</button></li>
+    <li class="page-item"><button class="page-link active" type="button" aria-current="page">1</button></li>
+    <li class="page-item"><button class="page-link" type="button">2</button></li>
+    <li class="page-item"><button class="page-link" type="button">3</button></li>
+    <li class="page-item"><button class="page-link" type="button">下一页</button></li>
+  </ul>
+</nav>
+<script>
+(() => {
+  const pages = ['16:40　17:00','17:20　17:40','18:00　18:20'];
+  const keys = [...document.querySelectorAll('#qy-pager button')];
+  let page = 1;
+  keys.forEach((key,i) => key.onclick = () => {
+    page = i===0 ? page-1 : i===4 ? page+1 : i;
+    keys[0].disabled = page===1;
+    keys[4].disabled = page===3;
+    keys.forEach((k,n) => {
+      k.classList.toggle('active', n===page);
+      if (n===page) k.setAttribute('aria-current','page');
+      else k.removeAttribute('aria-current');
+    });
+    document.querySelector('#qy-times').textContent = pages[page-1];
+    if (key.disabled) keys[page].focus();
+  });
+})();
+</script>

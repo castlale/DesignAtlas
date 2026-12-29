@@ -3,6 +3,8 @@
 **/__pycache__/
 desktop/bin/
 desktop/obj/
+desktop/Reader/bin/
+desktop/Reader/obj/
 .agent-memory/
 .agent-teams/
 .vs/

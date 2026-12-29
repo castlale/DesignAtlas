@@ -1,0 +1,12 @@
+<div class="d-flex gap-3 align-items-center flex-wrap">
+  <button type="button" class="btn btn-outline-primary" id="qy-notify" data-bs-toggle="button"
+    aria-pressed="false" aria-describedby="qy-reminder">到站提醒</button>
+  <span id="qy-reminder" role="status">已关闭</span>
+</div>
+<p class="small text-body-secondary mb-0 mt-2">仅演示按钮状态，不发送通知。</p>
+<script>
+document.querySelector('#qy-notify').addEventListener('click', e => {
+  document.querySelector('#qy-reminder').textContent =
+    e.currentTarget.classList.contains('active') ? '已开启 · 提前 5 分钟' : '已关闭';
+});
+</script>

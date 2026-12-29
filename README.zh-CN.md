@@ -8,6 +8,12 @@ Design Atlas 是一套让人与 AI 一起研究设计、做出选择、积累审
 
 [从一场虚构的听音会走完整个流程](examples/listening-room/README.md) · [按设计问题找作品](docs/atlas.md) · [拿一份空白项目模板](kit/README.md)
 
+## Windows 阅读版 0.7.0
+
+[从源码构建阅读版](desktop/Reader/README.md)，在同一扇窗口读专题和研究、浏览 Eagle 素材、试用案例。设计评审留在会话。旧工作台与数据分开保留。
+
+没有本机资料也可以试用[三种展览版式](examples/florilegium/README.md)、[36 个 Bootstrap 组件和用法](examples/bootstrap/README.md)、[13 个设计材料样本](examples/materials/README.md)和[轮渡班次](examples/crossing/README.md)。下载后直接打开各例的 HTML 即可。第三方许可随各自的示例保留。
+
 ## 怎么用这套系统
 
 | 当你想…… | 从这里开始 |
@@ -23,7 +29,7 @@ Design Atlas 是一套让人与 AI 一起研究设计、做出选择、积累审
 
 **完整系统**　[下载仓库](https://github.com/castlale/DesignAtlas/archive/refs/heads/main.zip)，解压后从 [DESIGN.md](DESIGN.md) 或[项目工具包](kit/README.md)开始。双击 [swiss.html](swiss.html) 翻阅海报，或在 [memphis.html](memphis.html) 里拿走 Super 的轮子、转动 Tahiti 的灯头。GitHub 代码预览不运行交互，查看外部原图需要联网。
 
-**桌面工作台 0.4.0**　[从源码构建](desktop/README.md#构建和测试)。默认在聊天连续修改，需要并排比较、局部批注或集中看稿时再用[选稿](desktop/README.md#在软件里选稿)。[PPT 适配器](integrations/ppt-master/README.md)支持整份定稿和页内定位。
+**旧工作台 0.4.0**　[从源码构建](desktop/README.md#构建和测试)。默认在聊天连续修改，需要并排比较、局部批注或集中看稿时再用[选稿](desktop/README.md#在软件里选稿)。[PPT 适配器](integrations/ppt-master/README.md)支持整份定稿和页内定位。
 
 **历史安装包**　[下载 Windows x64 版 0.3.6](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6)，安装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，完整解压并运行 ~DesignAtlas.exe~。首次为空白画布，可自行导入图片。配置本机资料后再使用图谱、复盘、审美和选稿。详见[运行与构建](desktop/README.md)。
 

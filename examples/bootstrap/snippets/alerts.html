@@ -1,0 +1,31 @@
+<div id="qy-notices">
+  <div class="alert alert-warning alert-dismissible" role="alert">
+    <strong>16:40 班次停航</strong>
+    <p class="mt-1 mb-0">下一班 17:00 从 2 号泊位出发。持原票请先向站务确认。</p>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭停航通知"></button>
+  </div>
+</div>
+<div class="d-flex gap-2 align-items-center justify-content-between flex-wrap">
+  <span>16:40　已停航</span>
+  <button class="btn btn-outline-secondary btn-sm" id="qy-replay" type="button" disabled>重新展示</button>
+</div>
+<script>
+(() => {
+  const holder = document.querySelector('#qy-notices');
+  const copy = holder.firstElementChild.cloneNode(true);
+  const replay = document.querySelector('#qy-replay');
+  function bind() {
+    holder.firstElementChild.addEventListener('closed.bs.alert', () => {
+      replay.disabled = false;
+      replay.focus();
+    },{once:true});
+  }
+  bind();
+  replay.onclick = () => {
+    holder.append(copy.cloneNode(true));
+    bind();
+    holder.querySelector('button').focus();
+    replay.disabled = true;
+  };
+})();
+</script>

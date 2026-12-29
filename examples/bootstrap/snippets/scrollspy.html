@@ -1,0 +1,23 @@
+<nav class="nav nav-pills gap-1 mb-3" id="qy-guide" aria-label="乘船指南章节">
+  <a class="nav-link px-2" href="#qy-arrive">抵达</a>
+  <a class="nav-link px-2" href="#qy-collect">办票</a>
+  <a class="nav-link px-2" href="#qy-board">登船</a>
+</nav>
+<div class="overflow-auto border-start ps-3 pe-2" id="qy-sections" style="height: 9rem"
+  role="region" aria-label="乘船指南正文" tabindex="0">
+  <section id="qy-arrive" style="min-height: 9rem">
+    <h3 class="h5">抵达北堤</h3>沿滨海路向东，经过白色钟楼，从西门进入候船厅。
+  </section>
+  <section id="qy-collect" style="min-height: 9rem">
+    <h3 class="h5">办票与托运</h3>进门右转有自助取票机。托运台在候船厅东侧。
+  </section>
+  <section id="qy-board" style="min-height: 9rem">
+    <h3 class="h5">登船</h3>核对票面泊位，再沿地面标线到对应的检票口。
+  </section>
+</div>
+<script>
+(() => {
+  const text = document.querySelector('#qy-sections');
+  new bootstrap.ScrollSpy(text,{target:'#qy-guide', rootMargin:'0px 0px -35%', smoothScroll:true});
+})();
+</script>

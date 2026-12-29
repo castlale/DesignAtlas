@@ -1,0 +1,17 @@
+<fieldset id="qy-class">
+  <legend class="fs-6 fw-semibold">选择乘船区域</legend>
+  <div class="form-check mb-2">
+    <input class="form-check-input" id="qy-deck" type="radio" name="qy-area" value="甲板" checked>
+    <label for="qy-deck" class="form-check-label">甲板 · 露天长椅</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" id="qy-cabin" type="radio" name="qy-area" value="客舱">
+    <label for="qy-cabin" class="form-check-label">客舱 · 室内座位</label>
+  </div>
+</fieldset>
+<output class="form-text mt-3" id="qy-zone" for="qy-deck qy-cabin">已选甲板</output>
+<script>
+document.querySelector('#qy-class').onchange = e => {
+  document.querySelector('#qy-zone').value = '已选' + e.target.value;
+};
+</script>

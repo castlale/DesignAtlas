@@ -1,0 +1,14 @@
+<label class="form-label" for="qy-stop">下船后的接驳点</label>
+<input id="qy-stop" class="form-control" list="qy-suggest" placeholder="选择地点或直接输入" aria-describedby="qy-pickup">
+<datalist id="qy-suggest">
+  <option value="白鹭湾西门"></option>
+  <option value="白鹭湾公交站"></option>
+  <option value="海边书店"></option>
+</datalist>
+<p class="form-text mb-0" id="qy-pickup">也可填写其他地点。</p>
+<script>
+document.querySelector('#qy-stop').oninput = e => {
+  const address = e.currentTarget.value.trim();
+  document.querySelector('#qy-pickup').textContent = address ? '接驳点 · ' + address : '也可填写其他地点。';
+};
+</script>

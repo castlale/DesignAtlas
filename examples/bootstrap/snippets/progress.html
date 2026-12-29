@@ -1,0 +1,21 @@
+<p role="status" id="qy-total" class="fw-semibold">已核对 1 / 4 张船票</p>
+<div class="progress mb-3" id="qy-log" role="progressbar" aria-label="船票核对进度"
+  aria-valuemin="0" aria-valuemax="4" aria-valuenow="1">
+  <div class="progress-bar" style="width:25%">25%</div>
+</div>
+<button id="qy-next-ticket" class="btn btn-primary btn-sm" type="button">核对下一张</button>
+<script>
+(() => {
+  const meter = document.querySelector('#qy-log');
+  const bar = meter.querySelector('.progress-bar');
+  const button = document.querySelector('#qy-next-ticket');
+  let done = 1;
+  button.onclick = () => {
+    done = done===4 ? 0 : done+1;
+    meter.setAttribute('aria-valuenow',String(done));
+    bar.style.width = bar.textContent = (25*done) + '%';
+    document.querySelector('#qy-total').textContent = '已核对 ' + done + ' / 4 张船票';
+    button.textContent = done===4 ? '重置' : '核对下一张';
+  };
+})();
+</script>

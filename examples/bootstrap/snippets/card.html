@@ -1,0 +1,16 @@
+<article class="card mx-auto" style="max-width: 24rem">
+  <div class="card-body p-4">
+    <p class="card-subtitle text-body-secondary mb-2">北堤 → 白鹭湾</p>
+    <h3 class="card-title display-5 fw-semibold">16:40</h3>
+    <p class="card-text">1 号泊位出发 · 17:05 抵达</p>
+    <button type="button" aria-pressed="false" class="btn btn-outline-primary"
+      data-bs-toggle="button" id="qy-save">收藏班次</button>
+    <span class="ms-2 small" id="qy-saved" role="status"></span>
+  </div>
+</article>
+<script>
+document.querySelector('#qy-save').addEventListener('click', e => {
+  document.querySelector('#qy-saved').textContent =
+    e.currentTarget.getAttribute('aria-pressed') === 'true' ? '已收藏' : '已取消';
+});
+</script>

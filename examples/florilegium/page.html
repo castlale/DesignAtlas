@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-host="web" data-format="folio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>花期之外 · 青屿美术馆</title>
+{{VENDOR}}
+<style>
+{{FACES}}
+{{STYLE}}
+</style>
+</head>
+<body>
+<button type="button" class="skip visually-hidden-focusable" id="skip-times">选导览场次</button>
+<header id="mast">
+ <div class="brand">
+   <svg aria-hidden="true" viewBox="0 0 54 52"><g fill="currentColor"><path d="M24 48C10 48 1 37 2 21c14 3 21 11 22 27Z"/><path d="M30 48c14 0 23-11 22-27-14 3-21 11-22 27Z"/><path d="M27 2c11 11 11 19 0 34C16 21 16 13 27 2Z"/></g></svg>
+   <div><b>青屿美术馆</b><span lang="en">QINGYU MUSEUM</span></div>
+ </div>
+ <span class="sim">离线演示 <i></i> 模拟预约</span>
+ <div id="formats" role="group" aria-label="切换同内容版式">
+   <button type="button" data-layout="folio" aria-pressed="true"><b>A</b> 图录</button>
+   <button type="button" data-layout="poster" aria-pressed="false"><b>B</b> 招贴</button>
+   <button type="button" data-layout="agenda" aria-pressed="false"><b>C</b> 场次表</button>
+ </div>
+</header>
+<main id="exhibition">
+ <section id="lead" aria-labelledby="heading">
+   <div class="series"><span class="edition">展览　/　01</span>纸上植物图谱展</div>
+   <h1 id="heading"><span>花期</span><span>之外</span></h1>
+   <div id="latin" lang="en">Beyond Bloom</div>
+   <div class="calendar"><span class="year">2027</span> <span class="when">04.17 <span class="bridge">—</span> 04.18</span></div>
+   <p class="copy"><span id="intro">{{INTRO}}</span><button type="button" id="jump"></button></p>
+ </section>
+ <section id="illustrations" aria-label="展出图版">
+   <div class="artline"><span lang="en">FLORILEGIUM</span><span id="plate-count">01 / 03</span></div>
+   <div id="art">
+     <button type="button" id="open-art" aria-haspopup="dialog" aria-label="全幅查看图版">
+       <span class="mount"><img id="hero" alt=""></span><span class="magnify">{{EXPAND}} 查看全幅</span>
+     </button>
+     <span class="edition-stamp" aria-hidden="true">BOTANICAL<br>PRINTS<span id="plate-year"></span></span>
+   </div>
+   <div class="caption">
+     <button type="button" class="go prev" aria-label="上一幅">{{LEFT}}</button>
+     <div class="label"><b id="plate-name"></b><span id="plate-meta" lang="en"></span></div>
+     <button type="button" class="go next" aria-label="下一幅">{{RIGHT}}</button>
+   </div>
+ </section>
+ <section id="times" aria-labelledby="times-title" tabindex="-1">
+   <div class="booking-head"><h2 id="times-title">预约导览</h2><p><span>免费</span>　每场 45 分钟</p></div>
+   <div id="filters">
+     <div class="days btn-group" role="group" aria-label="选择日期">
+       <button type="button" data-day="0" aria-pressed="true"><span>4 月 17 日</span> 周六</button>
+       <button type="button" data-day="1" aria-pressed="false"><span>4 月 18 日</span> 周日</button>
+     </div>
+     <label id="party">人数<select class="form-select" id="people"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option></select></label>
+   </div>
+   <fieldset id="slots"><legend class="visually-hidden">选择导览时间和集合点</legend>
+      <div id="day-summary" aria-live="polite"></div>
+      <div class="colheads" aria-hidden="true"><span>开始时间</span><span>集合点</span><span>余位</span></div>
+      <div id="rows"></div>
+   </fieldset>
+   <p role="status" id="status" aria-atomic="true"></p>
+   <div class="action">
+     <span id="choice" aria-live="polite"></span>
+     <button class="cta" type="button" id="book" aria-haspopup="dialog" disabled><span>核对预约</span>{{RIGHT}}</button>
+   </div>
+   <div id="complete" hidden>
+      <div><b>已完成模拟预约</b><p id="receipt" tabindex="-1"></p></div>
+      <button type="button" id="again">重新选择</button>
+   </div>
+ </section>
+</main>
+<footer id="foot">
+ <span>虚构展览与场次，预约仅在本页有效。</span>
+ <button type="button" id="rights" aria-haspopup="dialog">图版出处与许可 {{BOOK}}</button>
+</footer>
+<div class="modal fade" id="confirm" tabindex="-1" aria-labelledby="confirm-title" aria-describedby="confirm-prompt">
+ <div class="modal-dialog modal-dialog-centered">
+  <section class="modal-content">
+    <header><h2 id="confirm-title">核对导览信息</h2><button class="exit" type="button" data-bs-dismiss="modal" aria-label="返回选场">{{X}}</button></header>
+    <p>花期之外　·　纸上植物图谱展</p>
+    <dl id="summary"></dl>
+    <p id="confirm-prompt">这是本地演示，不会生成真实订单。</p>
+    <div class="actions"><button data-bs-dismiss="modal" type="button">返回修改</button><button type="button" id="reserve" class="cta">确认模拟预约</button></div>
+  </section>
+ </div>
+</div>
+<div class="modal fade" id="image-dialog" tabindex="-1" aria-labelledby="picture-title">
+ <div class="modal-dialog modal-dialog-centered modal-xl">
+  <section class="modal-content">
+    <header><h2 id="picture-title">图版</h2><button class="exit" type="button" data-bs-dismiss="modal" aria-label="关闭全幅图版">{{X}}</button></header>
+    <img id="large" alt="">
+    <div class="caption">
+      <button type="button" class="go prev" aria-label="上一幅">{{LEFT}}</button>
+      <div class="label"><span id="credit"></span></div>
+      <button type="button" class="go next" aria-label="下一幅">{{RIGHT}}</button>
+    </div>
+  </section>
+ </div>
+</div>
+<div class="modal fade" id="about" tabindex="-1" aria-labelledby="about-title">
+ <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+  <section class="modal-content">
+    <header><h2 id="about-title">图版出处与许可</h2><button class="exit" type="button" data-bs-dismiss="modal" aria-label="关闭来源">{{X}}</button></header>
+    <div class="modal-body" tabindex="0">
+      <p>展览与场次为虚构。以下作品来自克利夫兰艺术博物馆开放馆藏，网页尺寸原图标记为 CC0。招贴中展示局部，点击全幅可核对原貌。</p>
+      {{REFERENCES}}
+      <details><summary>网页依赖与字体许可</summary><pre>{{LICENSES}}</pre></details>
+    </div>
+  </section>
+ </div>
+</div>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{{BEHAVIOUR}}
+</script>
+</body></html>

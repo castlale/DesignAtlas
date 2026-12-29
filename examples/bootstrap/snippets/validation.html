@@ -1,0 +1,29 @@
+<form id="qy-check" novalidate>
+  <label class="form-label" for="qy-number">四位取票码</label>
+  <input required class="form-control" id="qy-number" inputmode="numeric" pattern="[0-9]{4}"
+    aria-describedby="qy-check-text" autocomplete="off">
+  <div id="qy-check-text" class="form-text" role="status">请使用模拟数字。</div>
+  <button type="submit" class="btn btn-primary mt-3">检查格式</button>
+</form>
+<script>
+(() => {
+  const field = document.querySelector('#qy-number');
+  const note = document.querySelector('#qy-check-text');
+  document.querySelector('#qy-check').onsubmit = e => {
+    e.preventDefault();
+    const ok = field.validity.valid;
+    field.classList.toggle('is-invalid', !ok);
+    field.classList.toggle('is-valid', ok);
+    field.setAttribute('aria-invalid',String(!ok));
+    note.className = ok ? 'valid-feedback' : 'invalid-feedback';
+    note.textContent = ok ? '格式正确，尚未核验订单。' : '请填写 4 位数字，例如 2468。';
+    if (!ok) field.focus();
+  };
+  field.oninput = () => {
+    field.classList.remove('is-invalid','is-valid');
+    field.removeAttribute('aria-invalid');
+    note.className = 'form-text';
+    note.textContent = '请使用模拟数字。';
+  };
+})();
+</script>

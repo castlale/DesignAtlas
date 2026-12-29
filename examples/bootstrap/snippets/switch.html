@@ -1,0 +1,10 @@
+<div class="form-check form-switch mb-3">
+  <input class="form-check-input" type="checkbox" role="switch" id="qy-show-arrival" checked aria-controls="qy-arrival">
+  <label class="form-check-label" for="qy-show-arrival">在行程单上显示到达时间</label>
+</div>
+<p class="bg-body-tertiary p-3 mb-0 rounded">北堤 16:40 → 白鹭湾 <strong id="qy-arrival">17:05</strong></p>
+<script>
+document.querySelector('#qy-show-arrival').onchange = e => {
+  document.querySelector('#qy-arrival').hidden = !e.currentTarget.checked;
+};
+</script>

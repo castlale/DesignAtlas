@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-md bg-body-tertiary rounded px-3" aria-label="客运服务">
+  <span class="navbar-brand fw-bold">青屿轮渡</span>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+    data-bs-target="#qy-nav" aria-controls="qy-nav" aria-expanded="false" aria-label="展开服务菜单">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="qy-nav">
+    <div class="navbar-nav ms-auto">
+      <button class="nav-link active" type="button" aria-current="page" data-info="北堤 → 白鹭湾 · 16:40">船期查询</button>
+      <button class="nav-link" type="button" data-info="北堤客运站 · 西门进站，向东步行 120 米。">到站指南</button>
+      <button class="nav-link" type="button" data-info="行李寄存 · 候船厅一层服务台。">乘客服务</button>
+    </div>
+  </div>
+</nav>
+<p class="mt-3 mb-0" aria-live="polite" id="qy-desk">北堤 → 白鹭湾 · 16:40</p>
+<script>
+(() => {
+  const menu = document.querySelector('#qy-nav');
+  const links = menu.querySelectorAll('button');
+  for (const link of links) link.onclick = () => {
+    for (const item of links) {
+      item.classList.toggle('active', item === link);
+      item.removeAttribute('aria-current');
+    }
+    link.setAttribute('aria-current', 'page');
+    document.querySelector('#qy-desk').textContent = link.dataset.info;
+    if (menu.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(menu, {toggle:false}).hide();
+      menu.closest('nav').querySelector('.navbar-toggler').focus();
+    }
+  };
+})();
+</script>

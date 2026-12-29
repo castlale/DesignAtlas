@@ -6,6 +6,12 @@ Design Atlas is a system for studying design, making creative decisions with AI,
 
 **Try one question.** What should a passerby recognize from across the street? Look at the first three [Swiss concert posters](docs/swiss-style.md). One makes rhythm visible with circles. Another turns a program into a block of type. Which idea survives when the poster becomes a phone-sized invitation? [Follow the example](examples/listening-room/README.md) from the first brief to a decision that a later project might reverse.
 
+## Windows reader 0.7.0
+
+[Build the reader](desktop/Reader/README.md) for Windows x64 to read research, browse the Design Atlas section of Eagle and try the examples. Use the conversation for review. An existing workspace remains separate.
+
+With no library, start with the [three exhibition layouts](examples/florilegium/README.md), [36 Bootstrap examples](examples/bootstrap/README.md), [13 design materials](examples/materials/README.md) or [ferry timetable](examples/crossing/README.md). Open the HTML files locally. Third-party terms are listed with each collection.
+
 ## Explore the system
 
 | Start here | What you can do |
@@ -22,7 +28,7 @@ Design Atlas is a system for studying design, making creative decisions with AI,
 
 **For the complete system**, [download the repository](https://github.com/castlale/DesignAtlas/archive/refs/heads/main.zip) or clone it. Start with the [system guide](docs/system.md). You can read the studies and use the Markdown kit without installing software. Research, templates and the app interface are primarily in Chinese.
 
-**For the current Windows workspace**, [build 0.4.0 from source](desktop/README.md#构建和测试). Continue in chat by default. Use Atlas for comparison or annotation, with one decision per version and scope. The [PowerPoint adapter](integrations/ppt-master/README.md) is optional.
+**For the legacy Windows workspace**, [build 0.4.0 from source](desktop/README.md#构建和测试). Continue in chat by default. Use Atlas for comparison or annotation, with one decision per version and scope. The [PowerPoint adapter](integrations/ppt-master/README.md) is optional.
 
 **For the earlier packaged app**, download [v0.3.6 for Windows x64](https://github.com/castlale/DesignAtlas/releases/tag/v0.3.6), install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), extract the entire ZIP, and run ~DesignAtlas.exe~. It starts with an empty workspace. See the [build and integration guide](desktop/README.md).
 

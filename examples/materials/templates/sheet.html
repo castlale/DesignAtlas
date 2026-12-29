@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-host="web" data-key="{{ID}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>{{TITLE}} · {{EN}}</title>
+{{VENDOR}}
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<main>
+  <header class="mast"><span>{{GROUP}} <i> / </i> {{ORDER}}</span><span>DESIGN ATLAS</span></header>
+  <h1>{{TITLE}} <small lang="en">{{EN}}</small></h1>
+  <p class="leadtext">{{USE}}</p>
+  {{PAIR}}<div id="demo" aria-label="试用区">{{DEMO}}</div>{{ENDPAIR}}
+  <footer>
+    <p><strong>试一试</strong> {{ACTION}}</p>
+    <p><strong>留意</strong> {{LIMIT}}</p>
+  </footer>
+  <details id="example">
+    <summary>取用当前示例</summary>
+    <p id="method">{{METHOD}}</p>
+    <button type="button" class="ink" id="copy">复制代码</button>
+    <span id="copied" role="status"></span>
+    <textarea aria-label="示例代码" id="snippet" spellcheck="false" readonly></textarea>
+  </details>
+  <details id="license">
+    <summary>来源与许可</summary>
+    <p>{{ORIGIN}}</p>
+    <p class="source"><a href="{{URL}}" rel="noopener noreferrer" target="_blank">原始资料 ↗</a><span>{{URL}}</span></p>
+    <pre id="credits">{{CREDITS}}</pre>
+  </details>
+</main>
+<script id="info" type="application/json">{{META}}</script>
+<script>
+'use strict';
+(() => {
+ const spec=JSON.parse(document.getElementById('info').textContent);
+ const $=id=>document.getElementById(id);
+ const listen=(id,fn)=>$(id).addEventListener('input',fn);
+ const make=(tag,text)=>{const n=document.createElement(tag); n.textContent=text;return n;};
+ const fillOptions=(node,options)=>{for(const [value,label] of options)node.add(new Option(label,value));};
+ const snippet=(value)=>{$('snippet').value=value; $('copied').textContent='';};
+ $('copy').onclick=async()=>{
+   const code=$('snippet').value;
+   try {
+     await navigator.clipboard.writeText(code);
+     if(code===$('snippet').value)$('copied').textContent='已复制';
+   } catch {
+     $('snippet').focus();$('snippet').select();
+     $('copied').textContent='已选中，请按 Ctrl+C';
+   }
+ };
+ {{LOGIC}}
+ document.documentElement.dataset.ready='yes';
+})();
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<div class="table-responsive" role="region" aria-label="北堤船次" tabindex="0">
+  <table class="table table-hover align-middle caption-top" id="qy-sailings">
+    <caption>北堤 → 白鹭湾 · 余位为模拟数据</caption>
+    <thead>
+      <tr>
+        <th scope="col">开航</th><th scope="col">泊位</th>
+        <th scope="col" class="text-end" aria-sort="none">
+          <button type="button" class="btn btn-link p-0 text-nowrap" id="qy-sort">余位 ↕</button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">16:40</th><td>1 号</td><td class="text-end">74</td></tr>
+      <tr><th scope="row">17:00</th><td>2 号</td><td class="text-end">9</td></tr>
+      <tr><th scope="row">17:20</th><td>1 号</td><td class="text-end">123</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+(() => {
+  const body = document.querySelector('#qy-sailings tbody');
+  const sort = document.querySelector('#qy-sort');
+  const seats = row => Number(row.cells[2].textContent);
+  sort.onclick = () => {
+    const head = sort.closest('th');
+    const up = head.getAttribute('aria-sort') !== 'ascending';
+    const rows = [...body.rows].sort((a,b) => (seats(a)-seats(b)) * (up ? 1 : -1));
+    body.append(...rows);
+    head.setAttribute('aria-sort',up ? 'ascending' : 'descending');
+    sort.textContent = up ? '余位 ↑' : '余位 ↓';
+  };
+})();
+</script>

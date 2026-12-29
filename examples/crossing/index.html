@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN" data-view="passenger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>青屿轮渡 · 班次排版对照</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f9f1dc;
+  --sea: #123f40;
+  --tide: #125f5a;
+  --rust: #ac3b21;
+  --sun: #e9623d;
+  --ink: var(--sea);
+  --ground: var(--paper);
+  --minor: #4a6660;
+  --accent: var(--rust);
+  --rule: #bdc7b3;
+  --gutter: clamp(24px, 5vw, 74px);
+  --max: 1480px;
+  --number: "Bahnschrift", "Avenir Next", "Arial", sans-serif;
+  --type: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --space: 0px;
+  --table-space: 0px;
+  --header: calc(clamp(60px, 6.55vw, 88px) + var(--space) * .1);
+}
+:root[data-view="station"] {
+  color-scheme: dark;
+  --ground: #0a2529;
+  --ink: #f6f1de;
+  --minor: #adc8c2;
+  --accent: #ff9879;
+  --rule: #365459;
+  --tide: #92e0c9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--ground);
+  font: 400 16px/1.5 var(--type);
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 550;
+  line-height: 1.35;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  position: relative;
+  width: min(100%, var(--max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.symbol { width: 1.14em; height: 1.14em; flex-shrink: 0; }
+.number, time {
+  font-family: var(--number);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--header);
+}
+.top::after {
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  content: "";
+  background: var(--rule);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .48em;
+  font-family: var(--display);
+  font-size: clamp(18px, 2.08vw, 29px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .065em;
+}
+.mark { width: 1.86em; height: 1.86em; color: var(--ink); }
+.views { display: flex; gap: clamp(18px, 3vw, 38px); }
+.views button {
+  position: relative;
+  min-height: calc(var(--header) - 14px);
+  padding-inline: 6px;
+  color: var(--minor);
+  font-size: clamp(15px, 1.47vw, 20px);
+  letter-spacing: .08em;
+}
+.views button[aria-pressed="true"] { font-weight: 750; color: var(--ink); }
+.views button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -7px;
+  border-bottom: 3px solid var(--accent);
+}
+.scenario {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: .65em;
+  min-height: 40px;
+  color: var(--minor);
+  font-size: clamp(13px, 1.31vw, 18px);
+  font-weight: 550;
+  cursor: pointer;
+}
+.scenario:has(:checked) { color: var(--accent); font-weight: 700; }
+#disruption {
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0;
+  accent-color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.route {
+  display: flex;
+  align-items: center;
+  gap: .54em;
+  font-size: calc(clamp(24px, 3.15vw, 46px) + var(--space) * .032);
+  line-height: 1.32;
+  letter-spacing: .05em;
+}
+.route svg { width: 1.45em; height: .58em; flex-shrink: 0; }
+.sample {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  color: var(--minor);
+  font-size: calc(clamp(12px, 1.27vw, 17px) + var(--space) * .012);
+}
+.sample time { font-size: 1.17em; line-height: 1; }
+
+/* Passenger. The landscape and the departure share a single paper surface. */
+.scene {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(min(40vw, 592px) + var(--space) * .53);
+  overflow: clip;
+  isolation: isolate;
+}
+.harbour {
+  position: absolute;
+  z-index: -2;
+  bottom: 0;
+  right: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.departure {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  padding-block: calc(min(3.45vw, 51px) + var(--space) * .15) min(8.75vw, 130px);
+  font-size: calc(clamp(14px, 1.67vw, 24px) + var(--space) * .015);
+}
+.departure .route { font-family: var(--display); font-weight: 850; }
+.status-line {
+  --notice-height: max(33px, 2.46em);
+  display: flex;
+  align-items: center;
+  gap: .52em;
+  min-height: var(--notice-height);
+  margin-top: calc(min(2.45vw, 36px) + var(--space) * .065 - .42em);
+  color: var(--tide);
+  font-size: .94em;
+  font-weight: 590;
+}
+#warning {
+  display: inline-grid;
+  height: var(--notice-height);
+  gap: .17em;
+  align-content: center;
+  padding-right: .67em;
+  border-right: 1px solid currentColor;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.alert-title { display: inline-flex; align-items: center; gap: .33em; }
+#warning time { font-size: 1.1em; font-weight: 710; }
+#ticket-advice { font-size: max(12px, .8em); font-weight: 520; white-space: nowrap; }
+#headline { font-weight: 780; }
+#countdown::before { margin-right: .52em; content: "·"; }
+#departure-time {
+  margin: .023em 0 .035em -.04em;
+  font-size: calc(min(11.82vw, 175px) + var(--space) * .135);
+  font-weight: 620;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.journey {
+  display: flex;
+  align-items: center;
+  gap: .53em;
+  font-weight: 550;
+}
+.journey .ticket { margin-right: .18em; color: var(--tide); }
+.journey time { margin-left: .58em; font-size: 1.15em; }
+.journey time::before {
+  display: inline-block;
+  height: .82em;
+  margin-right: .96em;
+  vertical-align: -.04em;
+  border-left: 1px solid #92a8a0;
+  content: "";
+}
+.timetable { padding-block: calc(clamp(14px, 1.84vw, 28px) + var(--space) * .084) 16px; }
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: calc(clamp(9px, 1.25vw, 18px) + var(--space) * .044);
+}
+.caption h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .82em;
+  font-size: calc(clamp(15px, 1.58vw, 22px) + var(--space) * .022);
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.caption small { color: var(--minor); font-size: .8em; font-weight: 400; letter-spacing: 0; }
+.choices {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0 5px;
+  border-top: 1px solid var(--rule);
+}
+.choice {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: .27em;
+  padding-block: calc(.8em + var(--space) * .043) calc(.58em + var(--space) * .043);
+  color: var(--minor);
+  font-size: min(clamp(12px, 2vw, 22px), calc(clamp(12px, 1.27vw, 18px) + var(--space) * .025));
+}
+.choice + .choice::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  height: 53%;
+  border-left: 1px solid var(--rule);
+}
+.choice time {
+  color: var(--ink);
+  font-size: 1.82em;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.choice span { white-space: nowrap; }
+.choice[aria-pressed="true"] { color: var(--ground); background: var(--sea); }
+.choice[aria-pressed="true"] time { color: inherit; }
+.choice:disabled { color: var(--accent); }
+.choice:disabled time { color: inherit; text-decoration: line-through 2px; }
+
+/* Station. Preserve the row order when a boat is cancelled. */
+.board { padding-bottom: 18px; }
+.board-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: calc(clamp(20px, 3.1vw, 46px) + var(--table-space) * .12)
+                 calc(clamp(14px, 2vw, 30px) + var(--table-space) * .08);
+}
+.board-heading .route {
+  font-size: calc(clamp(24px, 2.8vw, 42px) + var(--table-space) * .028);
+  font-weight: 630;
+}
+.board-heading .sample { margin-top: .57em; }
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--rule);
+  padding: 4px;
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+.metric button {
+  min-width: 4.9em;
+  min-height: 2.2em;
+  padding: .25em .35em;
+  color: var(--minor);
+}
+.metric button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.25;
+  font-size: calc(clamp(15px, 1.64vw, 23px) + var(--table-space) * .013);
+  font-weight: 420;
+  white-space: nowrap;
+}
+th, td {
+  padding: 0 clamp(8px, 1.5vw, 24px);
+  border-bottom: 1px solid var(--rule);
+  height: calc(clamp(49px, 5.73vw, 85px) + var(--table-space) * .08);
+}
+tr > :first-child { padding-left: clamp(10px, 1.4vw, 20px); }
+tr > :last-child { padding-right: clamp(10px, 1.4vw, 20px); text-align: right; }
+thead th {
+  font-size: .85em;
+  font-weight: 530;
+  background: #153438;
+  height: calc(clamp(34px, 4vw, 58px) + var(--table-space) * .055);
+  color: var(--minor);
+}
+tbody th { font-weight: normal; }
+tbody time { font-size: 1.22em; }
+tbody th time { font-size: 1.53em; }
+tbody td:nth-child(2) { color: var(--minor); }
+tbody tr[data-state="next"] { background: #163d3c; }
+tbody tr[data-state="next"] th {
+  color: var(--tide);
+  box-shadow: inset 4px 0 var(--tide);
+}
+tbody tr[data-state="cancelled"] { color: var(--minor); }
+tbody tr[data-state="cancelled"] th { color: var(--accent); }
+tbody tr[data-state="cancelled"] time { text-decoration: line-through 2px; }
+th[scope="col"].seats, td.seats { text-align: right; width: 30%; }
+.meter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .88em;
+}
+meter {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: .9em;
+}
+meter::-webkit-meter-bar { background: #345256; border: 0; border-radius: 0; }
+meter::-webkit-meter-optimum-value { background: var(--tide); }
+.meter .number { width: 3ch; font-size: 1.22em; line-height: 1; }
+.total { color: var(--minor); font-size: .92em; }
+.original { font-size: .92em; color: var(--accent); }
+.state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .56em;
+  min-width: 4.22em;
+  color: var(--minor);
+  font-weight: 520;
+}
+.state::before {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+[data-state="next"] .state { color: var(--tide); }
+[data-state="next"] .state::before { background: currentColor; }
+[data-state="cancelled"] .state { color: var(--accent); }
+[data-state="cancelled"] .state::before {
+  border-radius: 0;
+  border: 0;
+  height: 2px;
+  width: calc(.5em + 2px);
+  background: currentColor;
+}
+.board-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  margin-top: calc(1em + var(--table-space) * .04);
+  font-size: calc(clamp(13px, 1.32vw, 18px) + var(--table-space) * .012);
+  color: var(--minor);
+}
+#board-notice.cancelled { color: var(--accent); }
+.compact { display: none; }
+@media (hover: hover) {
+  .views button:hover, .scenario:hover { color: var(--accent); }
+  .choice[aria-pressed="false"]:enabled:hover { background: #eee1c1; }
+  .metric button[aria-pressed="false"]:hover { color: var(--tide); }
+}
+/* Distribute room above the 8:5 layout between the type, sky, and schedule.
+   The SVG keeps its intrinsic aspect ratio. The board reserves space for six rows. */
+@media (min-width: 600px) {
+  :root {
+    --space: clamp(0px, 100svh - max(min(62.5vw, 925px), min(40vw, 592px) + 192px, 468px), min(28vw, 300px));
+    --table-space: clamp(0px, 100svh - max(min(40vw, 592px) + 222px, 546px), var(--space));
+  }
+}
+@media (min-width: 600px) and (max-width: 790px) {
+  .scene { min-height: calc(max(276px, 40vw) + var(--space) * .53); }
+  .departure { padding-block: calc(2.5vw + var(--space) * .15) 11vw; }
+  .status-line { gap: .4em; margin-top: calc(1.45vw + var(--space) * .065 - .42em); font-size: clamp(12px, 1.75vw, 14px); }
+  #countdown::before { margin-right: .4em; }
+}
+@media (min-width: 791px) and (min-aspect-ratio: 163 / 100) and (max-height: 910px) {
+  :root { --header: clamp(56px, 5.7vw, 80px); }
+  .scene { min-height: min(38vw, 563px); }
+  .departure { padding-block: min(2.3vw, 34px) min(9vw, 133px); }
+  .status-line { margin-top: calc(min(1.7vw, 25px) - .42em); }
+  .timetable { padding-block: clamp(9px, 1.2vw, 14px) 12px; }
+  .caption { margin-bottom: clamp(8px, .8vw, 12px); }
+  .choice { padding-block: .68em .46em; }
+  .board-heading { padding-block: min(2.1vw, 30px) min(1.2vw, 18px); }
+  th, td { height: min(5.08vw, 76px); }
+  .board-summary { margin-top: .8em; }
+}
+@media (min-width: 600px) and (max-height: 545px) {
+  .board { padding-bottom: 10px; }
+  .board-heading { padding-block: 16px 12px; }
+  th, td { height: calc(clamp(38px, 8.7vh, 46px) + var(--table-space) * .08); }
+  .board-summary { margin-top: .7em; }
+}
+@media (max-width: 599.98px) {
+  :root { --gutter: clamp(16px, 5vw, 30px); --header: 57px; }
+  .top { grid-template-columns: 1fr auto; grid-template-rows: 56px 43px; }
+  .brand { font-size: 19px; }
+  .views {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .views button { min-height: 34px; }
+  .views button[aria-pressed="true"]::after { bottom: -4px; }
+  .scenario { grid-column: 2; grid-row: 1; min-height: 38px; }
+  .scene { display: block; }
+  .harbour { width: 145%; max-width: 818px; }
+  .departure { font-size: 16px; padding-block: 24px min(56vw, 316px); }
+  .departure .route { font-size: clamp(22px, 5.6vw, 30px); }
+  .status-line { margin-top: 9px; font-size: 14px; }
+  #departure-time { margin-top: .06em; font-size: clamp(82px, 24vw, 104px); }
+  .journey { font-size: 15px; }
+  .caption { flex-wrap: wrap; row-gap: .28em; }
+  #choice-help { display: none; }
+  .choices { grid-template-columns: repeat(3, 1fr); row-gap: 1px; background: var(--rule); column-gap: 1px; }
+  .choice { background: var(--ground); padding-block: .94em; font-size: 13px; }
+  .choice + .choice::before { display: none; }
+  .choice time { font-size: 1.72em; }
+  .board-heading { align-items: flex-start; flex-wrap: wrap; }
+  .board-heading .route { font-size: 22px; }
+  .metric { padding: 3px; }
+  .metric button { min-width: 4.6em; }
+  .board { padding-inline: clamp(10px, 3.5vw, 22px); padding-bottom: 12px; }
+  table { font-size: 14px; }
+  th, td { height: 64px; padding-inline: 5px; }
+  tr > :first-child { padding-left: 9px; }
+  tr > :last-child { padding-right: 6px; }
+  .full { display: none; }
+  .compact { display: inline; }
+  tbody .compact { display: block; margin-top: .25em; color: var(--minor); font-size: .9em; }
+  tbody th time { font-size: 1.33em; }
+  tbody th .compact time { font-size: 1.14em; }
+  .meter { gap: .36em; }
+  .meter .number { font-size: 1.1em; }
+  .board-summary { font-size: 12px; }
+  .state { min-width: 3.8em; gap: .24em; }
+}
+@media (max-width: 389px) {
+  .departure { font-size: 14px; }
+  .status-line { font-size: 13px; }
+  .board-summary { gap: .32em; flex-wrap: wrap; }
+  .board-heading { gap: 10px; }
+  th[scope="col"].seats, td.seats { width: 32%; }
+  meter { display: none; }
+  .state { font-size: 13px; }
+}
+@media (forced-colors: active) {
+  .mark, .symbol { color: CanvasText; }
+  .mark circle { fill: Highlight; }
+  #warning path { stroke: Canvas; }
+  .harbour { display: none; }
+  .scene { min-height: auto; }
+  .departure { padding-bottom: 16px; }
+  .choice { border: 1px solid ButtonText; }
+  .choice + .choice::before { display: none; }
+  .choice[aria-pressed="true"], .metric button[aria-pressed="true"] {
+    border: 3px double Highlight;
+    color: ButtonText;
+    background: ButtonFace;
+    text-decoration: underline;
+  }
+  meter { display: none; }
+  [data-state="next"] .state::before, [data-state="cancelled"] .state::before { background: CanvasText; }
+  .views button[aria-pressed="true"]::after { border-color: Highlight; }
+}
+</style>
+<noscript>
+  <style>
+    .views, .scenario, main > section { display: none; }
+    main noscript { display: block; padding: 2rem var(--gutter); }
+  </style>
+</noscript>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 46 16">
+      <path d="M0 9h42M33 1l10 8-8 6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M12 6.7v5.6l3.8 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="wrap top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 44 44" fill="currentColor" aria-hidden="true">
+      <circle cx="31" cy="11" r="7" fill="#ec6946"/>
+      <path d="M10 19 12 10h5V6h5v4h5l2 8-10-3zm10-1 20 6-6 9q-6 0-8-3-6 6-12 0-2 3-7 3l-6-9z"/>
+      <path d="M2 37Q8 39 14 35q6 5 12 0 6 4 14 1" fill="none" stroke="currentColor" stroke-width="2.8"/>
+    </svg>
+    青屿轮渡
+  </div>
+  <div class="views" role="group" aria-label="查看班次的身份">
+    <button type="button" id="passenger" aria-pressed="true" aria-controls="passenger-view">乘客</button>
+    <button type="button" id="station" aria-pressed="false" aria-controls="station-view">站务</button>
+  </div>
+  <label class="scenario">
+    模拟停航<input id="disruption" type="checkbox">
+  </label>
+</header>
+<main>
+  <section id="passenger-view" aria-labelledby="passenger">
+    <div class="wrap scene">
+      <div class="departure">
+        <h1 class="route">北堤<svg aria-hidden="true"><use href="#arrow"/></svg><span class="sr-only">开往</span>白鹭湾</h1>
+        <div class="status-line">
+          <span id="warning" hidden>
+            <strong class="alert-title">
+              <svg class="symbol" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="currentColor"/>
+                <path d="M10 5v6m0 2v2" stroke="var(--paper)" stroke-width="2"/>
+              </svg>
+              <time></time>停航
+            </strong>
+            <span id="ticket-advice">原票请向站务确认</span>
+          </span>
+          <span id="headline"></span><span id="countdown"></span>
+        </div>
+        <time id="departure-time"></time>
+        <div class="journey">
+          <svg class="symbol ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M7 22V2m0 1h11l3 4-3 4H7m0 3H4l-2 3 2 3h3"/>
+          </svg>
+          <span id="berth"></span><time id="arrival"></time>抵达
+        </div>
+      </div>
+      <!-- Original cut-paper harbour. Coordinates are local to this illustration. -->
+      <svg class="harbour" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="pine" d="M1 0-1-30l-8 3 3-6-8 2 4-5-10 4 2-6-5 2-5-7 3-4 8-2 4-4-9 2 6-9 6-1 6-4-7 1-3-2 7-7 5-7-3-1 7-11 5 10 4 2 1 4-3 1 6 5-1 4-6 3 10 1 2 4 8 5-1 3-11-1 6 4 8 2 2 6-6 3-8-3 4 5-9-3 1-3-5-2-1 32z"/>
+          <path id="gull" d="M0 0Q18 2 25 13 34 2 59 3 37 5 25 20 17 8 0 0Z"/>
+          <path id="cabin-glass" d="M0 0h13v18H0z"/>
+          <path id="life-ring" fill-rule="evenodd" d="M0-8A8 8 0 1 0 0 8 8 8 0 1 0 0-8ZM0-4A4 4 0 1 1 0 4 4 4 0 0 1 0-4Z"/>
+        </defs>
+        <!-- Sun, low clouds and birds. -->
+        <circle cx="846" cy="158" r="102" fill="#ed7045"/>
+        <g fill="#f9f1dc">
+          <path d="M720 145q13-10 44-5l58 2 21 2-16 2-71 1-18 2zM888 174l58-4 27 3-22 3-69 1z"/>
+          <path d="M776 151h46l-7 2-52 1zM917 183l67-2-8 3-40 1z"/>
+        </g>
+        <g fill="#1b5353">
+          <use href="#gull" transform="translate(502 112) rotate(-12) scale(.94)"/>
+          <use href="#gull" transform="translate(585 79) rotate(6) scale(.53)"/>
+          <use href="#gull" transform="translate(566 147) rotate(12) scale(.65)"/>
+          <use href="#gull" transform="translate(950 73) rotate(-14) scale(.53)"/>
+        </g>
+        <path fill="#bfd4bc" d="M273 354l67-10 23-2 38-10 13-7 25-7 52-14 17-8 8-7 27-6 34-17 14 1 26-12 19 4 17-4 14-11 20-5 42-24 14-2 17-6 44 9 26 15 11 1 38 13 34 17 70 28 63 44v28H273z"/>
+        <path fill="#96bfb0" d="M743 297l92-33 24-11 27-7 19-15 20-10 27-20 20-5 15-10 27 2 27-7 47-19 34-6 28-13 53-4v206H741z"/>
+        <path fill="#68a998" d="M269 363l79-12 16-7 63-8 30-9 33-3 20-6 57-10 19-9 25-3 28-9 54-3 80 7 75 22 51 14 72 35z"/>
+        <path fill="#f0deae" d="M532 335l4-16 12-8 14 6v5h12v-8l11-7 16 7v12l8-3 6-14 16 3 6 23z"/>
+        <path fill="#498a80" d="M466 344l71-16 14 2 24-5 21 1 18-4 50 3 43 5 13 12zM529 320l18-13 18 10-17-4zM568 316l18-12 20 11-24-3z"/>
+        <g fill="#3c897f">
+          <use href="#pine" transform="translate(513 333) scale(.37)"/>
+          <use href="#pine" transform="translate(524 333) scale(.26)"/>
+          <use href="#pine" transform="translate(569 330) scale(.24)"/>
+        </g>
+        <!-- The right shore. The headland protects a small striped lighthouse. -->
+        <path fill="#377b70" d="M803 325l48-23 27-5 16-14 23-9 18-5 24-17 19-2 42-19 62-6 18-27 34 1 35-21 17 2 15-4v172z"/>
+        <g fill="#2c7569">
+          <use href="#pine" transform="translate(960 254) scale(.5)"/>
+          <use href="#pine" transform="translate(977 249) scale(.68)"/>
+          <use href="#pine" transform="translate(993 245) scale(.53)"/>
+          <use href="#pine" transform="translate(1113 225) scale(.67)"/>
+          <use href="#pine" transform="translate(1132 227) scale(.89)"/>
+        </g>
+        <path fill="#cf995a" d="M899 315l29-42 35-4 12-10 13-1 14-25 46-17 25 5 13-2 22 10 64 2 28 6v101H887z"/>
+        <path fill="#e7bd78" d="M921 309l18-26 10-4 18 3-4 13-11 2-3 7zm58-38 21-31 32-12-6 15-22 8-6 16z"/>
+        <g>
+          <path fill="#0d4747" d="M1042 99h3v-25h-3z"/>
+          <path fill="#faefd4" d="M1029 132h29l9 93-49 8z"/>
+          <path fill="#e4623c" d="M1025 166h37l2 23h-41zM1026 145l3-14h29l2 14z"/>
+          <path fill="#764638" opacity=".32" d="M1049 132h9l9 93-15 3z"/>
+          <path fill="#103e40" d="M1024 129h39l-3 7h-33zM1030 121h27v-16h-27zM1025 106h37l-19-14zM1040 198h6v11h-6zm1-47h4v9h-4z"/>
+          <path fill="#ffce78" d="M1034 107h8v10h-8zm11 0h7v10h-7z"/>
+          <path fill="none" stroke="#123f40" stroke-width="1.7" d="M1022 130v-10h42v10m-35 0v-10m7 0v10m7 0v-10m7 0v10m7 0v-10"/>
+          <path fill="#ffedc4" d="M1060 227v-22h29v22z"/>
+          <path fill="#bc4a2c" d="M1053 206l11-10h21l10 10zm16 21v-15h7v15z"/>
+          <path fill="#154c46" d="M1004 231l17-10 20 2 35 1 26-4 41 3v10l-91-4-34 6z"/>
+        </g>
+        <path fill="#245d55" d="M961 319l14-33 17-4 10-14 33-12 25-9 17-13 16-3 19-21 44-1 44-14v138z"/>
+        <g fill="#154846">
+          <use href="#pine" transform="translate(1106 251) scale(.84)"/>
+          <use href="#pine" transform="translate(1144 240) scale(1.35)"/>
+          <use href="#pine" transform="translate(1173 223) scale(1.6)"/>
+          <use href="#pine" transform="translate(1199 222) scale(2)"/>
+        </g>
+        <path fill="#123f40" d="M877 331l17-11 23 2 12-13 19-4 15 10 32-17 11-11 12-2 14-12 22 5 8-10 8-2 20-20 16 2 19-19 15-2 19-18 48-13v164z"/>
+        <path fill="#317563" d="M1027 295l31-10 13-15 38-14 14 6 18-29 34-17-26 24-5 15-47 23-24 4-18 13-37 7z"/>
+        <!-- Tide and reflected light. -->
+        <path fill="#8ec4ad" d="M0 391l87-8 98-3 50-10 49-5 82-7 20-7 71-4 45-6 24-8 674-5v152H0z"/>
+        <path fill="#f5e6bb" d="M586 334h-70l-15 5-60 5-17 5-48 3-31 6 84-7 23 1 18-4 56-5 58-2 18-3zM344 366l60-3 92-12 13 3-71 10-81 4z"/>
+        <path fill="#438c7d" d="M998 329h202v61l-79-6 32-7-124-9 6-4 108-4-162-8-26-6 115-5-147-5z"/>
+        <path fill="#236455" d="M1044 330l156-2v24l-91-1 52-4-76-4 26-5-106-3z"/>
+        <path fill="#f6d287" d="M796 333l117-3-37 7 65 4-59 4 45 4-66 8 52 3-8 6-111 9-24-14-27-7 64-5-19-9 32-3z"/>
+        <path fill="#409e93" d="M0 418l84-15 57-7 33-7 123-8 133-7 24-8 113-5 78-8 99 3 31 18 118-11 99-5 5 4 80 8 123-3v113H0z"/>
+        <path fill="#257d78" d="M0 430l148-20 116-6 88-15 79-3-54 10 65 2 61-14 87-4 114 10 87 2 147-11 180-2 82 7v94H0z"/>
+        <path fill="#f2e4b4" d="M0 405l123-13 101-5-121 12-103 9zm251-20 73-9 43 1-63 8zm199-9 76-10 72-2-42 7-71 4zm29-17 148-13-17 4-62 4-24 4zm540 2 104 3-32 3-62-2z"/>
+        <path fill="#1a6567" d="M0 456l170-23 85-2 99-10 49 9 212-18 34-5 129 11 85-13 107 5 89-17 141 5v82H0z"/>
+        <path fill="#f3ce87" d="M859 393l55-9 28 3-46 9 100 5-125 9 52 11-60 6 91 8-132 7 46 5 7 7-89 8 43-12-36-6 63-10-34-6 24-8-72-6 84-14z"/>
+        <path fill="#72b4a1" d="M45 422l108-15-9 6-65 10zm150 1 86-10 28 1-77 10zm97 19 110-16 39 1-100 13zm48-30 112-8-30 6-86 4zm617 8 74-6 56 1-71 5zm146-13 97-6v5l-81 5zm-97-24 114 1-44 6-70-4z"/>
+        <!-- Broken wake, reflected hull and the boat. -->
+        <path fill="#f5e9c6" d="M297 406l84-12 156-17 45 1 44-8 163 10 124-1 26-7 34 5-11 5 106 4-66 6-65-2-98 9-123 4-106-12-79 12 76-16-51 6-60-2-72 9 44-11-117 13z"/>
+        <path fill="#134c4d" d="M566 389l75-7 275-5 23 6-81 7 35 5-112 7 24 5-65 5-101-4 11-8-71 4 41-8z"/>
+        <path fill="#e5d9af" d="M668 390l171 1-47 6-91-1zm31 18 99-5-65 9h-47zm-48 4 19-1-4 5-32 3z"/>
+        <g stroke="#153f41" fill="none">
+          <path stroke-width="3" d="M810 286v-99m-17 27h33m-30 18h28m-24 8h23"/>
+          <path stroke-width="1.5" d="M633 300l177-102 77 81m-217 7-2-39m-7 0h17m104 19v-33m-97 69 125-88 43 56"/>
+        </g>
+        <path fill="#d94827" d="M809 193c-20 1-30-17-53-6l7 5-8 4c21-5 32 11 54 8z"/>
+        <path fill="#f7df9c" d="M803 199c-8-1-12-5-18-6v4l18 5z"/>
+        <path fill="#153f41" d="M704 295l-10-48h38l12 48z"/>
+        <path fill="#e65736" d="M705 291l-7-33h35l8 33z"/>
+        <path fill="#faeac4" d="M706 286l-2-8h31l1 8z"/>
+        <path fill="#163e40" d="M782 277v-18h46l12 21zM769 262v-5h66v5z"/>
+        <path fill="#fff0cf" d="M762 289v-19h75l10 20z"/>
+        <path fill="#153f41" d="M743 271v-5h103l2 5zM772 274h16v11h-16zm21 0h13v11h-13zm17 0h13v11h-13zm17 0h11l4 11h-15z"/>
+        <path fill="#fdf1d7" d="M633 315l12-28 214 1 18 31z"/>
+        <path fill="#184344" d="M625 290v-6h244l3 6z"/>
+        <g fill="#214d4c">
+          <path d="M642 312l8-17h10v17zm207-17h9l9 17h-18z"/>
+          <use href="#cabin-glass" x="665" y="295"/>
+          <use href="#cabin-glass" x="684" y="295"/>
+          <use href="#cabin-glass" x="703" y="295"/>
+          <use href="#cabin-glass" x="722" y="295"/>
+          <use href="#cabin-glass" x="741" y="295"/>
+          <use href="#cabin-glass" x="760" y="295"/>
+          <use href="#cabin-glass" x="779" y="295"/>
+          <use href="#cabin-glass" x="798" y="295"/>
+          <use href="#cabin-glass" x="817" y="295"/>
+          <use href="#cabin-glass" x="835" y="295"/>
+        </g>
+        <g fill="none" stroke="#183f41" stroke-width="2">
+          <path d="M600 316v-16h39m-30 0v15m10-15v15m8-15v15m239-14h25v14m-9 0v-14m-10 0v14"/>
+          <path d="M579 350v-20h43m-26 1v17m13-17v17m260-16 73-8 1 25m-55-20v20m13-22v21m13-22v19m14-21v19M937 323v-27"/>
+        </g>
+        <path fill="#fbe8bf" d="M618 351v-32h260v36z"/>
+        <path fill="#e65032" d="M589 316h306v6H589z"/>
+        <path fill="#1b4647" d="M608 316h296v-4H608zm16 12h161v17H624zm180 0h52v17h-52zm60 0h9v17h-9z"/>
+        <path stroke="#fbe8bf" stroke-width="5" fill="none" d="M642 326v21m21-21v21m21-21v21m21-21v21m21-21v21m21-21v21m21-21v21m53-21v21m19-21v21"/>
+        <path fill="#173f40" d="M565 345l82 3 173 1 86-7 57-14-19 28-28 23-31 7H614l-34-15z"/>
+        <path fill="#df5736" d="M605 379h310l-22 7-21 1H624z"/>
+        <path fill="#f9edcd" d="M566 345l87 1 176 1 77-7 52-13-4 7-55 11-68 6-175-1-88-1z"/>
+        <g fill="#f5deb0">
+          <circle cx="629" cy="362" r="3"/><circle cx="648" cy="362" r="3"/>
+          <circle cx="667" cy="362" r="3"/><circle cx="686" cy="362" r="3"/>
+          <circle cx="705" cy="362" r="3"/><circle cx="724" cy="362" r="3"/>
+          <circle cx="743" cy="362" r="3"/><circle cx="762" cy="362" r="3"/>
+          <circle cx="781" cy="362" r="3"/><circle cx="800" cy="362" r="3"/>
+          <circle cx="923" cy="351" r="3"/>
+        </g>
+        <g fill="#e65032">
+          <use href="#life-ring" x="603" y="338"/>
+          <use href="#life-ring" x="891" y="335"/>
+        </g>
+        <path d="M892 352v13m-6-7 6 6 6-6m-9-3h6" stroke="#f5deb0" stroke-width="2" fill="none"/>
+        <path fill="#f9eed0" d="M579 383l23-4 4-5 16 5 17-1 13 5 40 4-51 1-42-3zm279 4 31-6 18 1 12-8 11-1 6-8 4 5 12 1 4 6 22 2-41 1-29 8-30 1z"/>
+        <!-- Foreground ripples and the near bank. -->
+        <path fill="#154e4f" d="M0 448l118 2 48-8 93 7 80-5 109 12 65-3 111-6 102 17 146-2 145-10 80-21 103 7v42H0z"/>
+        <path fill="#73b29d" d="M49 448l62-7 42 2-52 7zm201 5 68-8-5 5-63 7zm119-33 59-7 104-1-82 6zm106 16 63-6 67 2-45 5zm202-10 75-4 23 3-95 5zm117 44 80-6 43 3-49 6zm113-17 117-14 42 2-93 12zm119-25 94-4 67 4-99 3z"/>
+        <path fill="#2a8177" d="M150 469l53-8 99 2-82 8zm229-8 132-9 43 6-107 6zm209-19 55-7 70 5-47 6zm331 31 134-13 65 6-169 10z"/>
+        <path fill="#0d3b3d" d="M0 398l30 1 24 8 18-2 29 14 13 10 5-3 24 4 9 11 25 1 19 15 58 8 19 15H0zm1112 82 37-14 10-21 26-7 15-18v60z"/>
+        <path fill="#367b6c" d="M0 412l30-4 49 13-21 3-33-8-25 4zm46 39 45-22 13 2-16 6-34 13zm62-11 20-4 14 3-7 3-15-2z"/>
+      </svg>
+    </div>
+    <div class="wrap timetable">
+      <div class="caption">
+        <h2 id="select-heading">
+          选择班次
+          <small id="choice-help">查看泊位与抵达时间</small>
+        </h2>
+        <p class="sample">
+          <svg class="symbol" aria-hidden="true"><use href="#clock"/></svg>
+          虚构班次 · 模拟 <time class="now"></time>
+        </p>
+      </div>
+      <div id="choices" class="choices" role="group" aria-labelledby="select-heading"></div>
+    </div>
+  </section>
+  <section id="station-view" aria-labelledby="station" hidden>
+    <div class="wrap board">
+      <div class="board-heading">
+        <div>
+          <h1 class="route">北堤<svg aria-hidden="true"><use href="#arrow"/></svg><span class="sr-only">开往</span>白鹭湾</h1>
+          <p class="sample">
+            <svg class="symbol" aria-hidden="true"><use href="#clock"/></svg>
+            虚构班次 · 模拟 <time class="now"></time>
+          </p>
+        </div>
+        <div role="group" aria-label="切换席位数据" class="metric">
+          <button type="button" id="remaining" aria-pressed="true" aria-controls="schedule">余位</button>
+          <button type="button" id="booked" aria-pressed="false" aria-controls="schedule">已订</button>
+        </div>
+      </div>
+      <table id="schedule" aria-describedby="board-notice capacity">
+        <caption class="sr-only">北堤开往白鹭湾的班次，按开船时间排列</caption>
+        <thead>
+          <tr>
+            <th scope="col">开船<span class="compact"> / 抵达</span></th>
+            <th scope="col" class="full">抵达</th>
+            <th scope="col">泊位<span class="compact"> / 船名</span></th>
+            <th scope="col" class="full">船名</th>
+            <th scope="col" class="seats" id="measure">余位（座）</th>
+            <th scope="col">状态</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="board-summary">
+        <p id="board-notice"></p>
+        <p id="capacity"></p>
+      </div>
+    </div>
+  </section>
+  <p class="sr-only" role="status" id="announcement" aria-atomic="true"></p>
+  <noscript>请启用浏览器的 JavaScript 后查看本地虚构班次。</noscript>
+</main>
+<template id="sailing">
+  <button type="button" class="choice" aria-pressed="false">
+    <time></time>
+    <span></span>
+  </button>
+</template>
+<template id="record">
+  <tr>
+    <th scope="row">
+      <time class="start"></time>
+      <span class="compact"><time class="end"></time></span>
+    </th>
+    <td class="full"><time class="end"></time></td>
+    <td><span class="pier"></span><span class="compact vessel"></span></td>
+    <td class="full vessel"></td>
+    <td class="seats">
+      <div class="meter">
+        <meter aria-hidden="true"></meter>
+        <span class="number"></span>
+        <span class="total" hidden></span>
+        <span class="original" hidden></span>
+      </div>
+    </td>
+    <td><span class="state"></span></td>
+  </tr>
+</template>
+<script>
+(() => {
+  "use strict";
+
+  // This fixed afternoon, all times in minutes from midnight, is entirely fictional.
+  const now = 16 * 60 + 28;
+  const crossing = 25;
+  const capacity = 120;
+  const sailings = [
+    { start: 16 * 60 + 40, pier: 1, vessel: "海桐", booked: 72 },
+    { start: 17 * 60,      pier: 2, vessel: "白鹭", booked: 89 },
+    { start: 17 * 60 + 20, pier: 1, vessel: "青岚", booked: 112 },
+    { start: 17 * 60 + 40, pier: 2, vessel: "海桐", booked: 16 },
+    { start: 18 * 60,      pier: 1, vessel: "白鹭", booked: 57 },
+    { start: 18 * 60 + 20, pier: 2, vessel: "青岚", booked: 28 }
+  ];
+  const byId = id => document.getElementById(id);
+  const clock = minutes => String(Math.floor(minutes / 60)).padStart(2, "0") +
+    ":" + String(minutes % 60).padStart(2, "0");
+  const pressed = (id, value) => byId(id).setAttribute("aria-pressed", String(value));
+  const announce = message => { byId("announcement").textContent = message; };
+  const message = sail => clock(sail.start) + " 开船，" + sail.pier + " 号泊位，" +
+    clock(sail.start + crossing) + " 抵达。";
+
+  let disrupted = false;
+  // A null selection follows the next sailing. A later choice survives scenario changes.
+  let selected = null;
+  let station = false;
+  let booked = false;
+  const next = () => disrupted ? 1 : 0;
+  const current = () => selected ?? next();
+  const first = clock(sailings[0].start);
+  const original = "原订 " + sailings[0].booked + " 座";
+  const advice = byId("ticket-advice").textContent;
+
+  byId("disruption").setAttribute("aria-label", "模拟停航，取消 " + first + " 这班");
+  byId("warning").querySelector("time").textContent = first;
+  document.querySelectorAll(".now").forEach(node => { node.textContent = clock(now); });
+  byId("capacity").textContent = "每船 " + capacity + " 座";
+  const items = sailings.map((sail, index) => {
+    const choice = byId("sailing").content.firstElementChild.cloneNode(true);
+    choice.querySelector("time").textContent = clock(sail.start);
+    choice.addEventListener("click", () => {
+      selected = index === next() ? null : index;
+      showDeparture();
+      announce(byId("headline").textContent + "，" + message(sail));
+    });
+    byId("choices").append(choice);
+
+    const row = byId("record").content.firstElementChild.cloneNode(true);
+    row.querySelector(".total").textContent = "/ " + capacity;
+    row.querySelector(".start").textContent = clock(sail.start);
+    row.querySelectorAll(".end").forEach(node => { node.textContent = clock(sail.start + crossing); });
+    row.querySelector(".pier").textContent = sail.pier + " 号";
+    row.querySelectorAll(".vessel").forEach(node => { node.textContent = sail.vessel; });
+    byId("schedule").tBodies[0].append(row);
+    return { choice, row };
+  });
+
+  function showDeparture() {
+    const sail = sailings[current()];
+    byId("warning").hidden = !disrupted;
+    byId("headline").textContent = selected === null ? "下一班" :
+      selected === next() ? "手选 · 下一班" : "手选班次";
+    byId("countdown").textContent = (sail.start - now) + " 分钟后";
+    byId("departure-time").textContent = clock(sail.start);
+    byId("berth").textContent = sail.pier + " 号泊位";
+    byId("arrival").textContent = clock(sail.start + crossing);
+    items.forEach(({ choice }, index) => {
+      const cancelled = disrupted && index === 0;
+      const text = cancelled ? "停航" :
+        (index === next() ? "下一班 " : "") + sailings[index].pier + "号泊位";
+      choice.disabled = cancelled;
+      choice.setAttribute("aria-pressed", String(index === current()));
+      choice.querySelector("span").textContent = text;
+    });
+  }
+
+  function showBoard() {
+    pressed("remaining", !booked);
+    pressed("booked", booked);
+    byId("measure").textContent = booked ? "已订 / 总座位" : "余位（座）";
+    items.forEach(({ row }, index) => {
+      const sail = sailings[index];
+      const cancelled = disrupted && index === 0;
+      const amount = booked ? sail.booked : capacity - sail.booked;
+      row.dataset.state = cancelled ? "cancelled" : index === next() ? "next" : "scheduled";
+      row.querySelector(".state").textContent = cancelled ? "停航" : index === next() ? "下一班" : "计划中";
+      row.querySelector(".number").hidden = cancelled && booked;
+      row.querySelector(".number").textContent = cancelled ? "—" : String(amount);
+      row.querySelector(".original").hidden = !(cancelled && booked);
+      row.querySelector(".original").textContent = cancelled && booked ? original : "";
+      const meter = row.querySelector("meter");
+      row.querySelector(".total").hidden = cancelled || !booked;
+      meter.hidden = cancelled || booked;
+      meter.max = capacity;
+      meter.value = capacity - sail.booked;
+    });
+    byId("board-notice").classList.toggle("cancelled", disrupted);
+    byId("board-notice").textContent = disrupted
+      ? first + " 停航 · " + original + "，待改签数未知"
+      : sailings.length + " 班均按计划开航";
+  }
+
+  function switchView(showStation) {
+    station = showStation;
+    document.documentElement.dataset.view = station ? "station" : "passenger";
+    byId("passenger-view").hidden = station;
+    byId("station-view").hidden = !station;
+    pressed("passenger", !station);
+    pressed("station", station);
+    announce(station ? "站务。" + byId("board-notice").textContent :
+      "乘客。" + (disrupted ? first + " 停航，" + advice + "。" : "") +
+      byId("headline").textContent + "，" + message(sailings[current()]));
+  }
+
+  function switchMetric(showBooked) {
+    booked = showBooked;
+    showBoard();
+    announce("表格显示各班" + (booked ? "已订票数" : "剩余席位") + "。" +
+      (disrupted ? byId("board-notice").textContent + "。" : ""));
+  }
+
+  byId("disruption").addEventListener("change", event => {
+    disrupted = event.target.checked;
+    showDeparture();
+    showBoard();
+    const notice = disrupted ? first + " 停航。" : "恢复正常。";
+    const note = !disrupted ? "" : station ? original + "，待改签数未知。" : advice + "。";
+    const label = !station && selected === next() ? "手选班次也是下一班，" : "下一班，";
+    const selection = station || current() === next() ? "" :
+      "仍显示所选班次，" + message(sailings[current()]);
+    announce(notice + note + label + message(sailings[next()]) + selection);
+  });
+  byId("passenger").addEventListener("click", () => switchView(false));
+  byId("station").addEventListener("click", () => switchView(true));
+  byId("remaining").addEventListener("click", () => switchMetric(false));
+  byId("booked").addEventListener("click", () => switchMetric(true));
+
+  showDeparture();
+  showBoard();
+})();
+</script>
+</body>
+</html>
