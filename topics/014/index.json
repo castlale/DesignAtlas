@@ -1,0 +1,139 @@
+{
+  "id": "014",
+  "title": "OpenMoji 表情",
+  "summary": "同一句「收到」，哪一笔带出了语气？对照十二张脸，试试 24 像素还能留下多少表情。",
+  "works": [
+    {
+      "id": "u1f642",
+      "name": "微笑",
+      "title": "弧线只沉了两格半",
+      "note": "眼睛是两个实点。嘴角在纵坐标 44.93 附近，中央落到 47.50。放大时看得出弧度，缩小到 24 像素，落差还不到一个像素。",
+      "tip": "把「收到」放在旁边。需要郑重承诺时，别把态度全交给这条弧线。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F642.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F642.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f643",
+      "name": "倒脸",
+      "title": "先看嘴在眼睛哪一边",
+      "note": "弧线到了两眼上方，弧顶在上。圆脸仍是正圆，四周没有方向标，只有五官的位置透露出倒置。",
+      "tip": "把倒脸接到「收到」后再读一次。交接班时，玩笑可能盖过确认。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F643.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F643.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f610",
+      "name": "平口",
+      "title": "横线停在两眼正下方",
+      "note": "嘴从第 27 格画到第 45 格，左右两端正对眼睛中心。眼与嘴隔了 12 格，三处墨色围出一个小长方形。",
+      "tip": "给「已记录」试配平口。若读者需要安慰，先把关心写进句子。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F610.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F610.svg",
+      "author": "OpenMoji · Mariella Steeb",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f611",
+      "name": "三道横线",
+      "title": "眼睛也被压平了",
+      "note": "嘴仍在第 43 格。两个圆点变成同高的短横，各长 5 格。上短下长，三笔的方向如今完全一致。",
+      "tip": "在「等一下」后并排试第 03、04 张。小尺寸下短横若糊成点，区别就弱了。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F611.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F611.svg",
+      "author": "OpenMoji · Mariella Steeb",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f636",
+      "name": "无口",
+      "title": "少掉的正是那一行",
+      "note": "两个实点还在原处，下面的黄色一直延伸到黑色外圈。与平口相比，原来能交代嘴角走向的位置整块空了。",
+      "tip": "试作「暂不评论」的反应。若必须表明同意或反对，单靠留空没有答案。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F636.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F636.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f609",
+      "name": "眨眼",
+      "title": "左右两边各说一半",
+      "note": "画面左眼是一个点，右眼收成短弧。左眉更高，右眉压低，下面一张嘴把两边重新连起来。",
+      "tip": "给「我先保密」配图，检查缩小后还能否分出哪只眼闭着。严肃保密提醒慎用。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F609.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F609.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f60a",
+      "name": "笑眼",
+      "title": "三道弧线向两边弯",
+      "note": "两眼中央向上拱，嘴中央向下沉。三条线没有围住白色或红色的小块，黄底一直通到两眼之间。",
+      "tip": "把它放到「辛苦了」末尾，再遮住嘴看眼睛。若要表达歉意，先补明原因。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F60A.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F60A.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f605",
+      "name": "汗滴",
+      "title": "蓝色切开了外圈",
+      "note": "右上角的浅蓝水滴跨过圆脸边缘，黑色外轮廓在这里中断。下面的白牙和红舌占了比笑眼更大的面积。",
+      "tip": "把「赶上了」放在脸旁，试着遮住蓝滴。若头像框又裁一圈，先检查水滴尖端。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F605.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F605.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f62c",
+      "name": "咬牙",
+      "title": "把笑口切成一排白格",
+      "note": "嘴的上下边接近平行，两端圆收。四条竖线隔开白色齿块。没有红舌，竖线在两只点眼下面排成一小段栅栏。",
+      "tip": "给「差一点」试配这张脸。缩至行内后若只剩白条，改用文字交代险情。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F62C.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F62C.svg",
+      "author": "OpenMoji · Daniel Utz",
+      "year": "2019 · 16.0.0"
+    },
+    {
+      "id": "u1f928",
+      "name": "挑眉",
+      "title": "一边拱起，一边下垂",
+      "note": "两只点眼差不多齐平。左眉的中段拱起，右眉的中段落下。嘴也弯了，想象一条水平线穿过两眼，眉形的反差更清楚。",
+      "tip": "用「确定吗」做一版对照。面向陌生人的核对请求，挑眉也可能被读成质疑。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F928.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F928.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f644",
+      "name": "抬眼",
+      "title": "瞳孔碰到了上沿",
+      "note": "白眼占据了脸的上半部，两个黑瞳孔都贴着眼框上缘。短嘴离它们很远，大片黄色留在正中。",
+      "tip": "在「再看一次」旁比较抬眼和点眼。别把带语气的脸当作指向上方的箭头。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F644.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F644.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    },
+    {
+      "id": "u1f914",
+      "name": "托腮",
+      "title": "手指接住了下巴",
+      "note": "双眼不在同一高度，嘴向画面右侧斜下。食指沿着下巴伸入，手掌越过脸的下缘，外圈让出一截。",
+      "tip": "试放在「我想想」后面。若消息行高太紧，下方的手比眼睛更容易被切掉。",
+      "url": "https://github.com/hfg-gmuend/openmoji/blob/16.0.0/color/svg/1F914.svg",
+      "imageUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/16.0.0/color/svg/1F914.svg",
+      "author": "OpenMoji · Emily Jäger",
+      "year": "2018 · 16.0.0"
+    }
+  ]
+}
